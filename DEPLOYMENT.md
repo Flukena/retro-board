@@ -149,7 +149,7 @@ the production host.
 
 The pinned JavaScript build/runtime image is Node.js 24 LTS. The tunnel image
 is built from Cloudflare's immutable `2026.8.3` source commit with a verified
-archive checksum, Go 1.26.10 (GO-2026-6809), and narrowly updated security
+archive checksum, Go 1.26.12, and narrowly updated security
 dependencies; CI scans every runtime image and rejects unfixed High or
 Critical findings. Re-resolve and review source, dependency, action, and
 base-image pins during planned maintenance; do not downgrade to an

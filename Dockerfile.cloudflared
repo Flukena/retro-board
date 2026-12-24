@@ -2,8 +2,8 @@
 # commit. The vendor image for 2026.8.3 was published before fixes for the Go
 # toolchain, x/crypto, x/net, and gRPC vulnerabilities used by this binary. Keep the
 # release source fixed while applying only those security dependency updates.
-# Go 1.26.10 fixes crypto/x509 certificate trust (GO-2026-6809).
-FROM golang:1.26.10-alpine@sha256:5cb67f19c5e7994dcb80c074f7cfca8aeeada45bbdca035f73df269cefdcce61 AS build
+# Go 1.26.12 also fixes GO-2026-6859, -7037, -7039, -7049, -7051 and -7052.
+FROM golang:1.26.12-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
 
 ARG TARGETOS=linux
 ARG TARGETARCH
@@ -54,7 +54,7 @@ RUN resolved_arch="${TARGETARCH:-$(go env GOARCH)}" \
 # A small, patched runtime still provides the public CA bundle required for
 # the tunnel's outbound TLS connections. Build tools and module caches stay in
 # the discarded stage.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 RUN apk upgrade --no-cache \
     && apk add --no-cache ca-certificates \
@@ -62,7 +62,7 @@ RUN apk upgrade --no-cache \
     && adduser -S -D -H -u 65532 -G cloudflared cloudflared
 
 LABEL org.opencontainers.image.source="https://github.com/cloudflare/cloudflared" \
-      org.opencontainers.image.version="2026.8.3-security.6" \
+      org.opencontainers.image.version="2026.8.3-security.7" \
       org.opencontainers.image.revision="fe70e951a3c52d92abf9f6c4248e32937b2f42fc"
 
 COPY --from=build --chown=65532:65532 /out/cloudflared /usr/local/bin/cloudflared
