@@ -136,14 +136,20 @@ test('a renewal that started before a key replacement cannot restore the old key
   await session.establishRoomSession(CODE, TOKEN, { authKey: fixture.authKey });
   const next = await createRoomLock('another long password');
   let releaseRenewal;
+  let reportAnswered;
   const held = new Promise((resolve) => { releaseRenewal = resolve; });
+  const answered = new Promise((resolve) => { reportAnswered = resolve; });
   context.mock.method(globalThis, 'fetch', async (url, init) => {
     const response = await relay.fetch(url, init);
-    if (JSON.parse(init.body).authKey === fixture.authKey) await held;
+    if (JSON.parse(init.body).authKey === fixture.authKey) {
+      reportAnswered();
+      await held;
+    }
     return response;
   });
   const staleRenewal = session.refreshActiveRoomSession();
-  await flushRequests();
+  // The relay must accept the old key before the lock changes; how long its hashing takes varies.
+  await Promise.race([answered, staleRenewal]);
   session.replaceRoomAuthKey(next.authKey);
   relay.lock = next.lock;
   releaseRenewal();
