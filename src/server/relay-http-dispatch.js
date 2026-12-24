@@ -10,7 +10,7 @@ export function createHttpDispatch({ settings, accounting, traffic, sessions, ro
   const { takeSessionExchangeToken, createSessionCookie, authenticatedDocFromRequest } = sessions;
   const { publicWall, docs, registeredRoomsByHandle } = rooms;
   const { roomSessionRoutes, authRoutes } = routes;
-  const { uploads, lockForDoc } = assets;
+  const { uploads, uploadState, lockForDoc } = assets;
 
   const targetFromRequest = (req, res) => {
     let pathname;
@@ -51,7 +51,7 @@ export function createHttpDispatch({ settings, accounting, traffic, sessions, ro
   // of accepting work the relay can no longer persist.
   const handleReady = (req, res, routePath) => {
     if (req.method === 'GET' && routePath === '/readyz') {
-      const ok = isRelayReady(accounting.storageFailure, accounting.shuttingDown);
+      const ok = isRelayReady(accounting.storageFailure, accounting.shuttingDown, uploadState.directoryAvailable);
       res.writeHead(ok ? HTTP_STATUS.OK : HTTP_STATUS.UNAVAILABLE, { 'content-type': 'text/plain' });
       res.end(ok ? 'ready' : 'not ready');
       return true;

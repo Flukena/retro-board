@@ -6,6 +6,7 @@ import { isStoredImageFilename, parseE2EBlobFilename } from './relay-uploads.js'
 import { roomLogId } from './relay-log-id.js';
 import { prunePublicWall } from './public-wall-prune.js';
 import { maintainRoomVotes } from './relay-vote-maintenance.js';
+import { refreshUploadDirectory } from './upload-directory.js';
 
 export const MAINTENANCE_STORAGE_FAILURE_EVENT = 'storageFailure';
 const STORAGE_FAILURE_CODE = 'STORAGE_FAILURE';
@@ -92,6 +93,8 @@ export class RelayMaintenance extends EventEmitter {
     if (this.running) return;
     this.running = true;
     const { config, storage, log = console, io = fs.promises } = context;
+    // Started before the other steps, so a failure in one of them cannot leave readiness stale.
+    const directoryRefreshed = refreshUploadDirectory(context.uploadState, { io, directory: config.UPLOADS_DIR, log });
     try {
       const now = Date.now();
       pruneTraffic(context, now);
@@ -117,6 +120,7 @@ export class RelayMaintenance extends EventEmitter {
       if (error?.code === STORAGE_FAILURE_CODE) this.emit(MAINTENANCE_STORAGE_FAILURE_EVENT, error);
       log.error(MAINTENANCE_FAILURE_LOG, { err: error.message });
     } finally {
+      await directoryRefreshed;
       context.rejectionCounters.flush();
       this.running = false;
     }

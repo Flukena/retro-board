@@ -116,6 +116,8 @@ export const createUploadState = (config) => {
   return {
     initialUsage, bytes: initialUsage.bytes, files: initialUsage.files,
     reservedBytes: 0, active: 0, activeByIp: new Map(), buckets: new Map(),
+    // The entrypoint creates the directory first; maintenance refreshes this through upload-directory.js.
+    directoryAvailable: true,
     events: new EventEmitter(),
   };
 };

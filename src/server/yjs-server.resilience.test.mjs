@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { mkdir, rm } from 'node:fs/promises';
+import { join } from 'node:path';
 import { relayEntrypoint } from '../test-support/relay-entrypoint.js';
 import { RelayMaintenance } from './relay-maintenance.js';
 import { REGISTRY_STORAGE_FAILURE_EVENT } from './relay-room-registry.js';
@@ -45,6 +47,23 @@ test('readiness rejects requests during drain', async t => {
   assert.equal(response.body, 'not ready');
 });
 
+test('readiness fails while the upload directory is missing and recovers when it returns', async t => {
+  const state = await relayEntrypoint(t);
+  t.mock.method(console, 'error', () => {});
+  const uploadsDirectory = join(state.root, 'uploads');
+  state.timers.find(timer => timer.intervalMs === MAINTENANCE_INTERVAL_MS).callback();
+  const runMaintenance = () => new RelayMaintenance().run(state.maintenance);
+
+  await runMaintenance();
+  assert.equal(readiness(state).status, 200);
+  await rm(uploadsDirectory, { recursive: true });
+  await runMaintenance();
+  assert.equal(readiness(state).status, 503);
+  await mkdir(uploadsDirectory);
+  await runMaintenance();
+  assert.equal(readiness(state).status, 200);
+});
+
 test('rooms without expired vote timers do not flatten item text', async t => {
   const state = await relayEntrypoint(t);
   state.timers.find(timer => timer.intervalMs === MAINTENANCE_INTERVAL_MS).callback();
@@ -71,7 +90,7 @@ test('one bad room does not skip later rooms or storage and upload maintenance',
     docs: new Map([['bad', {}], ['healthy', {}]]), uploadBuckets: new Map(), rateBuckets: {},
     imageReadIpBuckets: new Map(), imageReadRoomBuckets: new Map(), roomPersistenceChurn: new Map(),
     blockedRooms: new Map(), config: { MAX_DB_BYTES: Infinity, UPLOAD_RETENTION_DAYS: 0, REQUEST_TIMEOUT_MS: AT_TIME_MS },
-    uploadState: { active: 0 }, io: { readdir: async () => [] },
+    uploadState: { active: 0, directoryAvailable: true }, io: { access: async () => {}, readdir: async () => [] },
     storage: {
       measureDatabase: () => { scans += 1; return 0; },
       reconcileUploadUsage: async () => { reconciles += 1; },

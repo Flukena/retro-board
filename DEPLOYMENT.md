@@ -302,7 +302,11 @@ Monitor `/yjs/readyz`, container restarts, both persistent-volume usage, room
 count, and bursts of `429`, `503`, or `507` responses. Alert with enough free
 space to intervene before a configured quota or filesystem limit is reached.
 A readiness failure means the relay has stopped accepting work to avoid
-acknowledging data it cannot persist.
+acknowledging data it cannot persist, or that it cannot use its upload
+directory. In the second case boards keep syncing but images fail, and the
+relay logs `[yjs] upload directory unavailable`; the check runs on the
+one-minute maintenance tick. Put the directory back, then restart that relay:
+a running container does not see a bind source that was deleted and recreated.
 
 Before any one-shot LevelDB migration or room retirement, stop writes and take
 a volume backup. Never put a live room token directly into an issue, shell
