@@ -11,11 +11,12 @@ const KEYED_ERROR_ID = 'keyed-error-id';
 const CHILD_TIMEOUT_MS = 3_000;
 const FAILURE_STATUS_LABEL = 'failure-status';
 
-test('readiness requires healthy storage and a relay outside drain', () => {
-  assert.equal(isRelayReady(null, false), true);
-  assert.equal(isRelayReady(new Error(PRIVATE_ERROR), false), false);
-  assert.equal(isRelayReady(null, true), false);
-  assert.equal(isRelayReady(new Error(PRIVATE_ERROR), true), false);
+test('readiness requires healthy storage, a relay outside drain and an upload directory', () => {
+  assert.equal(isRelayReady(null, false, true), true);
+  assert.equal(isRelayReady(new Error(PRIVATE_ERROR), false, true), false);
+  assert.equal(isRelayReady(null, true, true), false);
+  assert.equal(isRelayReady(new Error(PRIVATE_ERROR), true, true), false);
+  assert.equal(isRelayReady(null, false, false), false);
 });
 const lifecycleFor = (drain) => {
   const logs = [];

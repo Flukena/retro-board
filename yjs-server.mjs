@@ -306,7 +306,7 @@ const maintenance = new RelayMaintenance();
 const guestSweep = new GuestRoomSweep({ registry: roomRegistry, docs, connections: wsTraffic.connectionsByRoom, publicWall: PUBLIC_WALL, log: console, deleteRoom: (docName) => bindings.deleteRoom(docName) }, readGuestSweepTiming(process.env, { allowInsecureHttp: ALLOW_INSECURE_HTTP }));
 const maintainer = await startMaintainer(process.env, () => maintainerSnapshot({
   registry: roomRegistry, docs, connections: wsTraffic.connectionsByRoom, blockedRooms, roomUsage,
-  ready: isRelayReady(accounting.storageFailure, accounting.shuttingDown), publicWall: PUBLIC_WALL,
+  ready: isRelayReady(accounting.storageFailure, accounting.shuttingDown, uploadState.directoryAvailable), publicWall: PUBLIC_WALL,
   databaseBytes: accounting.dbUsageBytes, uploadBytes: uploadState.bytes,
   pendingStoreOps: accounting.pendingStoreOps, pendingStoreBytes: accounting.pendingStoreBytes, activeDocumentBytes: accounting.activeDocumentBytes,
   limits: { databaseBytes: relayConfig.MAX_DB_BYTES, uploadBytes: relayConfig.MAX_UPLOAD_STORAGE_BYTES, activeDocumentBytes: relayConfig.MAX_ACTIVE_DOCUMENT_BYTES, pendingStoreBytes: relayConfig.MAX_PENDING_STORE_BYTES, pendingStoreOps: relayConfig.MAX_PENDING_STORE_OPS },
@@ -330,7 +330,7 @@ const { dispatch } = createHttpDispatch({
   sessions: { takeSessionExchangeToken, createSessionCookie, authenticatedDocFromRequest },
   rooms: { publicWall, docs, registeredRoomsByHandle },
   routes: { roomSessionRoutes, authRoutes },
-  assets: { uploads, lockForDoc }, lateBindings: bindings,
+  assets: { uploads, uploadState, lockForDoc }, lateBindings: bindings,
 });
 const server = http.createServer({ maxHeaderSize: relayConfig.MAX_HEADER_BYTES }, dispatch);
 

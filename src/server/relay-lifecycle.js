@@ -9,7 +9,9 @@ export const STORAGE_FAILURE_REASON = 'storage failure';
 export const UNHANDLED_REJECTION_EVENT = 'unhandledRejection';
 export const UNCAUGHT_EXCEPTION_EVENT = 'uncaughtException';
 
-export const isRelayReady = (storageFailure, shuttingDown) => !storageFailure && !shuttingDown;
+export const isRelayReady = (storageFailure, shuttingDown, uploadDirectoryAvailable) => (
+  !storageFailure && !shuttingDown && uploadDirectoryAvailable
+);
 
 const identifyError = (errorId, err) => {
   try {

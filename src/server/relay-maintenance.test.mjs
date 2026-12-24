@@ -24,6 +24,7 @@ const E2E_EXPIRY_STEP_LABEL = 'e2e-expiry';
 const RECONCILE_STEP_LABEL = 'reconcile';
 const FLUSH_STEP_LABEL = 'flush';
 const STORAGE_FAILURE_CODE = 'STORAGE_FAILURE';
+const USABLE_DIRECTORY = { async access() {}, async stat() { return { nlink: 1 }; } };
 
 function maintenanceFixture(options = {}) {
   const trace = [];
@@ -54,8 +55,8 @@ function maintenanceFixture(options = {}) {
       return options.diskBytes || 0;
     },
     UPLOAD_RETENTION_DAYS: 0, REQUEST_TIMEOUT_MS,
-    uploadState: { active: options.active || 0 },
-    fs: { promises: options.io || { async readdir() { trace.push(TEMP_SWEEP_STEP_LABEL); return []; } } },
+    uploadState: { active: options.active || 0, directoryAvailable: true },
+    fs: { promises: { ...USABLE_DIRECTORY, async readdir() { trace.push(TEMP_SWEEP_STEP_LABEL); return []; }, ...options.io } },
     async reconcileUploadUsage() { trace.push(RECONCILE_STEP_LABEL); if (options.hold) await options.hold; },
     rejectionCounters: { flush() { trace.push(FLUSH_STEP_LABEL); } },
     e2eBlobs: { async sweepExpired() { trace.push(E2E_EXPIRY_STEP_LABEL); } },
@@ -72,7 +73,7 @@ function maintenanceFixture(options = {}) {
     }),
     get running() { return runner.running; },
   };
-  return { maintenance, trace, failures };
+  return { maintenance, trace, failures, uploadState: context.uploadState };
 }
 
 test('maintenance preserves order and isolates a vote failure before storage and upload work', async () => {
@@ -104,6 +105,15 @@ test('maintenance outer storage error stops later work and finally flushes count
   assert.deepEqual(trace, [COMPACTION_STEP_LABEL, BAD_VOTE_STEP_LABEL, HEALTHY_VOTE_STEP_LABEL, DISK_STEP_LABEL, FLUSH_STEP_LABEL]);
   assert.deepEqual(failures, [diskError]);
   assert.equal(maintenance.running, false);
+});
+
+test('a failure earlier in the run still records that the upload directory is gone', async () => {
+  const directoryError = Object.assign(new Error('no such directory'), { code: 'ENOENT' });
+  const { maintenance, uploadState } = maintenanceFixture({
+    diskError: new Error('ordinary failure'), io: { async access() { throw directoryError; } },
+  });
+  await maintenance.run();
+  assert.equal(uploadState.directoryAvailable, false);
 });
 
 test('maintenance ordinary errors do not latch storage and active uploads skip reconciliation', async () => {
@@ -193,10 +203,10 @@ test('public maintenance prunes once before handing the encoded-history owner th
       MAX_DB_BYTES: 1, UPLOAD_RETENTION_DAYS: 0, REQUEST_TIMEOUT_MS: 1, UPLOADS_DIR: '/virtual' },
     log: QUIET_LOGGER, uploadBuckets: new Map(), rateBuckets: {}, imageReadIpBuckets: new Map(),
     imageReadRoomBuckets: new Map(), roomPersistenceChurn: new Map(), docs: new Map([['public', doc]]),
-    blockedRooms: new Map(), uploadState: { active: 0 }, rejectionCounters: { flush() {} },
+    blockedRooms: new Map(), uploadState: { active: 0, directoryAvailable: true }, rejectionCounters: { flush() {} },
     compaction: { schedule() {} }, votes: { finalize() {} },
     storage: { measureDatabase: () => 0, async reconcileUploadUsage() {} },
-    io: { async readdir() { return []; } },
+    io: { ...USABLE_DIRECTORY, async readdir() { return []; } },
     publicWall: { docName: 'public', history: { async maintain(current) {
       assert.equal(current, doc);
       assert.equal(current.getMap('items').size, 1500);
