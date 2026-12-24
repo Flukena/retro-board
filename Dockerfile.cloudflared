@@ -1,7 +1,8 @@
 # Build the latest reviewed Cloudflare release from its immutable upstream
 # commit. The vendor image for 2026.8.3 was published before fixes for the Go
-# toolchain, x/crypto, x/net, and gRPC vulnerabilities used by this binary. Keep the
-# release source fixed while applying only those security dependency updates.
+# toolchain, x/crypto, x/net, gRPC, grpc-gateway and compress vulnerabilities
+# in this binary. Keep the release source fixed while applying only those
+# security dependency updates.
 # Go 1.26.12 also fixes GO-2026-6859, -7037, -7039, -7049, -7051 and -7052.
 FROM golang:1.26.12-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
 
@@ -30,20 +31,22 @@ RUN apk upgrade --no-cache \
 # Fail the build if a resolver change silently alters the reviewed dependency
 # graph or drops any patched version. Go also verifies downloaded modules
 # with its public checksum database.
-RUN go mod edit -require=golang.org/x/crypto@v0.58.0 \
-    && go mod edit -require=golang.org/x/net@v0.62.0 \
+RUN go mod edit -require=golang.org/x/crypto@v0.60.0 \
+    && go mod edit -require=golang.org/x/net@v0.64.0 \
     && go mod edit -require=google.golang.org/grpc@v1.83.2 \
-    && go mod edit -require=github.com/klauspost/compress@v1.18.7 \
+    && go mod edit -require=github.com/klauspost/compress@v1.20.2 \
+    && go mod edit -require=github.com/grpc-ecosystem/grpc-gateway/v2@v2.29.0 \
     && go mod edit -require=github.com/go-jose/go-jose/v4@v4.1.6 \
     && go mod tidy \
     && go mod verify \
-    && echo "2f000a02bb984461e8d7d84d1f6dc9cc41430675ff41e988057c0bf7a7593fdf  go.mod" | sha256sum -c - \
-    && echo "044a199767775cdcb43fd37826a18275a80cda15533fdfe4b5971d2ffbf4fcff  go.sum" | sha256sum -c - \
+    && echo "1d7742317272e393c4f81b656c4bc08d9db41bdcdeed342dbe87878e19dd1f39  go.mod" | sha256sum -c - \
+    && echo "993c13dff13f2594f0645ab3c748eb74c62e2bbb3d6713853b94b49162f3b479  go.sum" | sha256sum -c - \
     && test "$(go list -mod=mod -m -f '{{.Version}}' github.com/go-jose/go-jose/v4)" = "v4.1.6" \
-    && test "$(go list -mod=mod -m -f '{{.Version}}' golang.org/x/crypto)" = "v0.58.0" \
-    && test "$(go list -mod=mod -m -f '{{.Version}}' golang.org/x/net)" = "v0.62.0" \
+    && test "$(go list -mod=mod -m -f '{{.Version}}' golang.org/x/crypto)" = "v0.60.0" \
+    && test "$(go list -mod=mod -m -f '{{.Version}}' golang.org/x/net)" = "v0.64.0" \
     && test "$(go list -mod=mod -m -f '{{.Version}}' google.golang.org/grpc)" = "v1.83.2" \
-    && test "$(go list -mod=mod -m -f '{{.Version}}' github.com/klauspost/compress)" = "v1.18.7"
+    && test "$(go list -mod=mod -m -f '{{.Version}}' github.com/klauspost/compress)" = "v1.20.2" \
+    && test "$(go list -mod=mod -m -f '{{.Version}}' github.com/grpc-ecosystem/grpc-gateway/v2)" = "v2.29.0"
 
 RUN resolved_arch="${TARGETARCH:-$(go env GOARCH)}" \
     && GOOS="${TARGETOS}" GOARCH="${resolved_arch}" \
