@@ -24,6 +24,7 @@ const E2E_EXPIRY_STEP_LABEL = 'e2e-expiry';
 const RECONCILE_STEP_LABEL = 'reconcile';
 const FLUSH_STEP_LABEL = 'flush';
 const STORAGE_FAILURE_CODE = 'STORAGE_FAILURE';
+const USABLE_DIRECTORY = { async access() {}, async stat() { return { nlink: 1 }; } };
 
 function maintenanceFixture(options = {}) {
   const trace = [];
@@ -55,8 +56,7 @@ function maintenanceFixture(options = {}) {
     },
     UPLOAD_RETENTION_DAYS: 0, REQUEST_TIMEOUT_MS,
     uploadState: { active: options.active || 0, directoryAvailable: true },
-    fs: { promises: { async access() { if (options.directoryError) throw options.directoryError; },
-      ...options.io || { async readdir() { trace.push(TEMP_SWEEP_STEP_LABEL); return []; } } } },
+    fs: { promises: { ...USABLE_DIRECTORY, async readdir() { trace.push(TEMP_SWEEP_STEP_LABEL); return []; }, ...options.io } },
     async reconcileUploadUsage() { trace.push(RECONCILE_STEP_LABEL); if (options.hold) await options.hold; },
     rejectionCounters: { flush() { trace.push(FLUSH_STEP_LABEL); } },
     e2eBlobs: { async sweepExpired() { trace.push(E2E_EXPIRY_STEP_LABEL); } },
@@ -109,7 +109,9 @@ test('maintenance outer storage error stops later work and finally flushes count
 
 test('a failure earlier in the run still records that the upload directory is gone', async () => {
   const directoryError = Object.assign(new Error('no such directory'), { code: 'ENOENT' });
-  const { maintenance, uploadState } = maintenanceFixture({ diskError: new Error('ordinary failure'), directoryError });
+  const { maintenance, uploadState } = maintenanceFixture({
+    diskError: new Error('ordinary failure'), io: { async access() { throw directoryError; } },
+  });
   await maintenance.run();
   assert.equal(uploadState.directoryAvailable, false);
 });
@@ -204,7 +206,7 @@ test('public maintenance prunes once before handing the encoded-history owner th
     blockedRooms: new Map(), uploadState: { active: 0, directoryAvailable: true }, rejectionCounters: { flush() {} },
     compaction: { schedule() {} }, votes: { finalize() {} },
     storage: { measureDatabase: () => 0, async reconcileUploadUsage() {} },
-    io: { async access() {}, async readdir() { return []; } },
+    io: { ...USABLE_DIRECTORY, async readdir() { return []; } },
     publicWall: { docName: 'public', history: { async maintain(current) {
       assert.equal(current, doc);
       assert.equal(current.getMap('items').size, 1500);

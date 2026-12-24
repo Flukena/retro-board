@@ -39,8 +39,18 @@ test('a deleted upload directory is unavailable until it returns, and each chang
 test('a directory that can be read but not written is unavailable', async () => {
   const readOnlyMount = { async access(_directory, mode) {
     if (mode & fs.constants.W_OK) throw Object.assign(new Error('read-only file system'), { code: 'EROFS' });
-  } };
+  }, async stat() { return { nlink: 2 }; } };
   const uploadState = { directoryAvailable: true };
   await refreshUploadDirectory(uploadState, { io: readOnlyMount, directory: '/uploads', log: recordingLog() });
   assert.equal(uploadState.directoryAvailable, false);
+});
+
+test('a mount whose source directory was deleted is unavailable although access still passes', async () => {
+  // What Linux reports for such a bind mount: every access check passes and the link count drops to zero.
+  const orphanedMount = { async access() {}, async stat() { return { nlink: 0 }; } };
+  const uploadState = { directoryAvailable: true };
+  const log = recordingLog();
+  await refreshUploadDirectory(uploadState, { io: orphanedMount, directory: '/uploads', log });
+  assert.equal(uploadState.directoryAvailable, false);
+  assert.deepEqual(log.messages, [UPLOAD_DIRECTORY_LOST_LOG]);
 });

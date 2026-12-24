@@ -90,7 +90,7 @@ test('one bad room does not skip later rooms or storage and upload maintenance',
     docs: new Map([['bad', {}], ['healthy', {}]]), uploadBuckets: new Map(), rateBuckets: {},
     imageReadIpBuckets: new Map(), imageReadRoomBuckets: new Map(), roomPersistenceChurn: new Map(),
     blockedRooms: new Map(), config: { MAX_DB_BYTES: Infinity, UPLOAD_RETENTION_DAYS: 0, REQUEST_TIMEOUT_MS: AT_TIME_MS },
-    uploadState: { active: 0, directoryAvailable: true }, io: { access: async () => {}, readdir: async () => [] },
+    uploadState: { active: 0, directoryAvailable: true }, io: { access: async () => {}, stat: async () => ({ nlink: 1 }), readdir: async () => [] },
     storage: {
       measureDatabase: () => { scans += 1; return 0; },
       reconcileUploadUsage: async () => { reconciles += 1; },

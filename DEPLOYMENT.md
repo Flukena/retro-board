@@ -307,6 +307,8 @@ directory. In the second case boards keep syncing but images fail, and the
 relay logs `[yjs] upload directory unavailable`; the check runs on the
 one-minute maintenance tick. Put the directory back, then restart that relay:
 a running container does not see a bind source that was deleted and recreated.
+Until then the container is unhealthy, and Compose will not start services that
+wait for it.
 
 Before any one-shot LevelDB migration or room retirement, stop writes and take
 a volume backup. Never put a live room token directly into an issue, shell
