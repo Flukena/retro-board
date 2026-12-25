@@ -16,7 +16,7 @@
   background: var(--warn-bg);
   border-color: var(--warn-border);
   font-family: var(--font-ui);
-  font-size: var(--resilience-font-size-px);
+  font-size: var(--type-body);
 }
 
 .rb-recovery {
@@ -28,7 +28,7 @@
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: var(--resilience-font-size-px);
+  font-size: var(--type-body);
 }
 
 .rb-recovery__panel {

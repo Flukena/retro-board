@@ -8,7 +8,7 @@
   background: var(--bg-panel);
   color: var(--text);
   border: 1.5px solid var(--border);
-  border-radius: var(--radius-banner);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   animation: rb-banner-in 0.35s cubic-bezier(.2,1,.3,1) both;
 }

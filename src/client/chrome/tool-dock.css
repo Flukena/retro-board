@@ -54,7 +54,7 @@
   color: var(--text-mid);
   background: transparent;
   border: var(--rb-chrome-border) solid transparent;
-  border-radius: var(--radius-dock-tile);
+  border-radius: var(--radius-md);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -74,17 +74,17 @@
 
 .rb-placement-hint {
   position: fixed;
-  top: var(--draw-toolbar-top);
+  top: var(--chrome-below-topbar);
   left: 50%;
   transform: translateX(-50%);
-  max-width: calc(100vw - var(--draw-toolbar-left) - var(--draw-toolbar-left));
+  max-width: calc(100vw - var(--chrome-beside-dock) - var(--chrome-beside-dock));
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
   box-shadow: var(--shadow-pop);
   font-family: var(--font-ui);
-  font-size: var(--draw-toolbar-font-size);
+  font-size: var(--type-caption);
   text-align: center;
   pointer-events: none;
 }

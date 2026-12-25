@@ -44,13 +44,13 @@
 .rb-poker-summary,
 .rb-poker-hand {
   background: var(--bg-panel);
-  border: var(--poker-border-width) solid var(--border-soft);
+  border: var(--line-width) solid var(--border-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   padding: var(--space-4);
 }
 
-.rb-poker-stories__head { font-size: var(--legal-heading-size); margin: 0 0 var(--space-3); }
+.rb-poker-stories__head { font-size: var(--type-title); margin: 0 0 var(--space-3); }
 .rb-poker-stories__add { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
 .rb-poker-stories__input { resize: vertical; font: inherit; }
 .rb-poker-stories__empty { color: var(--text-muted); margin: 0; }
@@ -75,10 +75,10 @@
   padding: var(--space-1);
   overflow-wrap: anywhere;
 }
-.rb-poker-story--active .rb-poker-story__select { color: var(--accent-text); font-weight: var(--legal-link-weight); }
+.rb-poker-story--active .rb-poker-story__select { color: var(--accent-text); font-weight: var(--weight-medium); }
 .rb-poker-story__edit { flex: 1; min-width: 0; }
 .rb-poker-story__final {
-  font-weight: var(--legal-link-weight);
+  font-weight: var(--weight-medium);
   background: var(--ok-bg);
   color: var(--ok-text);
   border-radius: var(--radius-pill);
@@ -86,7 +86,7 @@
 }
 
 .rb-poker-table--idle { color: var(--text-muted); text-align: center; }
-.rb-poker-table__story { font-size: var(--poker-title-size); margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
+.rb-poker-table__story { font-size: var(--type-heading); margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
 .rb-poker-seats {
   list-style: none;
   margin: 0;
@@ -111,19 +111,19 @@
   border-radius: var(--radius-md);
   display: grid;
   place-items: center;
-  font-size: var(--poker-card-font-size);
-  font-weight: var(--legal-link-weight);
+  font-size: var(--type-heading);
+  font-weight: var(--weight-medium);
   box-sizing: border-box;
 }
-.rb-poker-seat__card--empty { border: var(--poker-border-width) dashed var(--border-strong); }
+.rb-poker-seat__card--empty { border: var(--line-width) dashed var(--border-strong); }
 .rb-poker-seat__card--down {
   background: repeating-linear-gradient(45deg, var(--btn-primary-bg) 0 var(--poker-card-back-stripe), var(--btn-primary-hover) var(--poker-card-back-stripe) calc(var(--poker-card-back-stripe) * 2));
-  border: var(--poker-border-width) solid var(--btn-primary-border);
+  border: var(--line-width) solid var(--btn-primary-border);
   box-shadow: var(--shadow-press);
 }
 .rb-poker-seat__card--up {
   background: var(--bg-elev);
-  border: var(--poker-selected-border-width) solid var(--accent);
+  border: var(--line-width) solid var(--accent);
   color: var(--text);
   box-shadow: var(--shadow-press);
   animation: rb-poker-flip var(--poker-flip-duration) ease-out;
@@ -132,8 +132,8 @@
   from { transform: rotateY(90deg); }
   to { transform: rotateY(0deg); }
 }
-.rb-poker-seat__name { font-weight: var(--legal-link-weight); overflow-wrap: anywhere; }
-.rb-poker-seat__status { font-size: var(--poker-small-font-size); color: var(--text-muted); }
+.rb-poker-seat__name { font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.rb-poker-seat__status { font-size: var(--type-caption); color: var(--text-muted); }
 .rb-poker-table__actions {
   margin-top: var(--space-4);
   display: flex;
@@ -151,11 +151,11 @@
   width: var(--poker-card-width);
   height: var(--poker-card-height);
   border-radius: var(--radius-md);
-  border: var(--poker-border-width) solid var(--border-strong);
+  border: var(--line-width) solid var(--border-strong);
   background: var(--bg-elev);
   color: var(--text);
   font: inherit;
-  font-weight: var(--legal-link-weight);
+  font-weight: var(--weight-medium);
   cursor: pointer;
   box-shadow: var(--shadow-press);
   transition: var(--poker-transition);
@@ -163,12 +163,12 @@
   place-items: center;
   padding: 0;
 }
-.rb-poker-card__face { font-size: var(--poker-card-font-size); line-height: 1; }
+.rb-poker-card__face { font-size: var(--type-heading); line-height: 1; }
 .rb-poker-card__corner {
   position: absolute;
   top: var(--space-1);
   left: var(--space-1);
-  font-size: var(--poker-card-corner-size);
+  font-size: var(--type-caption);
   line-height: 1;
   opacity: var(--poker-offline-opacity);
 }
@@ -200,8 +200,8 @@
 
 .rb-poker-summary { display: grid; gap: var(--space-3); }
 .rb-poker-summary__stats { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: 0; }
-.rb-poker-summary__stats dt { color: var(--text-muted); font-size: var(--poker-small-font-size); }
-.rb-poker-summary__stats dd { margin: 0; font-size: var(--poker-stat-size); font-weight: var(--legal-link-weight); }
+.rb-poker-summary__stats dt { color: var(--text-muted); font-size: var(--type-caption); }
+.rb-poker-summary__stats dd { margin: 0; font-size: var(--type-page); font-weight: var(--weight-medium); }
 .rb-poker-summary__badge {
   margin: 0;
   padding: var(--space-2) var(--space-3);
@@ -217,7 +217,7 @@
   align-items: center;
   gap: var(--space-2);
 }
-.rb-poker-summary__bar-label { font-weight: var(--legal-link-weight); text-align: right; }
+.rb-poker-summary__bar-label { font-weight: var(--weight-medium); text-align: right; }
 .rb-poker-summary__bar-fill {
   height: var(--poker-bar-height);
   border-radius: var(--radius-pill);
@@ -230,19 +230,19 @@
 /* ChoiceChip fills its row (flex: 1); keep each estimate chip tappable. */
 .rb-poker-summary__chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .rb-poker-summary__chips .rb-choice-chip { min-width: var(--poker-seat-card-width); }
-.rb-poker-summary__final { margin: 0; font-weight: var(--legal-link-weight); color: var(--ok-text); }
+.rb-poker-summary__final { margin: 0; font-weight: var(--weight-medium); color: var(--ok-text); }
 
 /* Player list */
 .rb-poker-players__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .rb-poker-player { display: flex; align-items: center; gap: var(--space-2); }
 .rb-poker-player--offline { opacity: var(--poker-offline-opacity); }
 .rb-poker-player__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.rb-poker-player__status { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--poker-small-font-size); color: var(--text-muted); }
+.rb-poker-player__status { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--type-caption); color: var(--text-muted); }
 .rb-poker-player__status--voted { color: var(--ok-text); }
 
 /* Reactions */
 .rb-poker-react { position: relative; }
-.rb-poker-react__toggle { width: var(--poker-react-button-size); height: var(--poker-react-button-size); }
+.rb-poker-react__toggle { width: var(--control-small); height: var(--control-small); }
 .rb-poker-react__menu {
   position: absolute;
   z-index: var(--poker-react-menu-layer);
@@ -254,7 +254,7 @@
   gap: var(--space-1);
   padding: var(--space-1);
   background: var(--bg-elev);
-  border: var(--poker-border-width) solid var(--border-soft);
+  border: var(--line-width) solid var(--border-soft);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-pop);
 }
@@ -262,7 +262,7 @@
   border: none;
   background: none;
   cursor: pointer;
-  font-size: var(--poker-card-font-size);
+  font-size: var(--type-heading);
   line-height: 1;
   padding: var(--space-1);
   border-radius: var(--radius-pill);
@@ -279,7 +279,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  font-size: var(--poker-reaction-size);
+  font-size: var(--type-page);
   transform: translateX(-50%);
   animation: rb-poker-reaction-float var(--rb-poker-reaction-ms) ease-out forwards;
 }
@@ -309,7 +309,7 @@
   gap: var(--space-4);
   box-sizing: border-box;
   width: calc(100% - 2 * var(--landing-hero-padding));
-  max-width: calc(var(--landing-content-max-width) - 2 * var(--landing-hero-padding));
+  max-width: calc(var(--page-max-width) - 2 * var(--landing-hero-padding));
   margin: var(--space-8) auto 0;
 }
 .rb-poker-home .rb-poker-home__main .rb-landing__card--recents { width: 100%; margin: 0; }
@@ -330,19 +330,19 @@
   gap: var(--space-6);
   padding: var(--space-6);
   border-radius: var(--radius-xl);
-  border: var(--poker-border-width) solid var(--border-soft);
+  border: var(--line-width) solid var(--border-soft);
   background: linear-gradient(135deg, var(--accent-bg), var(--bg-panel));
   box-shadow: var(--shadow-card);
   color: var(--text);
 }
-.rb-poker-feature__eyebrow { margin: 0; color: var(--accent-text); font-weight: var(--legal-link-weight); font-size: var(--poker-small-font-size); text-transform: uppercase; letter-spacing: var(--poker-eyebrow-tracking); }
-.rb-poker-feature__title { margin: var(--space-2) 0; font-family: var(--font-display); font-size: var(--poker-feature-title-size); line-height: var(--poker-feature-title-leading); }
+.rb-poker-feature__eyebrow { margin: 0; color: var(--accent-text); font-weight: var(--weight-medium); font-size: var(--type-caption); text-transform: uppercase; letter-spacing: var(--poker-eyebrow-tracking); }
+.rb-poker-feature__title { margin: var(--space-2) 0; font-family: var(--font-display); font-size: var(--type-page); line-height: var(--poker-feature-title-leading); }
 .rb-poker-feature__lede { margin: 0 0 var(--space-4); color: var(--text-muted); }
 .rb-poker-feature__points { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
 .rb-poker-feature__points li { display: flex; align-items: center; gap: var(--space-2); }
 .rb-poker-feature__points svg { color: var(--accent); flex: none; }
 .rb-poker-feature__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.rb-poker-feature__actions a { color: var(--accent-text); font-weight: var(--legal-link-weight); }
+.rb-poker-feature__actions a { color: var(--accent-text); font-weight: var(--weight-medium); }
 .rb-poker-feature__note { margin: 0; color: var(--text-muted); }
 .rb-poker-feature__error { flex-basis: 100%; }
 .rb-poker-feature__fan {
@@ -360,10 +360,10 @@
   display: grid;
   place-items: center;
   border-radius: var(--radius-md);
-  border: var(--poker-border-width) solid var(--border-strong);
+  border: var(--line-width) solid var(--border-strong);
   background: var(--bg-elev);
-  font-size: var(--poker-card-font-size);
-  font-weight: var(--legal-link-weight);
+  font-size: var(--type-heading);
+  font-weight: var(--weight-medium);
   box-shadow: var(--shadow-press);
   transform: translateX(calc(var(--rb-fan-offset) * var(--poker-fan-step-x)))
     translateY(calc(var(--rb-fan-distance) * var(--poker-fan-step-y)))

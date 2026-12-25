@@ -42,7 +42,8 @@ Icon-only buttons add `rb-btn--icon` (36px) or `rb-btn--icon-sm` (28px).
 
 `src/client/ui/page-frame.css` and the `--page-*` tokens give every page one 1200px frame with a 24px gutter (16px on
 phones) and a 64px header, so the logo stays in place from page to page. The logo tile is 32px, the name beside it
-16px / 600. Text pages read in an 800px column. Page titles are 28px, section titles 20px, card titles 16px.
+16px / 600. Text pages read in an 800px column. Page titles are 28px; section titles are 20px and headings inside
+cards and text pages 16px.
 
 ## Board
 

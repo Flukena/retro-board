@@ -37,7 +37,7 @@
   min-height: 6px;
   box-sizing: border-box;
   border: 2px solid var(--accent);
-  border-radius: var(--radius-minimap-viewport);
+  border-radius: var(--radius-sm);
   background: var(--minimap-viewport-bg);
   box-shadow: var(--minimap-viewport-highlight);
   pointer-events: none;

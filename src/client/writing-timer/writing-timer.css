@@ -10,7 +10,7 @@
 
 /* An open 🎉 picker runs along that row from the left, so the countdown steps up a row rather than sit under it. */
 :root:has(.rb-reaction-picker) {
-  --rb-writing-timer-lift-px: calc(var(--writing-timer-height) + var(--space-2));
+  --rb-writing-timer-lift-px: calc(var(--chrome-bar-height) + var(--space-2));
 }
 
 .rb-writing-timer {
@@ -18,9 +18,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  height: var(--writing-timer-height);
+  height: var(--chrome-bar-height);
   padding: 0 var(--space-2) 0 var(--space-3);
-  border: var(--writing-timer-border-width) solid var(--tool-section-border);
+  border: var(--line-width) solid var(--tool-section-border);
   border-radius: var(--radius-pill);
   background: var(--bg-panel);
   color: var(--text);
@@ -30,7 +30,7 @@
 
 .rb-writing-timer__time {
   min-width: var(--writing-timer-time-min-width);
-  font: 700 var(--writing-timer-font-size) var(--font-display);
+  font: 700 var(--type-heading) var(--font-display);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -51,9 +51,9 @@
 }
 
 .rb-writing-timer-start__toggle.rb-writing-timer-start__toggle {
-  width: var(--writing-timer-height);
-  height: var(--writing-timer-height);
-  border: var(--writing-timer-border-width) solid var(--tool-section-border);
+  width: var(--chrome-bar-height);
+  height: var(--chrome-bar-height);
+  border: var(--line-width) solid var(--tool-section-border);
   border-radius: var(--radius-pill);
   background: var(--tool-section-bg);
   box-shadow: var(--tool-frame-shadow);
