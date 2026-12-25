@@ -128,8 +128,12 @@
 }
 
 .rb-topbar-presence__avatar {
-  margin-left: -8px;
   display: inline-flex;
+}
+
+/* The avatars overlap one another, not what stands before them. */
+.rb-topbar-presence__avatar + .rb-topbar-presence__avatar {
+  margin-left: calc(-1 * var(--space-2));
 }
 
 .rb-topbar-presence__extra {
@@ -180,14 +184,15 @@
 
 .rb-topbar-popover__heading {
   font-size: var(--type-caption);
+  font-weight: var(--weight-strong);
   color: var(--text-muted);
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-3);
 }
 
 .rb-topbar-popover__empty {
-  font-size: var(--type-caption);
+  font-size: var(--type-label);
   color: var(--text-faint);
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
 }
 
 .rb-topbar-transfer-row {
@@ -248,4 +253,4 @@
 }
 
 .rb-topbar-layer { display: contents; }
-.rb-topbar-popover__close { width: 100%; justify-content: center; }
+.rb-topbar-popover__close { width: 100%; justify-content: center; margin-top: var(--space-2); }

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ThumbsUp } from 'lucide-react';
 import { Button, ChoiceChip, portalToBody } from '../ui/UiPrimitives.jsx';
 import { ModalShell } from '../ui/ModalShell.jsx';
-import { BUTTON_VARIANT, MODAL_SIZE } from '../ui/ui-variants.js';
+import { BUTTON_VARIANT, DIALOG_ICON_SIZE_PX, MODAL_SIZE } from '../ui/ui-variants.js';
 import { t } from '../ui/i18n.js';
 import { TIMER_MAX_MINUTES, TIMER_MIN_MINUTES, clampTimerMinutes } from '../../domain/countdown.js';
 import {
@@ -10,9 +10,9 @@ import {
   VOTE_LIMIT_MIN_VOTES, VOTE_LIMIT_MAX_VOTES, TIMER_DEFAULT_MINUTES, VOTE_LIMIT_DEFAULT_VOTES,
   clampVoteLimit, timerSetupArguments,
 } from '../../domain/vote-timing.js';
+import '../ui/modals.css';
 import './timer-setup.css';
 
-const SETUP_ICON_SIZE_PX = 16;
 
 function SetupCheckbox({ checked, onChange, label }) {
   return (
@@ -82,9 +82,9 @@ export function TimerSetup({ onClose, onStart, nestedZoneCount }) {
       data-board-shortcuts="off"
       onMouseDown={(event) => event.stopPropagation()}
     >
-      <div className="rb-timer-setup__header">
-        <ThumbsUp size={SETUP_ICON_SIZE_PX} color="var(--accent)" />
-        <strong id="vote-dialog-title">{t('vote.setup.head')}</strong>
+      <div className="rb-dialog__heading">
+        <ThumbsUp size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />
+        <div id="vote-dialog-title" className="rb-dialog__title">{t('vote.setup.head')}</div>
       </div>
       {nestedZoneCount > 0 && (
         <div className="rb-timer-setup__nested">

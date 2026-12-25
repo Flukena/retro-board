@@ -1,7 +1,7 @@
 import React from 'react';
 import { Unlock, AlertCircle, RotateCcw, Upload } from 'lucide-react';
 import { ConfirmDialog, NameDialog, HelpDialog, CommentsDialog, AdminPinDialog, TemplateNameDialog, TEMPLATE_NAME_MODE } from './Modals.jsx';
-import { MODAL_SIZE, BUTTON_VARIANT } from './ui-variants.js';
+import { MODAL_SIZE, BUTTON_VARIANT, DIALOG_ICON_SIZE_PX } from './ui-variants.js';
 import { confirmThenPin } from './confirm-then-pin.js';
 import { importWarningNotes } from './modal-model.js';
 import { MoodCheckDialog } from '../board/MoodCheck.jsx';
@@ -40,7 +40,7 @@ export function BoardDialogs({
       )}
       {confirmUnlockAll && (
         <ConfirmDialog
-          icon={<Unlock size={22} color="var(--accent)" />}
+          icon={<Unlock size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />}
           title={t('unlockAll.confirm.head')}
           body={t('unlockAll.confirm.body')}
           cancelLabel={t('common.cancel')}
@@ -51,7 +51,7 @@ export function BoardDialogs({
       )}
       {confirmResetVotes && (
         <ConfirmDialog
-          icon={<RotateCcw size={22} color="var(--accent)" />}
+          icon={<RotateCcw size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />}
           title={t('reset.confirm.head')}
           body={<>{t('reset.confirm.body')}<br />{t('reset.confirm.body2')}</>}
           cancelLabel={t('common.cancel')}
@@ -63,7 +63,7 @@ export function BoardDialogs({
       {pendingImport && (
         <ConfirmDialog
           size={MODAL_SIZE.MD}
-          icon={<Upload size={22} color="var(--accent)" />}
+          icon={<Upload size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />}
           title={t('import.confirm.head')}
           body={importBusy ? t('import.processing') : t('import.confirm.body', {
             n: pendingImport.items.length, file: pendingImport.name,
@@ -103,7 +103,7 @@ export function BoardDialogs({
       )}
       {confirmClear && (
         <ConfirmDialog
-          icon={<AlertCircle size={22} color="var(--danger)" />}
+          icon={<AlertCircle size={DIALOG_ICON_SIZE_PX} color="var(--danger)" />}
           title={t('clear.confirm.head')}
           body={t('clear.confirm.body')}
           cancelLabel={t('common.cancel')}

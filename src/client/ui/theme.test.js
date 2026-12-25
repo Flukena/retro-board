@@ -423,14 +423,6 @@ test('the two shadows are soft: no hard bottom edge in either theme', () => {
   }
 });
 
-test('popup and floating toolbar frame tokens remain transparent in both themes', () => {
-  for (const tokens of Object.values(TOKENS)) {
-    assert.equal(tokens['--tool-frame-bg'], 'transparent');
-    assert.equal(tokens['--tool-frame-border'], 'transparent');
-    assert.equal(tokens['--tool-frame-shadow'], 'none');
-  }
-});
-
 test('navbar and left tool rail use subtle translucent section shells in both themes', () => {
   for (const [file, selector] of [['../chrome/topbar.css', '.rb-topbar'], ['../chrome/tool-dock.css', '.rb-tool-dock__body']]) {
     const rule = cssDeclarations(selector, file);

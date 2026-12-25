@@ -9,7 +9,7 @@
   max-width: var(--page-reading-width);
   margin: var(--space-8) auto 0;
 }
-.rb-guide-home__title { font-family: var(--font-display); font-size: var(--type-page); line-height: var(--legal-title-line-height); margin: 0; text-wrap: balance; }
+.rb-guide-home__title { font-family: var(--font-display); font-size: var(--type-page); line-height: var(--leading-title); margin: 0; text-wrap-style: balance; }
 .rb-guide-home__lede { color: var(--text-muted); line-height: var(--legal-line-height); margin: 0; }
 .rb-guide-home__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .rb-guide-home__cta-title { flex: 1 1 100%; margin: 0; font-weight: var(--weight-medium); }

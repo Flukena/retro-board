@@ -1,5 +1,3 @@
-.rb-timer-setup__header { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
-.rb-timer-setup__header strong { flex: 1; font-size: var(--type-title); font-weight: var(--weight-strong); color: var(--text); }
 .rb-timer-setup__nested { margin-bottom: var(--space-3); font-size: var(--type-caption); color: var(--text-muted); }
 .rb-timer-setup__row {
   display: flex;

@@ -1,6 +1,3 @@
-/* The browser's own bold is 700, which the scale does not have. */
-:where(h1, h2, h3, h4, strong, b, th) { font-weight: var(--weight-strong); }
-
 .rb-btn {
   box-sizing: border-box;
   display: inline-flex;
@@ -230,6 +227,8 @@ a.rb-menu-item {
   font-family: var(--font-ui);
   accent-color: var(--accent);
 }
+/* Browsers give fields and buttons a text size of their own; these start from the standard one. */
+:where(.rb-icon-btn, .rb-input) { font-size: var(--type-label); }
 /* Native selects match the text fields; the system arrow gives way to the chevron every menu uses. */
 select.rb-input {
   appearance: none;
@@ -325,6 +324,7 @@ select.rb-input:disabled { cursor: not-allowed; }
 
 @media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
   .rb-modal .rb-btn { min-height: var(--modal-touch-target); }
+  :where(.rb-input),
   .rb-modal .rb-input { font-size: var(--modal-input-font-size); }
   select.rb-input { height: var(--control-touch); font-size: var(--modal-input-font-size); }
 }

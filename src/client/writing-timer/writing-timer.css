@@ -58,7 +58,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-2);
+  padding: var(--space-3);
   white-space: nowrap;
 }
 
@@ -66,11 +66,21 @@
 .rb-writing-timer-setup__custom {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
+.rb-writing-timer-setup .rb-choice-chip { padding-inline: var(--space-3); }
+
 .rb-writing-timer-setup__number {
+  flex: 1;
   width: var(--writing-timer-number-width);
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+}
+
+.rb-writing-timer-setup__unit {
+  color: var(--text-muted);
+  font-size: var(--type-label);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -114,12 +124,15 @@
     box-sizing: border-box;
     left: 0;
     translate: none;
+    width: max-content;
     max-width: calc(100vw - var(--rb-mobile-canvas-left-px) - var(--rb-mobile-right-px));
   }
 
   .rb-writing-timer-setup__presets {
     flex-wrap: wrap;
   }
+
+  .rb-writing-timer-setup :is(.rb-choice-chip, .rb-btn, .rb-input) { min-height: var(--control-touch); }
 
   /* While the countdown or the setup shows, the minimap in that row's corner steps aside. */
   :root:has(.rb-writing-timer) .rb-minimap,

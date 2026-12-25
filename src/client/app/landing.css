@@ -118,13 +118,13 @@
   font-family: var(--font-display);
   font-size: var(--landing-hero-title-size);
   font-weight: var(--weight-strong);
-  line-height: var(--landing-hero-title-line-height);
+  line-height: var(--leading-title);
   margin: 0;
   overflow-wrap: anywhere;
-  text-wrap: balance;
+  text-wrap-style: balance;
 }
 .rb-landing__title span { display: block; color: var(--landing-hero-accent); }
-.rb-landing__tagline { font-size: var(--type-title); line-height: var(--landing-footer-line-height); color: var(--text-mid); max-width: var(--landing-lede-max-width); margin: var(--space-3) 0 0; }
+.rb-landing__tagline { font-size: var(--type-title); line-height: var(--leading-text); color: var(--text-mid); max-width: var(--landing-lede-max-width); margin: var(--space-3) 0 0; }
 .rb-landing__trust { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-5); }
 .rb-landing__trust li {
   display: inline-flex;
@@ -234,7 +234,7 @@
 .rb-landing__wall-head { display: flex; align-items: center; gap: var(--space-3); }
 .rb-landing__wall-copy { flex: 1; min-width: 0; }
 .rb-landing__wall-copy h2 { margin: 0; font-family: var(--font-display); font-size: var(--type-title); font-weight: var(--weight-strong); }
-.rb-landing__wall-copy p { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: var(--type-caption); line-height: var(--landing-footer-line-height); }
+.rb-landing__wall-copy p { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: var(--type-caption); line-height: var(--leading-text); }
 .rb-landing__live {
   display: inline-flex;
   align-items: center;
@@ -290,8 +290,8 @@
 .rb-landing__public-icon { display: grid; place-items: center; width: var(--landing-dock-icon-size); height: var(--landing-dock-icon-size); flex: none; border-radius: var(--radius-md); background: var(--brand-tile-bg); color: var(--brand-tile-fg); }
 .rb-landing__public-icon svg { width: var(--space-5); height: var(--space-5); }
 .rb-landing__public-copy { flex: 1; min-width: 0; }
-.rb-landing__public-copy h2 { margin: 0; font: inherit; font-size: var(--type-body); line-height: var(--landing-title-line-height); font-weight: var(--weight-strong); }
-.rb-landing__public-copy p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--type-caption); line-height: var(--landing-footer-line-height); }
+.rb-landing__public-copy h2 { margin: 0; font: inherit; font-size: var(--type-body); line-height: var(--leading-title); font-weight: var(--weight-strong); }
+.rb-landing__public-copy p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--type-caption); line-height: var(--leading-text); }
 .rb-landing__public-bar .rb-public-wall__join {
   flex: none;
   gap: var(--space-2);
@@ -369,9 +369,9 @@
   font-family: var(--font-display);
   font-size: var(--landing-section-title-size);
   font-weight: var(--weight-strong);
-  line-height: var(--landing-title-line-height);
+  line-height: var(--leading-title);
 }
-.rb-landing__lede { max-width: var(--landing-lede-max-width); margin: 0; color: var(--text-mid); font-size: var(--type-title); line-height: var(--landing-footer-line-height); }
+.rb-landing__lede { max-width: var(--landing-lede-max-width); margin: 0; color: var(--text-mid); font-size: var(--type-title); line-height: var(--leading-text); }
 .rb-landing__features,
 .rb-landing__steps,
 .rb-landing__templates { display: grid; gap: var(--space-4); list-style: none; padding: 0; margin: var(--space-6) 0 0; }
@@ -397,7 +397,7 @@
 .rb-landing__template h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--type-title); font-weight: var(--weight-strong); }
 .rb-landing__feature p,
 .rb-landing__template p,
-.rb-landing__steps li { margin: 0; color: var(--text-muted); font-size: var(--type-body); line-height: var(--landing-footer-line-height); }
+.rb-landing__steps li { margin: 0; color: var(--text-muted); font-size: var(--type-body); line-height: var(--leading-text); }
 .rb-landing__steps { grid-template-columns: var(--landing-three-columns); counter-reset: landing-step; }
 .rb-landing__steps li { counter-increment: landing-step; color: var(--text-mid); }
 .rb-landing__steps li::before {
@@ -423,7 +423,7 @@
 .rb-landing__template-actions a:hover,
 .rb-landing__more:hover { text-decoration: underline; }
 .rb-landing__more { margin-top: var(--space-4); }
-.rb-landing__page .rb-landing__template-start { min-height: var(--landing-control-height); padding: 0 var(--space-4); font-weight: var(--weight-medium); color: var(--text); }
+.rb-landing__page .rb-landing__template-start { color: var(--text); }
 .rb-landing__faqs { max-width: var(--page-reading-width); margin-top: var(--space-6); border-top: var(--line-width) solid var(--border); }
 .rb-landing__faq { border-bottom: var(--line-width) solid var(--border); }
 .rb-landing__faq summary {
@@ -441,7 +441,7 @@
 .rb-landing__faq summary::-webkit-details-marker { display: none; }
 .rb-landing__faq summary::after { content: '+'; flex: none; color: var(--accent-text); font-family: var(--font-display); font-size: var(--type-title); }
 .rb-landing__faq[open] summary::after { content: '−'; }
-.rb-landing__faq p { margin: 0 0 var(--space-4); max-width: var(--landing-lede-max-width); color: var(--text-muted); font-size: var(--type-body); line-height: var(--landing-footer-line-height); }
+.rb-landing__faq p { margin: 0 0 var(--space-4); max-width: var(--landing-lede-max-width); color: var(--text-muted); font-size: var(--type-body); line-height: var(--leading-text); }
 
 /* ---- Footer ---- */
 .rb-landing__footer {
@@ -453,7 +453,7 @@
   text-align: center;
   font-size: var(--type-caption);
   color: var(--text-muted);
-  line-height: var(--landing-footer-line-height);
+  line-height: var(--leading-text);
 }
 .rb-landing__footer p { margin: var(--space-3) auto; max-width: var(--landing-lede-max-width); }
 .rb-landing__footer-brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-family: var(--font-display); font-size: var(--type-title); font-weight: var(--weight-strong); }

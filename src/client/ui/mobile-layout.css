@@ -80,6 +80,10 @@
     padding-inline: var(--rb-mobile-gap-px);
   }
 
+  .rb-topbar-controls .rb-divider--vertical {
+    display: none;
+  }
+
   /* Let the scrolling row peek into the clear edge of the pinned More target. */
   .rb-topbar .rb-topbar-menu {
     margin-inline-start: calc(-2 * var(--rb-mobile-gap-px));
@@ -205,8 +209,7 @@
   .rb-zoom-controls.rb-zoom-controls {
     bottom: var(--rb-mobile-zoom-bottom-px);
     right: var(--rb-mobile-right-px);
-    --rb-zoom-button-height: var(--rb-mobile-touch-target-px);
-    --rb-zoom-padding: 0px;
+    padding: 0;
   }
 
   .rb-minimap.rb-minimap {

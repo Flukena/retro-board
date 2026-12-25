@@ -14,7 +14,7 @@
 
 /* Running text on those pages. */
 .rb-landing__page p,
-.rb-legal p { text-wrap: pretty; }
+.rb-legal p { text-wrap-style: pretty; }
 
 .rb-legal__section a,
 .rb-legal__other a,

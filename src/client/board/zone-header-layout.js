@@ -7,7 +7,6 @@ import {
 export const ZONE_HEADER_TOOLS_BASE_FONT_PX = 32;
 export const ZONE_STRIP_SWATCH_SIZE_PX = 24;
 export const ZONE_FONT_VALUE_WIDTH_PX = 32;
-export const ZONE_POPUP_ICON_GLYPH_SIZE_PX = 24;
 const PALETTE_EDGE_GAP_COUNT = 1;
 const FONT_SIZE_BUTTON_COUNT = 2;
 const FONT_SIZE_GAP_COUNT = 2;

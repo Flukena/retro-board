@@ -10,14 +10,16 @@ the scale, so extend the scale here and in `theme.js` first, or do not use the v
 |---|---|---|
 | Text | 12, 13, 14, 16, 20, 28, 40px | `--type-caption` `-label` `-body` `-title` `-heading` `-page` `-display` |
 | Weight | 400, 500, 600 | `--weight-regular` `-medium` `-strong` |
+| Line height | 1.3 titles, 1.6 text | `--leading-title` `--leading-text` |
 | Corners | 6, 8, 12, 16px, capsule, circle | `--radius-sm` `-md` `-lg` `-xl` `-pill` `-round` |
 | Lines | 1px; 1.5px around text fields | `--line-width` `--field-line-width` |
 | Shadows | two | `--shadow-pop` `--shadow-modal` |
 | Control height | 28, 36, 44px | `--control-small` `--control-height` `--control-touch` |
 | Spacing | 4px grid | `--space-1` … `--space-8` |
 
-- **Text.** 13px on controls, 14px for running text, 12px for the smallest notes; nothing is smaller. Headings are
-  600, controls, labels and links 500, the rest 400. No capitals and no letter-spacing: Thai has neither.
+- **Text.** 13px on controls, 14px for running text (16px on pages made for reading), 12px for the smallest notes;
+  nothing is smaller. Headings are 600, controls, labels and links 500, the rest 400. No capitals and no
+  letter-spacing: Thai has neither.
 - **Corners.** 6 for small pieces inside something (menu rows, thumbnails), 8 for buttons and fields, 12 for cards,
   menus and floating bars, 16 for dialogs and large cards. The capsule is for badges, the circle for avatars and dots.
 - **Shadows** belong to things that float: `--shadow-pop` for bars, menus and toasts, `--shadow-modal` for dialogs.
@@ -32,18 +34,22 @@ the scale, so extend the scale here and in `theme.js` first, or do not use the v
 |---|---|
 | `PRIMARY` | The one main action of a screen or dialog |
 | `DEFAULT` | Any other action |
-| `QUIET` | Buttons on a bar or a page header: the bar is the frame, so no border and no fill, also under the pointer |
+| `QUIET` | Buttons on a bar, a countdown or a page header, and the close button of a card: no border and no fill, also under the pointer |
 | `ACTIVE` | A mode that is switched on |
 | `DANGER` | Confirming something that cannot be undone |
 
-Icon-only buttons add `rb-btn--icon` (36px) or `rb-btn--icon-sm` (28px).
+Icon-only buttons add `rb-btn--icon` (36px) or `rb-btn--icon-sm` (28px). A button that floats over the board by itself
+adds `rb-btn--floating`, which gives it the surface and shadow of a bar. The banners at the top of the board keep
+`DEFAULT` and `PRIMARY` for the action they ask for.
 
 ## Pages outside the board
 
 `src/client/ui/page-frame.css` and the `--page-*` tokens give every page one 1200px frame with a 24px gutter (16px on
 phones) and a 64px header, so the logo stays in place from page to page. The logo tile is 32px, the name beside it
 16px / 600. Text pages read in an 800px column. Page titles are 28px; section titles are 20px and headings inside
-cards and text pages 16px.
+cards and text pages 16px. The landing title alone is 40px (28px on phones).
+
+A page that only carries a message (opening a room, a locked room, a crash) uses `MessageScreen` in `src/client/ui/`.
 
 ## Board
 

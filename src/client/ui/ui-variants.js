@@ -67,6 +67,7 @@ export function toastSurfaceKind(type) {
   return type === 'warn' ? SURFACE_KIND.TOAST_WARN : SURFACE_KIND.TOAST;
 }
 
+export const DIALOG_ICON_SIZE_PX = 20;
 export const MODAL_SIZE = Object.freeze({ SM: 'sm', MD: 'md', LG: 'lg' });
 export const MODAL_LAYER = Object.freeze({ DEFAULT: 'default', RAISED: 'raised' });
 const MODAL_SIZE_CLASSES = Object.freeze({

@@ -300,6 +300,7 @@
 }
 .rb-poker-home .rb-poker-home__main .rb-landing__card--recents { width: 100%; margin: 0; }
 /* The guide card's own padding replaces the first heading's top margin. */
+.rb-poker-home__guide { line-height: var(--legal-line-height); }
 .rb-poker-home__guide > .rb-legal__section:first-child h2 { margin-top: 0; }
 /* Phones keep the logo and the way back to the retro board as icons (the link keeps its
    name); the page heading right below already says Planning Poker. */
@@ -320,8 +321,8 @@
   color: var(--text);
 }
 .rb-poker-feature__eyebrow { margin: 0; color: var(--accent-text); font-weight: var(--weight-medium); font-size: var(--type-caption); }
-.rb-poker-feature__title { margin: var(--space-2) 0; font-family: var(--font-display); font-size: var(--type-page); line-height: var(--poker-feature-title-leading); text-wrap: balance; }
-.rb-poker-feature__lede { margin: 0 0 var(--space-4); color: var(--text-muted); }
+.rb-poker-feature__title { margin: var(--space-2) 0; font-family: var(--font-display); font-size: var(--type-page); line-height: var(--leading-title); text-wrap-style: balance; }
+.rb-poker-feature__lede { margin: 0 0 var(--space-4); color: var(--text-muted); line-height: var(--leading-text); }
 .rb-poker-feature__points { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
 .rb-poker-feature__points li { display: flex; align-items: center; gap: var(--space-2); }
 .rb-poker-feature__points svg { color: var(--accent); flex: none; }

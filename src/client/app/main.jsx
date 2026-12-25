@@ -3,6 +3,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import '../ui/native-selection.css';
 import '../ui/theme.js'; // apply CSS variables on <html> before first paint
+import '../ui/base.css';
 import RetroBoard from '../../../RetroBoard.jsx';
 import { establishPublicRoomSession } from '../public-wall/public-room-session.js';
 import HomeRoute from './HomeRoute.jsx';

@@ -7,7 +7,7 @@ import { withChromeModule } from '../../test-support/chrome-test-helper.js';
 import { TOKENS } from '../ui/theme.js';
 import { contrastRatio, parseColor } from '../ui/color-contrast.js';
 import { MIN_NORMAL_TEXT_CONTRAST_RATIO } from '../../test-support/contrast.js';
-import { Z } from '../chrome/chrome-layout.js';
+import { TOPBAR_ICON_SIZE_PX, Z } from '../chrome/chrome-layout.js';
 import { ZONE_HEADER_MENU_BREAKPOINT_PX } from '../../domain/zone-title.js';
 
 const AUTO_ITEM_TITLE_FONT_PX = 20;
@@ -270,7 +270,7 @@ test('zone header owns its local menu, admin icons and timer setup in th/en', as
         }));
         assert.match(html, /lucide-eye-off/);
         assert.match(html, /lucide-thumbs-up/);
-        assert.equal(html.includes('rb-timer-setup__header'), timerSetupOpen);
+        assert.equal(html.includes('id="vote-dialog-title"'), timerSetupOpen);
         assert.equal(html.includes('data-board-shortcuts="off"'), timerSetupOpen);
       }
     }
@@ -385,13 +385,13 @@ test('presence retains both menu structures during exit while the toggle is clos
   });
 });
 
-test('labelled popup row glyphs remain legible', () => {
+test('the zone menu draws its icons at the size of every other menu', () => {
   const css = readFileSync(new URL('./board-cards.css', import.meta.url), 'utf8');
   const glyph = declarations(css, '.rb-zone__tool-popup .rb-zone__icon svg');
   assert.equal(glyph.width, 'var(--zone-popup-icon-size)');
   assert.equal(glyph.height, 'var(--zone-popup-icon-size)');
   for (const tokens of Object.values(TOKENS)) {
-    assert.equal(tokens['--zone-popup-icon-size'], '24px');
+    assert.equal(tokens['--zone-popup-icon-size'], `${TOPBAR_ICON_SIZE_PX.MENU}px`);
   }
 });
 

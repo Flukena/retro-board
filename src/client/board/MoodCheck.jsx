@@ -3,13 +3,12 @@ import { SmilePlus, X } from 'lucide-react';
 import { MOOD_SCALE } from '../../domain/mood-check.js';
 import { ModalShell } from '../ui/ModalShell.jsx';
 import { Button } from '../ui/UiPrimitives.jsx';
-import { BUTTON_VARIANT, MODAL_SIZE } from '../ui/ui-variants.js';
+import { BUTTON_VARIANT, DIALOG_ICON_SIZE_PX, MODAL_SIZE } from '../ui/ui-variants.js';
 import { CHROME_ICON_SIZE_PX, FOLLOW_BANNER_H_PX } from '../chrome/chrome-layout.js';
 import { t } from '../ui/i18n.js';
 import '../voting/vote-results-card.css';
 import './mood-check.css';
 
-const TITLE_ICON_SIZE_PX = 22;
 const moodLabel = (score) => t(`mood.score.${score}`);
 
 /** Asks this person for one score; Skip hides it until they choose Answer in the banner. */
@@ -18,7 +17,7 @@ export function MoodCheckDialog({ onAnswer, onSkip }) {
     <ModalShell size={MODAL_SIZE.SM} labelledBy="mood-check-title" onDismiss={onSkip}>
       <div className="rb-dialog__header">
         <div className="rb-dialog__heading">
-          <SmilePlus size={TITLE_ICON_SIZE_PX} color="var(--accent)" />
+          <SmilePlus size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />
           <div id="mood-check-title" className="rb-dialog__title">{t('mood.question')}</div>
         </div>
       </div>
