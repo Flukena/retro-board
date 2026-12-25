@@ -3,8 +3,8 @@
 One set of sizes for every screen. Colours are not part of it: they stay the Warm Studio colours of
 `src/client/ui/theme.js`. `src/client/ui/ui-standard.test.js` reads every stylesheet and every inline style, and fails
 on a text size, weight, line height, corner, line, ring or shadow outside the scale. So extend the scale here and in
-`theme.js` first, or do not use the value. Heights and spacing are measured in the browser by
-`scripts/spacing-live-check.mjs` and `scripts/mobile-live-check.mjs`.
+`theme.js` first, or do not use the value. Heights, spacing and touch sizes are measured in the browser by the
+`spacing`, `mobile` and `poker` checks of `scripts/live-check-all.mjs`.
 
 ## Scale
 

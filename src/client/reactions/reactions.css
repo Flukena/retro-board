@@ -124,9 +124,12 @@
   }
 
   /* On a phone the open picker takes the rest of the bottom row, scrolling when the emoji do not fit. The zoom
-     controls and minimap step aside while it is open, as they do for the drawing toolbar. */
+     controls and minimap step aside while it is open, as they do for the drawing toolbar. Its full-size emoji fill
+     the row and only its line reaches past it, so it stays clear of the selection toolbar docked above. */
   .rb-reaction-picker {
     left: calc(100% + var(--rb-mobile-gap-px));
+    bottom: calc(-1 * var(--line-width));
+    padding-block: 0;
     max-width: calc(100vw - var(--rb-mobile-canvas-left-px) - var(--rb-mobile-right-px));
     overflow-x: auto;
     overscroll-behavior-x: contain;

@@ -320,6 +320,9 @@ select.rb-input:disabled { cursor: not-allowed; }
 
 .rb-input.rb-input--mono { font-family: var(--font-mono); }
 
+/* The gap of its label sets a checkbox apart from the text, so the box starts at the edge of the column. */
+input[type="checkbox"] { margin-inline: 0; }
+
 .rb-surface.rb-surface--card { box-shadow: none; }
 
 @media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
