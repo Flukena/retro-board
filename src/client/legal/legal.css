@@ -17,20 +17,13 @@
   font-weight: var(--weight-medium);
   text-decoration: none;
 }
-.rb-legal__doc,
-.rb-legal__footer {
-  box-sizing: border-box;
-  width: calc(100% - 2 * var(--page-gutter));
-  max-width: var(--page-reading-width);
-  margin-inline: auto;
-}
 .rb-legal__doc {
   margin-top: var(--space-6);
   background: var(--bg-panel);
   border: var(--line-width) solid var(--border-soft);
   border-radius: var(--radius-xl);
   padding: var(--space-8) var(--space-6);
-  line-height: var(--legal-line-height);
+  line-height: var(--leading-text);
 }
 .rb-legal__title { font-family: var(--font-display); font-size: var(--type-page); line-height: var(--leading-title); margin: 0; text-wrap-style: balance; }
 .rb-legal__date { color: var(--text-muted); margin: var(--space-2) 0 var(--space-6); }

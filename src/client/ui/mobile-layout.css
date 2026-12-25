@@ -11,8 +11,7 @@
     --rb-mobile-resize-knob-px: 14px;
     --rb-mobile-resize-border-px: 2px;
     --rb-mobile-gap-px: 8px;
-    /* Touch-target buttons inside a one-pixel frame. */
-    --rb-mobile-zoom-height-px: calc(var(--rb-mobile-touch-target-px) + 2 * var(--line-width));
+    --rb-mobile-zoom-height-px: var(--rb-mobile-touch-target-px);
     --rb-mobile-selection-height-px: 56px;
     --rb-mobile-header-clearance-px: calc(var(--chrome-topbar-height) + var(--rb-mobile-gap-px));
     --rb-mobile-bottom-px: calc(env(safe-area-inset-bottom, 0px) + var(--rb-mobile-gap-px));
@@ -194,7 +193,7 @@
     overflow-wrap: normal;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.1;
+    line-height: var(--leading-title);
   }
 
   .rb-dock-tile__label > svg[aria-hidden="true"] {
@@ -209,6 +208,8 @@
   .rb-zoom-controls.rb-zoom-controls {
     bottom: var(--rb-mobile-zoom-bottom-px);
     right: var(--rb-mobile-right-px);
+    /* As high as the buttons beside it: its own full-size buttons reach over the line. */
+    height: var(--rb-mobile-zoom-height-px);
     padding: 0;
   }
 

@@ -53,7 +53,7 @@
 .rb-poker-stories__head { font-size: var(--type-title); margin: 0 0 var(--space-3); }
 .rb-poker-stories__add { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
 .rb-poker-stories__add .rb-btn { justify-content: center; }
-.rb-poker-stories__input { padding: var(--space-2) var(--space-3); resize: vertical; font: inherit; }
+.rb-poker-stories__input { padding: var(--space-2) var(--space-3); resize: vertical; }
 .rb-poker-stories__empty { color: var(--text-muted); margin: 0; }
 .rb-poker-stories__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
 .rb-poker-story {
@@ -293,14 +293,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  box-sizing: border-box;
-  width: calc(100% - 2 * var(--page-gutter));
-  max-width: var(--page-reading-width);
-  margin: var(--space-8) auto 0;
+  margin-top: var(--space-8);
 }
 .rb-poker-home .rb-poker-home__main .rb-landing__card--recents { width: 100%; margin: 0; }
 /* The guide card's own padding replaces the first heading's top margin. */
-.rb-poker-home__guide { line-height: var(--legal-line-height); }
+.rb-poker-home__guide { line-height: var(--leading-text); }
 .rb-poker-home__guide > .rb-legal__section:first-child h2 { margin-top: 0; }
 /* Phones keep the logo and the way back to the retro board as icons (the link keeps its
    name); the page heading right below already says Planning Poker. */

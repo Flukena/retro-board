@@ -309,7 +309,7 @@
   font-size: var(--type-heading);
   font-weight: var(--weight-strong);
 }
-.rb-workspace__empty-body { max-width: var(--workspace-empty-body-width); margin: 0; line-height: var(--legal-line-height); color: var(--text-muted); }
+.rb-workspace__empty-body { max-width: var(--workspace-empty-body-width); margin: 0; line-height: var(--leading-text); color: var(--text-muted); }
 .rb-workspace__cta { height: var(--workspace-touch-target); padding: 0 var(--space-5); font-size: var(--type-body); white-space: nowrap; }
 .rb-workspace__create-error { margin: 0; color: var(--danger); font-size: var(--type-body); }
 .rb-workspace__empty .rb-workspace__note { justify-content: center; margin-top: var(--space-2); }

@@ -12,6 +12,17 @@
   padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--page-inline-end) var(--space-2) var(--page-inline-start);
 }
 
+/* The one column of a page made for reading. */
+.rb-legal__doc,
+.rb-legal__footer,
+.rb-guide-home__main,
+.rb-poker-home__main {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: var(--page-reading-width);
+  margin-inline: auto;
+}
+
 /* Running text on those pages. */
 .rb-landing__page p,
 .rb-legal p { text-wrap-style: pretty; }

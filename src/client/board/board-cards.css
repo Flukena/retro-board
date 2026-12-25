@@ -399,7 +399,7 @@
   height: var(--rb-zone-tool-button-size);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-zone-icon);
+  border-radius: var(--radius-md);
   color: var(--text-muted);
   background: transparent;
   cursor: pointer;
@@ -472,7 +472,7 @@
   font-size: var(--zone-icon-size);
   width: var(--rb-zone-tool-button-size);
   height: var(--rb-zone-tool-button-size);
-  border-radius: var(--radius-zone-icon);
+  border-radius: var(--radius-md);
 }
 .rb-zone__tools .rb-icon-btn:hover:not(:disabled) { background: var(--zone-icon-hover-bg); }
 .rb-zone__tool-strip .rb-selection-toolbar__swatches,

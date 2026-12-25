@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { filesUnder } from '../../../scripts/project-files.mjs';
-import { cssRules } from '../../test-support/css-rules.js';
+import { cssRules, declaredValue } from '../../test-support/css-rules.js';
 import { TOKENS } from './theme.js';
 
 const KEYWORD_WEIGHTS = { normal: '400', bold: '700' };
@@ -25,10 +25,10 @@ function resolveToken(value) {
   return token ? resolveToken(TOKENS.light[token]) : value;
 }
 
-function familyAndWeight({ declarations }) {
-  const shorthand = declarations.font?.match(/^(\d{3}|bold|normal)\s.*(var\(--font-[\w-]+\))/);
-  const familyValue = shorthand?.[2] ?? declarations['font-family'];
-  const weightValue = shorthand?.[1] ?? declarations['font-weight'];
+function familyAndWeight(rule) {
+  const shorthand = declaredValue(rule, 'font')?.match(/^(\d{3}|bold|normal)\s.*(var\(--font-[\w-]+\))/);
+  const familyValue = shorthand?.[2] ?? declaredValue(rule, 'font-family');
+  const weightValue = shorthand?.[1] ?? declaredValue(rule, 'font-weight');
   const familyToken = familyValue?.match(FONT_FAMILY_TOKEN_PATTERN)?.[1];
   if (!familyToken || !weightValue) return null;
   const family = TOKENS.light[familyToken].split(',')[0].replaceAll('"', '').trim();
@@ -52,6 +52,6 @@ test('every font weight the CSS asks for is a real loaded face, so Thai headings
 
 test('no landing text is tracked: Thai has no tracked forms, and spacing would split its vowels and tone marks', () => {
   const tracked = cssRules(readRepoFile('src/client/app/landing.css'))
-    .filter(({ declarations }) => declarations['letter-spacing'] && declarations['letter-spacing'] !== 'normal');
+    .filter((rule) => (declaredValue(rule, 'letter-spacing') ?? 'normal') !== 'normal');
   assert.deepEqual(tracked.map(({ selector }) => selector), []);
 });

@@ -125,24 +125,30 @@ test('selector contract distinguishes target compounds from ancestors and incomp
   assert.equal(targetsClass('.rb-input.rb-dialog__pin-input', 'rb-dialog__pin-input', input), true);
 });
 
+// Every dialog, wherever its component lives, takes its shared parts from one stylesheet.
+const DIALOG_CLASS_PATTERN = /^rb-dialog__/;
+const DIALOG_STYLESHEET = './modals.css';
+const readStylesheet = (name) => readFileSync(new URL(name, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const selectorsOf = (css) => [...css.matchAll(/([^{}]+)\{/g)].flatMap((rule) => rule[1].split(','));
+
 // Source-scan owners: the explicit component/stylesheet pairs below. Extractions
 // must update both paths together and retain the last-compound selector contract.
 test('every scoped component class has a compatible stylesheet selector targeting its last compound', () => {
-  for (const [component, ...stylesheets] of [
-    ['./Modals.jsx', './modals.css'], ['./BoardDialogs.jsx', './modals.css'], ['../voting/TimerSetup.jsx', '../voting/timer-setup.css', './modals.css'],
+  for (const [component, stylesheet] of [
+    ['./Modals.jsx', './modals.css'], ['./BoardDialogs.jsx', './modals.css'], ['../voting/TimerSetup.jsx', '../voting/timer-setup.css'],
     ['../board/SelectionToolbar.jsx', '../board/selection-toolbar.css'], ['../app/Landing.jsx', '../app/landing.css'],
     ['../board/MinimapPanel.jsx', '../../domain/minimap.css'], ['../chrome/ToolDock.jsx', '../chrome/tool-dock.css'],
     ['../board/ZoneCard.jsx', '../board/board-cards.css'], ['../board/ZoneToolStrip.jsx', '../board/board-cards.css'], ['../board/StickyCard.jsx', '../board/board-cards.css'], ['../templates/TemplateThumbnail.jsx', '../templates/template-thumbnail.css'],
   ]) {
     const source = readFileSync(new URL(component, import.meta.url), 'utf8');
-    const css = stylesheets.map((name) => readFileSync(new URL(name, import.meta.url), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
     // StickyCard's carousel selector still lives in the board's inline stylesheet.
     const inlineCss = component === '../board/StickyCard.jsx'
       ? COMMENT_CAROUSEL_STYLE
       : '';
-    const selectors = [...(css + inlineCss).matchAll(/([^{}]+)\{/g)].flatMap((rule) => rule[1].split(','));
     for (const elementClasses of classGroups(source)) {
       for (const className of [...elementClasses].filter((name) => COMPONENT_CLASS_PATTERN.test(name))) {
+        const owner = DIALOG_CLASS_PATTERN.test(className) ? DIALOG_STYLESHEET : stylesheet;
+        const selectors = selectorsOf(readStylesheet(owner) + inlineCss);
         assert.ok(selectors.some((selector) => targetsClass(selector, className, elementClasses)),
           component + ': no compatible last-compound selector for .' + className);
       }

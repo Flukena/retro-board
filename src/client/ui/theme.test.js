@@ -402,6 +402,7 @@ const STANDARD_SCALE = Object.freeze({
   '--type-caption': '12px', '--type-label': '13px', '--type-body': '14px', '--type-title': '16px',
   '--type-heading': '20px', '--type-page': '28px', '--type-display': '40px',
   '--weight-regular': '400', '--weight-medium': '500', '--weight-strong': '600',
+  '--leading-title': '1.3', '--leading-text': '1.6',
   '--radius-sm': '6px', '--radius-md': '8px', '--radius-lg': '12px', '--radius-xl': '16px',
   '--line-width': '1px', '--field-line-width': '1.5px',
   '--control-small': '28px', '--control-height': '36px', '--control-touch': '44px',
@@ -417,8 +418,10 @@ test('both themes carry the sizes of the UI standard', () => {
 test('the two shadows are soft: no hard bottom edge in either theme', () => {
   for (const tokens of Object.values(TOKENS)) {
     for (const name of ['--shadow-pop', '--shadow-modal']) {
-      const layers = tokens[name].split(/,(?![^(]*\))/).map((layer) => layer.trim());
-      for (const layer of layers) assert.doesNotMatch(layer, /^0 \d+px 0 /, `${name}: ${layer} has no blur`);
+      for (const layer of tokens[name].split(/,(?![^(]*\))/)) {
+        const [, , blur] = layer.trim().split(/\s+/);
+        assert.ok(Number.parseFloat(blur) > 0, `${name}: ${layer} has no blur`);
+      }
     }
   }
 });

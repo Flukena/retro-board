@@ -169,7 +169,7 @@ export function TopBar({
             <span>{t('admin.claim')}</span>
           </Button>
         )}
-        <div className="rb-topbar-anchor rb-topbar-players">
+        <div className="rb-topbar-anchor">
           <PresenceButton players={players} onClick={() => setPlayerListOpen((open) => !open)} />
           {playerListOpen && (
             <PlayersPopover

@@ -78,7 +78,7 @@
 .rb-dialog__comment-text {
   color: var(--text-mid);
   font-size: var(--type-body);
-  line-height: 1.5;
+  line-height: var(--leading-text);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -138,7 +138,7 @@
 .rb-dialog__help-line {
   font-size: var(--type-label);
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: var(--leading-text);
 }
 
 .rb-dialog__heading {

@@ -1,8 +1,10 @@
 # UI standard
 
 One set of sizes for every screen. Colours are not part of it: they stay the Warm Studio colours of
-`src/client/ui/theme.js`. `src/client/ui/ui-standard.test.js` reads every stylesheet and fails on a value outside
-the scale, so extend the scale here and in `theme.js` first, or do not use the value.
+`src/client/ui/theme.js`. `src/client/ui/ui-standard.test.js` reads every stylesheet and every inline style, and fails
+on a text size, weight, line height, corner, line, ring or shadow outside the scale. So extend the scale here and in
+`theme.js` first, or do not use the value. Heights and spacing are measured in the browser by
+`scripts/spacing-live-check.mjs` and `scripts/mobile-live-check.mjs`.
 
 ## Scale
 
@@ -10,9 +12,9 @@ the scale, so extend the scale here and in `theme.js` first, or do not use the v
 |---|---|---|
 | Text | 12, 13, 14, 16, 20, 28, 40px | `--type-caption` `-label` `-body` `-title` `-heading` `-page` `-display` |
 | Weight | 400, 500, 600 | `--weight-regular` `-medium` `-strong` |
-| Line height | 1.3 titles, 1.6 text | `--leading-title` `--leading-text` |
+| Line height | 1.3 titles, 1.6 text; 1 for a lone glyph or number | `--leading-title` `--leading-text` |
 | Corners | 6, 8, 12, 16px, capsule, circle | `--radius-sm` `-md` `-lg` `-xl` `-pill` `-round` |
-| Lines | 1px; 1.5px around text fields | `--line-width` `--field-line-width` |
+| Lines | 1px; 1.5px around text fields; 2px for the focus ring | `--line-width` `--field-line-width` |
 | Shadows | two | `--shadow-pop` `--shadow-modal` |
 | Control height | 28, 36, 44px | `--control-small` `--control-height` `--control-touch` |
 | Spacing | 4px grid | `--space-1` … `--space-8` |

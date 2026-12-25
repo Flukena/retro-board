@@ -13,7 +13,6 @@ import {
 import '../ui/modals.css';
 import './timer-setup.css';
 
-
 function SetupCheckbox({ checked, onChange, label }) {
   return (
     <label className="rb-timer-setup__checkbox">

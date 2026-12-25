@@ -412,6 +412,9 @@ async function checkCommentsAndSync(mobile, desktop) {
   await mobile.page.locator('[data-tool="sticky"]').tap();
   await mobile.page.locator('.rb-mobile-editor__input').fill(text);
   await finishMobileEdit(mobile);
+  const selectionToolbar = mobile.page.locator('.rb-selection-toolbar');
+  await selectionToolbar.waitFor();
+  await checkFloatingBars(selectionToolbar);
   await mobile.page.getByTitle(word(mobile, 'sticky.privacyToggle.off'), { exact: true }).tap();
   await desktop.page.getByText(text, { exact: true }).waitFor();
   const sticky = desktop.page.locator('.rb-sticky').filter({ hasText: text });
@@ -479,7 +482,7 @@ try {
     await closeTemplates(mobile);
   });
   await step('board: page boundary suppresses pull-to-refresh', () => checkPageBoundary(mobile));
-  await step('tool frames: translucent navbar/rail sections, transparent floating tools and original colored icons in both themes', () => checkIconPresentation(mobile));
+  await step('tool frames: translucent navbar/rail sections, painted floating bars and original colored icons in both themes', () => checkIconPresentation(mobile));
   await step('mobile navbar: visible More and tappable menu at 360/390px', () => checkNavbar(mobile));
   await step('name: cancel three ways, keyboard bounds, focus loop and restore', () => checkName(mobile));
   await step('confirmation and PIN: cancel three ways without destructive submission', () => checkConfirmAndPin(mobile));

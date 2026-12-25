@@ -296,7 +296,7 @@ test('header width, inset, icon sizing and narrow breakpoints use world coordina
       '--zone-icon-button-size': 'calc(var(--rb-zone-title-size) * 1.25)',
       '--zone-icon-size': 'calc(var(--rb-zone-title-size) * 0.75)',
       '--zone-icon-gap': 'calc(var(--rb-zone-title-size) * 0.125)',
-      '--radius-zone-icon': '10px', '--z-zone-header': '4' })) assert.equal(tokens[key], value);
+      '--z-zone-header': '4' })) assert.equal(tokens[key], value);
   }
 });
 
