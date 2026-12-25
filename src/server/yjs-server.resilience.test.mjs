@@ -117,7 +117,7 @@ test('upgrade rejections count status without exposing socket data', async t => 
       ...createRejectionCounters(log), upgrade: (...args) => counts.push(args),
     }) },
   } });
-  const socket = { end() {}, destroy() {}, privateData: 'must not reach counters' };
+  const socket = { on() {}, end() {}, destroy() {}, privateData: 'must not reach counters' };
   state.server.emit('upgrade', { headers: { origin: 'https://hostile.example' } }, socket, Buffer.alloc(0));
   const handle = 'a'.repeat(32);
   state.registry.registeredRoomsByHandle.set(handle, 'doc');
