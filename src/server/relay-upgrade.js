@@ -73,6 +73,8 @@ export function createUpgradeHandler({ settings, roomRegistry, accounting, docs,
   };
 
   const handleUpgrade = (req, socket, head) => {
+    // Node hands over the raw socket without an error listener; an unhandled socket error would end the process.
+    socket.on('error', () => socket.destroy());
     // Origin allowlist — set YJS_ALLOWED_ORIGINS in prod to lock the relay to
     // the public site. Browsers always send Origin on WS handshakes; non-browser
     // clients can spoof it but at least defeats opportunistic CSRF-style abuse

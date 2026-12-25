@@ -1726,7 +1726,7 @@ test('security rejectionCounters preserve exact upgrade status totals', async t 
       return counters;
     } },
   } });
-  const socket = { end() {}, destroy() {} };
+  const socket = { on() {}, end() {}, destroy() {} };
   const upgrade = (origin, target = handle) => state.server.emit('upgrade', {
     url: `/rooms/${target}`, headers: { origin },
   }, socket, Buffer.alloc(0));
