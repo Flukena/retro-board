@@ -3,7 +3,7 @@ services:
   volume-init:
     image: miro-release-volume-init:a2a5a31
   yjs:
-    image: &relay miro-release-yjs:relay-a52c149
+    image: &relay miro-release-yjs:relay-c876d3e
   yjs-public:
     image: *relay
   web:
