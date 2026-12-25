@@ -44,8 +44,17 @@ for (const [name, values, mapper] of CONTRACTS) {
 
 test('top-bar activity selects the active variant only when active', () => {
   assert.equal(topBarButtonVariant({ active: true }), BUTTON_VARIANT.ACTIVE);
-  assert.equal(topBarButtonVariant({ active: false }), BUTTON_VARIANT.DEFAULT);
-  assert.equal(topBarButtonVariant({}), BUTTON_VARIANT.DEFAULT);
+  assert.equal(topBarButtonVariant({ active: false }), BUTTON_VARIANT.QUIET);
+  assert.equal(topBarButtonVariant({}), BUTTON_VARIANT.QUIET);
+});
+
+test('a quiet button has no border and no fill, also under the pointer', () => {
+  const css = readFileSync(new URL('./ui.css', import.meta.url), 'utf8');
+  const rest = css.match(/\.rb-btn--quiet \{([^}]+)\}/)[1];
+  assert.match(rest, /background: transparent;/);
+  assert.match(rest, /border-color: transparent;/);
+  const framedHover = css.match(/\.rb-btn:hover:not\(([^)]*)\) \{\s*background: var\(--bg-panel-2\)/)[1];
+  assert.ok(framedHover.includes('.rb-btn--quiet'), 'the framed hover fill must not reach quiet buttons');
 });
 
 test('choice selection and toast severity choose exclusive appearances', () => {

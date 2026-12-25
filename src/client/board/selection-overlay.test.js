@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { selectionLayerAttributes, paintSelectionOverlay, cacheSelectionToolbarBounds } from './selection-overlay.js';
+import { TOOLBAR_MIN_ANCHOR_PX } from '../chrome/chrome-layout.js';
 
 function style(initial = {}) { return { ...initial, setProperty(name, value) { this[name] = value; } }; }
 function fixture(kind = 'group') {
@@ -31,7 +32,7 @@ test('group corners, bounds and toolbar update together without layout reads or 
   paintSelectionOverlay({ x: 20.5, y: -30.25, zoom: 0.5 }, layer);
   assert.deepEqual(handles.map(handle => [handle.style.left, handle.style.top]), [['70.625px', '70px'], ['110.875px', '70px'], ['70.625px', '100.125px'], ['110.875px', '100.125px']]);
   assert.equal(bounds.style.width, '40.25px'); assert.equal(bounds.style.height, '30.125px');
-  assert.equal(toolbar.style['--rb-selection-anchor-x-px'], '254px'); assert.equal(toolbar.style['--rb-selection-anchor-y-px'], '124px');
+  assert.equal(toolbar.style['--rb-selection-anchor-x-px'], '254px'); assert.equal(toolbar.style['--rb-selection-anchor-y-px'], `${TOOLBAR_MIN_ANCHOR_PX}px`, 'held below the top bar');
   paintSelectionOverlay({ x: 400, y: 0, zoom: 2 }, layer);
   assert.equal(toolbar.style['--rb-selection-anchor-x-px'], '681px'); assert.equal(toolbar.style['--rb-selection-anchor-y-px'], '387px');
   for (const handle of handles) { assert.equal(handle.style.width, '44px'); assert.equal(handle.style.borderWidth, '2px'); }

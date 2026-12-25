@@ -18,19 +18,10 @@
 }
 .rb-poker-notice section { display: grid; gap: var(--space-4); justify-items: center; }
 
-.rb-poker-header {
-  max-width: var(--poker-max-width);
-  margin: 0 auto;
-  padding: var(--space-4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
 .rb-poker-header__brand {
   font-family: var(--font-display);
-  font-size: var(--poker-title-size);
-  font-weight: var(--legal-link-weight);
+  font-size: var(--type-title);
+  font-weight: var(--weight-strong);
   color: var(--text);
   text-decoration: none;
 }
@@ -38,9 +29,7 @@
 .rb-poker-header__tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
 .rb-poker__body {
-  max-width: var(--poker-max-width);
-  margin: 0 auto;
-  padding: 0 var(--space-4) var(--space-8);
+  padding: 0 var(--page-inline-end) var(--space-8) var(--page-inline-start);
   display: grid;
   grid-template-columns: var(--poker-sidebar-width) 1fr;
   gap: var(--space-4);

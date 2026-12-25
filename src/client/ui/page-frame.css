@@ -1,0 +1,13 @@
+/* The frame of every page outside the board (docs/ui-standard.md): one header height, and one left edge that
+   the logo and the content below it share at every window width. */
+.rb-landing__masthead,
+.rb-legal__bar,
+.rb-poker-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: calc(var(--page-header-height) + env(safe-area-inset-top, 0px));
+  padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--page-inline-end) var(--space-2) var(--page-inline-start);
+}

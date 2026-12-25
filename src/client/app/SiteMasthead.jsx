@@ -4,12 +4,14 @@ import { t, useLang } from '../ui/i18n.js';
 import { LanguagePicker } from '../ui/LanguagePicker.jsx';
 import { useTheme, nextThemePref } from '../ui/theme.js';
 import { Button } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT } from '../ui/ui-variants.js';
 import { pageHref } from '../seo/page-links.js';
 import AccountMenu from '../account/AccountMenu.jsx';
 import { TOPBAR_ICON_SIZE_PX } from '../chrome/chrome-layout.js';
+import '../ui/page-frame.css';
 import './landing.css';
 
-const BRAND_ICON_SIZE_PX = 22;
+const BRAND_ICON_SIZE_PX = 18;
 const THEME_ICONS = Object.freeze({ auto: Monitor, dark: Moon, light: Sun });
 
 function CornerToggles() {
@@ -21,7 +23,8 @@ function CornerToggles() {
       <AccountMenu />
       <LanguagePicker />
       <Button
-        className="rb-btn--pill"
+        variant={BUTTON_VARIANT.QUIET}
+        className="rb-btn--icon"
         onClick={() => setThemePref(nextThemePref(themePref))}
         title={themeTitle}
         aria-label={themeTitle}

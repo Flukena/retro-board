@@ -39,7 +39,7 @@ export default function PokerGuidePage() {
   useLang();
   const { recents, remove } = useRecentRooms(ROOM_KIND.POKER);
   const retroLink = (
-    <a className="rb-btn rb-btn--pill rb-poker-home__retro" href={pageHref(RETRO_HOME_PATH)} aria-label={t('pokerPage.retroLink')} title={t('pokerPage.retroLink')}>
+    <a className="rb-btn rb-poker-home__retro" href={pageHref(RETRO_HOME_PATH)} aria-label={t('pokerPage.retroLink')} title={t('pokerPage.retroLink')}>
       <Sparkles size={RETRO_ICON_SIZE_PX} aria-hidden="true" />
       <span className="rb-poker-home__retro-label">{t('pokerPage.retroLink')}</span>
     </a>

@@ -77,7 +77,7 @@ test('frame CSS preserves geometry ownership and uses a more specific focus rule
   assert.match(panelRule[2], /background: var\(--bg-panel\);/);
   assert.match(panelRule[2], /border: var\(--rb-minimap-border\) solid var\(--border\);/);
   assert.match(panelRule[2], /border-radius: var\(--radius-lg\);/);
-  assert.match(panelRule[2], /box-shadow: var\(--shadow-card\);/);
+  assert.match(panelRule[2], /box-shadow: var\(--shadow-pop\);/);
   assert.match(panelRule[2], /padding: var\(--rb-minimap-padding\);/);
   assert.doesNotMatch(css, /rb-minimap__(?:header|title|zoom)|backdrop-filter/);
   assert.match(panelRule[2], /opacity:\s*0\s*;/);

@@ -39,47 +39,37 @@
 .rb-landing__masthead {
   position: relative;
   z-index: var(--landing-corner-layer);
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding:
-    calc(var(--space-6) + env(safe-area-inset-top, 0px))
-    calc(var(--landing-hero-padding) + env(safe-area-inset-right, 0px))
-    0
-    calc(var(--landing-hero-padding) + env(safe-area-inset-left, 0px));
 }
 .rb-landing__identity {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-width: 0;
   color: inherit;
   text-decoration: none;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
 }
 .rb-landing__identity:focus-visible,
 .rb-landing__nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.rb-landing__page .rb-landing__masthead { flex-wrap: wrap; }
 .rb-landing__page .rb-landing__identity { flex-shrink: 0; }
-.rb-landing__wordmark { font-family: var(--font-display); font-size: var(--landing-wordmark-size); font-weight: var(--landing-title-font-weight); white-space: nowrap; }
+.rb-landing__wordmark { font-family: var(--font-display); font-size: var(--type-title); font-weight: var(--weight-strong); white-space: nowrap; }
 .rb-landing__nav { display: flex; gap: var(--space-1); margin-left: auto; }
 .rb-landing__nav a {
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   color: var(--text-mid);
-  font-size: var(--landing-control-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-size: var(--type-body);
+  font-weight: var(--weight-medium);
   text-decoration: none;
 }
-.rb-landing__nav a:hover { background: var(--bg-panel-2); color: var(--text); }
-.rb-landing__corner { position: relative; flex: 0 0 auto; display: flex; gap: var(--space-2); }
-.rb-landing__corner .rb-btn { box-shadow: var(--landing-chrome-shadow); }
+.rb-landing__nav a:hover { color: var(--text); }
+.rb-landing__corner { position: relative; flex: 0 0 auto; display: flex; gap: var(--space-1); }
 .rb-landing__brand {
   background: var(--brand-tile-bg);
   color: var(--brand-tile-fg);
-  border-radius: var(--radius-lg);
-  width: var(--landing-logo-size);
-  height: var(--landing-logo-size);
+  border-radius: var(--radius-md);
+  width: var(--page-logo-size);
+  height: var(--page-logo-size);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -533,8 +523,6 @@
 }
 @media (max-width: 599px) {
   .rb-landing__page {
-    --landing-wordmark-size: var(--landing-wordmark-mobile-size);
-    --landing-logo-size: var(--landing-mobile-logo-size);
     --landing-panel-shadow: var(--landing-panel-shadow-mobile);
     --landing-hero-padding: var(--space-4);
     --landing-hero-title-size: var(--landing-hero-mobile-title-size);
@@ -543,8 +531,6 @@
     --landing-recents-padding: var(--space-4);
     --landing-dock-icon-size: var(--landing-dock-icon-mobile-size);
   }
-  .rb-landing__masthead { padding-top: calc(var(--space-4) + env(safe-area-inset-top, 0px)); gap: var(--space-2); }
-  .rb-landing__identity { gap: var(--space-2); }
   .rb-landing__page .rb-landing__corner { display: contents; }
   .rb-landing__page .rb-landing__corner > .rb-account,
   .rb-landing__page .rb-landing__corner > .rb-lang-picker { margin-inline-start: auto; max-width: 100%; }
@@ -559,7 +545,6 @@
   .rb-landing__public-bar .rb-public-wall__join { padding: 0 var(--space-3); }
 }
 @media (max-width: 359px) {
-  .rb-landing__page { --landing-wordmark-size: var(--landing-compact-wordmark-size); --landing-logo-size: var(--landing-compact-logo-size); }
   .rb-landing__page .rb-landing__identity,
   .rb-landing__page .rb-account__signin { gap: var(--space-1); }
   .rb-landing__page .rb-account__signin { padding-inline: var(--space-2); }
@@ -567,7 +552,6 @@
 }
 @media (max-height: 560px) and (min-width: 600px) {
   .rb-landing__page { --landing-hero-title-size: var(--landing-compact-title-size); --landing-hero-padding: var(--space-6); }
-  .rb-landing__masthead { padding-top: var(--space-3); }
   .rb-landing__hero-layout { padding-top: var(--space-4); }
   .rb-landing__start .rb-landing__description { display: none; }
 }

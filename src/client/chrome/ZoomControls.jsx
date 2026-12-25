@@ -1,6 +1,7 @@
 import React from 'react';
 import { ZoomOut, ZoomIn, Maximize2 } from 'lucide-react';
 import { Button } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT } from '../ui/ui-variants.js';
 import {
   DOCK_INSET_PX, ZOOM_BUTTON_H_PX, ZOOM_PADDING_PX, CHROME_BORDER_PX,
   CHROME_ICON_SIZE_PX, Z,
@@ -19,16 +20,16 @@ export function ZoomControls({ percentage, onZoomOut, onResetZoom, onZoomIn, onF
         '--rb-chrome-border': `${CHROME_BORDER_PX}px`,
       }}
     >
-      <Button className="rb-btn--icon-sm" title={t('zoom.out')} onClick={onZoomOut}>
+      <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon-sm" title={t('zoom.out')} onClick={onZoomOut}>
         <ZoomOut size={CHROME_ICON_SIZE_PX.TOOL} />
       </Button>
-      <Button className="rb-zoom-percentage rb-btn--mono" title={t('zoom.reset')} onClick={onResetZoom}>
+      <Button variant={BUTTON_VARIANT.QUIET} className="rb-zoom-percentage" title={t('zoom.reset')} onClick={onResetZoom}>
         {percentage}%
       </Button>
-      <Button className="rb-btn--icon-sm" title={t('zoom.in')} onClick={onZoomIn}>
+      <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon-sm" title={t('zoom.in')} onClick={onZoomIn}>
         <ZoomIn size={CHROME_ICON_SIZE_PX.TOOL} />
       </Button>
-      <Button className="rb-btn--icon-sm" title={t('zoom.fit')} onClick={onFitToContent}>
+      <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon-sm" title={t('zoom.fit')} onClick={onFitToContent}>
         <Maximize2 size={CHROME_ICON_SIZE_PX.TOOL} />
       </Button>
     </div>

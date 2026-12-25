@@ -5,6 +5,7 @@ import { Button, IconButton } from '../ui/UiPrimitives.jsx';
 import { t, useLang } from '../ui/i18n.js';
 import { POKER_DECKS } from '../../domain/poker-deck.js';
 import { deckNameKey } from './poker-format.js';
+import '../ui/page-frame.css';
 
 const ICON_SIZE_PX = 16;
 

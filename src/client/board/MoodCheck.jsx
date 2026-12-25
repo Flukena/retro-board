@@ -44,8 +44,8 @@ export function MoodBanner({ banner, onReopen, onClose }) {
     <div role="status" className="rb-follow-banner" style={{ '--rb-follow-banner-height': `${FOLLOW_BANNER_H_PX}px` }}>
       <SmilePlus size={CHROME_ICON_SIZE_PX.TOOL} color="var(--accent)" />
       <span className="rb-follow-name">{t('mood.answered', { n: banner.count })}</span>
-      {!banner.answered && <Button className="rb-btn--pill" onClick={onReopen}>{t('mood.answer')}</Button>}
-      {banner.canClose && <Button className="rb-btn--pill" onClick={onClose}>{t('mood.close')}</Button>}
+      {!banner.answered && <Button onClick={onReopen}>{t('mood.answer')}</Button>}
+      {banner.canClose && <Button onClick={onClose}>{t('mood.close')}</Button>}
     </div>
   );
 }

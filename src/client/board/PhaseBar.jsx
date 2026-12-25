@@ -19,7 +19,7 @@ function PhaseShortcut({ shortcut, onShortcut }) {
   const { Icon, label } = SHORTCUT_VIEW[shortcut.kind];
   const text = label(shortcut);
   return (
-    <Button className="rb-btn--pill" title={text} onClick={() => onShortcut(shortcut)}>
+    <Button title={text} onClick={() => onShortcut(shortcut)}>
       <Icon size={CHROME_ICON_SIZE_PX.SMALL} /> {text}
     </Button>
   );
@@ -45,7 +45,7 @@ export function PhaseBar({ bar, onShortcut, onAdvance }) {
       <span className="rb-phase-elapsed">{t('phase.elapsed', { n: bar.elapsedMinutes })}</span>
       {bar.shortcut && <PhaseShortcut shortcut={bar.shortcut} onShortcut={onShortcut} />}
       {bar.canAdvance && (
-        <Button className="rb-btn--pill" variant={BUTTON_VARIANT.PRIMARY} title={advanceLabel} onClick={onAdvance}>
+        <Button variant={BUTTON_VARIANT.PRIMARY} title={advanceLabel} onClick={onAdvance}>
           {advanceLabel} <AdvanceIcon size={CHROME_ICON_SIZE_PX.SMALL} />
         </Button>
       )}

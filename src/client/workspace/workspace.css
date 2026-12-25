@@ -1,8 +1,6 @@
 /* "My boards", the signed-in home page. It has its own root class (not .rb-landing__page),
    so the hinted-landing guard never hides it; the masthead keeps SiteMasthead's landing styles. */
 .rb-workspace {
-  --landing-logo-size: var(--landing-compact-logo-size);
-  --landing-wordmark-size: var(--landing-wordmark-mobile-size);
   position: fixed;
   inset: 0;
   overflow: auto;
@@ -12,24 +10,11 @@
   color: var(--text);
   font-family: var(--font-ui);
 }
-/* Masthead and page share one centred column: a gutter, or more once the window is wider than the column,
-   plus the notch insets that viewport-fit=cover exposes. */
-.rb-workspace .rb-landing__masthead,
-.rb-workspace__main {
-  --rb-workspace-inline: max(var(--workspace-gutter), calc((100% - var(--workspace-max-width)) / 2 + var(--workspace-gutter)));
-  padding-left: calc(var(--rb-workspace-inline) + env(safe-area-inset-left, 0px));
-  padding-right: calc(var(--rb-workspace-inline) + env(safe-area-inset-right, 0px));
-}
-/* Wraps instead of scrolling sideways when the account, language and create controls outgrow one row. */
 .rb-workspace .rb-landing__masthead {
   flex: 0 0 auto;
-  flex-wrap: wrap;
-  row-gap: var(--space-2);
-  padding-block: calc(var(--space-3) + env(safe-area-inset-top, 0px)) var(--space-3);
   background: var(--bg-panel);
-  border-bottom: var(--workspace-border-width) solid var(--border);
+  border-bottom: var(--line-width) solid var(--border);
 }
-.rb-workspace .rb-landing__brand { border-radius: var(--radius-md); }
 .rb-workspace__create { display: flex; }
 
 /* ---- Create menu ---- */
@@ -64,7 +49,7 @@
   flex-direction: column;
   box-sizing: border-box;
   width: 100%;
-  padding-block: var(--space-8) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  padding: var(--space-8) var(--page-inline-end) calc(var(--space-8) + env(safe-area-inset-bottom, 0px)) var(--page-inline-start);
 }
 
 /* ---- Heading, search and sort ---- */
@@ -360,8 +345,6 @@
 }
 /* Phones keep the logo, the account, the toggles and the create button on the first row. */
 @media (max-width: 599px) {
-  .rb-workspace { --workspace-gutter: var(--space-4); }
-  .rb-workspace .rb-landing__masthead { gap: var(--space-2); }
   .rb-workspace .rb-landing__wordmark,
   .rb-workspace .rb-account__plan,
   .rb-workspace__sort-label { display: none; }

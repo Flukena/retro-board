@@ -15,7 +15,7 @@ export function ZonePreview({ zonePreview }) {
                 height: zonePreview.h,
                 background: 'var(--zone-preview-bg)',
                 border: '2px dashed var(--zone-preview-border)',
-                borderRadius: 'var(--radius-md)',
+                borderRadius: 'var(--radius-lg)',
                 pointerEvents: 'none',
               }}
             />

@@ -6,16 +6,8 @@
   overflow-y: auto;
   height: 100%;
   box-sizing: border-box;
-  padding: var(--space-4);
 }
-.rb-legal__bar {
-  max-width: var(--legal-max-width);
-  margin: 0 auto var(--space-6);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-}
+.rb-legal__bar { justify-content: space-between; }
 .rb-legal__bar > :only-child { margin-left: auto; }
 .rb-legal__home {
   display: inline-flex;

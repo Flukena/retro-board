@@ -581,7 +581,7 @@
   box-sizing: border-box;
   background: var(--bg-panel);
   border: var(--zone-popup-border-width) solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-pop);
   font-family: var(--font-ui);
   font-size: var(--zone-popup-font-size);

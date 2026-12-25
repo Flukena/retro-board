@@ -127,12 +127,9 @@ test('Templates places a decorative chevron after its label and reflects popover
 test('dock tiles reserve the design border and radius and use theme colors when pressed', () => {
   const css = readFileSync(new URL('./tool-dock.css', import.meta.url), 'utf8');
   assert.match(css, /border: var\(--rb-chrome-border\) solid transparent;/);
-  assert.match(css, /border-radius: var\(--radius-dock-tile\);/);
+  assert.match(css, /\.rb-dock-tile \{[^}]*border-radius: var\(--radius-md\);/);
   assert.match(css, /\.rb-dock-tile\[aria-pressed="true"\]\s*\{\s*border-color: var\(--border\);/);
   assert.match(css, /\.rb-dock-tile\[aria-pressed="true"\]\s*\{\s*background: var\(--bg-panel-2\);\s*color: var\(--text\);/);
-  for (const tokens of Object.values(TOKENS)) {
-    assert.equal(tokens['--radius-dock-tile'], '14px');
-  }
 });
 
 test('open templates raise the whole fixed rail above zoom and header while closed tools retain dock order', async () => {

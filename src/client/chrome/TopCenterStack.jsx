@@ -29,7 +29,7 @@ function FollowBanner({ follow, onStopFollowing }) {
       <span className="rb-follow-name">{t(follow.presenter ? 'presenter.following' : 'follow.active', { name: follow.name })}</span>
       {follow.waiting && <span className="rb-follow-waiting">{t('follow.waiting')}</span>}
       <Button
-        className="rb-btn--icon-sm rb-btn--pill"
+        className="rb-btn--icon-sm"
         onClick={onStopFollowing}
         title={t('follow.stop')}
         aria-label={t('follow.stop')}
@@ -50,7 +50,7 @@ export function PresenterBanner({ presenter }) {
       <span className="rb-follow-name">
         {presenting ? t('presenter.presenting') : t('presenter.invite', { name: presenter.name })}
       </span>
-      <Button className="rb-btn--pill" onClick={presenter.onAction} title={label}>{label}</Button>
+      <Button onClick={presenter.onAction} title={label}>{label}</Button>
     </div>
   );
 }

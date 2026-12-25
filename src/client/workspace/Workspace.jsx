@@ -78,7 +78,7 @@ function EmptyState({ canCreate, creating, createError, onCreateFirst }) {
         className="rb-workspace__empty-art" />
       <h2 id={EMPTY_TITLE_ID} className="rb-workspace__empty-title">{t('workspace.empty.title')}</h2>
       <p className="rb-workspace__empty-body">{t('workspace.empty.body')}</p>
-      <Button variant={BUTTON_VARIANT.PRIMARY} className="rb-btn--pill rb-workspace__cta" disabled={creating || !canCreate}
+      <Button variant={BUTTON_VARIANT.PRIMARY} className="rb-workspace__cta" disabled={creating || !canCreate}
         onClick={onCreateFirst}>
         <Plus size={CTA_ICON_SIZE_PX} aria-hidden="true" />{t('workspace.empty.create')}
       </Button>

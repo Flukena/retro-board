@@ -7,6 +7,7 @@ import { starterFormat, starterSlugs } from '../templates/starter-formats.js';
 import { AGILE_GUIDE_PATH } from '../seo/seo-pages.js';
 import { pageHref } from '../seo/page-links.js';
 import LanguageLinks from '../seo/LanguageLinks.jsx';
+import '../ui/page-frame.css';
 import '../legal/legal.css';
 import '../templates/template-page.css';
 

@@ -79,10 +79,10 @@ function GuideCallToAction() {
   return (
     <Surface kind={SURFACE_KIND.CARD} className="rb-landing__card rb-guide-home__cta">
       <p className="rb-guide-home__cta-title">{t('agileGuide.cta.title')}</p>
-      <a className="rb-btn rb-btn--primary rb-btn--pill" href={pageHref(RETRO_HOME_PATH)}>
+      <a className="rb-btn rb-btn--primary" href={pageHref(RETRO_HOME_PATH)}>
         <Sparkles size={CTA_ICON_SIZE_PX} aria-hidden="true" />{t('agileGuide.cta.retro')}
       </a>
-      <a className="rb-btn rb-btn--pill" href={pageHref(PLANNING_POKER_PATH)}>
+      <a className="rb-btn" href={pageHref(PLANNING_POKER_PATH)}>
         <Spade size={CTA_ICON_SIZE_PX} aria-hidden="true" />{t('agileGuide.cta.poker')}
       </a>
     </Surface>
