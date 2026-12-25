@@ -1,0 +1,2 @@
+/* Shared by every page, the maintainer's included. The browser's own bold is 700, which the scale does not have. */
+:where(h1, h2, h3, h4, strong, b, th) { font-weight: var(--weight-strong); }

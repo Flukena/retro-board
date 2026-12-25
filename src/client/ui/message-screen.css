@@ -1,0 +1,36 @@
+.rb-message-screen {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: var(--page-gutter);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+.rb-surface.rb-message-screen__card {
+  width: 100%;
+  max-width: var(--message-screen-width);
+  padding: var(--modal-padding);
+  border-radius: var(--radius-xl);
+}
+.rb-message-screen__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-heading);
+  text-wrap-style: balance;
+}
+.rb-message-screen__body {
+  margin: 0 0 var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--type-body);
+  line-height: var(--leading-text);
+}
+/* Nothing follows the text while a room link is still being checked. */
+.rb-message-screen__body:last-child { margin-bottom: 0; }
+.rb-message-screen__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+
+@media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
+  .rb-message-screen .rb-btn { min-height: var(--control-touch); }
+}

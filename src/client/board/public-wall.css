@@ -3,8 +3,8 @@
   position: relative;
   aspect-ratio: var(--rb-public-scene-aspect-ratio);
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: var(--line-width) solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--bg);
   margin-block: var(--space-4);
 }

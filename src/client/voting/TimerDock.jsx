@@ -15,6 +15,7 @@ function TimerAdminActions({ zoneId, onExtendTimer, onStopTimer }) {
       {TIMER_EXTEND_MINUTES.map((minutes) => (
         <Button
           key={minutes}
+          variant={BUTTON_VARIANT.QUIET}
           title={t('topbar.extend', { n: minutes })}
           onClick={() => onExtendTimer(zoneId, minutes)}
         >

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LocateFixed, Presentation, X } from 'lucide-react';
 import { PRESENTER_BANNER } from '../../domain/presenter.js';
 import { Button } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT } from '../ui/ui-variants.js';
 import { visibleVoteResultZones, dismissResult, resultDismissalStorage } from '../voting/vote-results-dismissal.js';
 import { VoteResultsCards } from '../voting/VoteResultsCard.jsx';
 import { TimerDock } from '../voting/TimerDock.jsx';
@@ -29,7 +30,8 @@ function FollowBanner({ follow, onStopFollowing }) {
       <span className="rb-follow-name">{t(follow.presenter ? 'presenter.following' : 'follow.active', { name: follow.name })}</span>
       {follow.waiting && <span className="rb-follow-waiting">{t('follow.waiting')}</span>}
       <Button
-        className="rb-btn--icon-sm rb-btn--pill"
+        variant={BUTTON_VARIANT.QUIET}
+        className="rb-btn--icon-sm"
         onClick={onStopFollowing}
         title={t('follow.stop')}
         aria-label={t('follow.stop')}
@@ -50,7 +52,7 @@ export function PresenterBanner({ presenter }) {
       <span className="rb-follow-name">
         {presenting ? t('presenter.presenting') : t('presenter.invite', { name: presenter.name })}
       </span>
-      <Button className="rb-btn--pill" onClick={presenter.onAction} title={label}>{label}</Button>
+      <Button onClick={presenter.onAction} title={label}>{label}</Button>
     </div>
   );
 }

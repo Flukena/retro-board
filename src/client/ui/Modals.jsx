@@ -3,7 +3,7 @@ import { Lock, Trash2, MessageSquare, HelpCircle } from 'lucide-react';
 import { BOARD_SHORTCUTS } from '../board/board-shortcuts.js';
 import { ModalShell } from './ModalShell.jsx';
 import { Button, IconButton } from './UiPrimitives.jsx';
-import { BUTTON_VARIANT, MODAL_SIZE, MODAL_LAYER } from './ui-variants.js';
+import { BUTTON_VARIANT, DIALOG_ICON_SIZE_PX, MODAL_SIZE, MODAL_LAYER } from './ui-variants.js';
 import { COMMENT_MAX_LEN } from '../../domain/comment-schema.js';
 import { DISPLAY_NAME_MAX_LENGTH, TEMPLATE_NAME_MAX_LENGTH } from '../../domain/security-boundaries.js';
 import { pinValidity, sanitizePin, TEMPLATE_NAME_MODE, templateNameKeys, templateNameCanSubmit } from './modal-model.js';
@@ -32,7 +32,7 @@ export function CommentsDialog({ item, comments, editingAllowed, onAdd, onDelete
       <div className="rb-dialog__comments">
         <div className="rb-dialog__header">
           <div className="rb-dialog__heading">
-            <MessageSquare size={22} color="var(--accent)" />
+            <MessageSquare size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />
             <div id="comments-dialog-title" className="rb-dialog__title">{t('comments.title')}</div>
           </div>
         </div>
@@ -130,13 +130,13 @@ export function AdminPinDialog({ isSetting, error, onCancel, onSubmit }) {
       onDismiss={onCancel}
       dismissDisabled={busy}
     >
-      <div className="rb-dialog__pin-heading">
-        <Lock size={20} color="var(--accent)" />
+      <div className="rb-dialog__heading">
+        <Lock size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />
         <div id="pin-dialog-title" className="rb-dialog__title">
           {isSetting ? t('pin.setHead') : t('pin.verifyHead')}
         </div>
       </div>
-      <div className="rb-dialog__pin-body">
+      <div className="rb-dialog__body">
         {isSetting
           ? t('pin.setBody')
           : t('pin.verifyBody')}
@@ -207,7 +207,7 @@ export function TemplateNameDialog({ mode, initialName = '', zoneCount, onSubmit
       labelledBy="template-dialog-title"
       onDismiss={onClose}
     >
-      <div id="template-dialog-title" className="rb-dialog__title rb-dialog__template-heading">
+      <div id="template-dialog-title" className="rb-dialog__title">
         {t(keys.heading)}
       </div>
       {mode === TEMPLATE_NAME_MODE.SAVE && <div className="rb-dialog__body">{t('tmpl.saveDialog.count', { n: zoneCount })}</div>}
@@ -220,7 +220,7 @@ export function TemplateNameDialog({ mode, initialName = '', zoneCount, onSubmit
           if (e.key === 'Enter') submit();
         }}
         placeholder={t('tmpl.saveDialog.placeholder')}
-        className="rb-input rb-dialog__input rb-dialog__input--template"
+        className="rb-input rb-dialog__input"
       />
       <div className="rb-dialog__actions rb-dialog__actions--spaced">
         <Button
@@ -250,7 +250,7 @@ export function HelpDialog({ sections, onClose }) {
       <div className="rb-dialog__scroll">
         <div className="rb-dialog__header">
           <div className="rb-dialog__heading">
-            <HelpCircle size={22} color="var(--accent)" />
+            <HelpCircle size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />
             <div id="help-dialog-title" className="rb-dialog__title">{t('help.title')}</div>
           </div>
         </div>
@@ -330,7 +330,7 @@ export function ConfirmDialog({
 export function NameDialog({ draft, onDraftChange, onSave, onClose, hasName }) {
   return (
     <ModalShell labelledBy="name-dialog-title" onDismiss={onClose}>
-      <div id="name-dialog-title" className="rb-dialog__title rb-dialog__name-heading">{t('name.head')}</div>
+      <div id="name-dialog-title" className="rb-dialog__title">{t('name.head')}</div>
       <input
         className="rb-input rb-dialog__input"
         autoFocus

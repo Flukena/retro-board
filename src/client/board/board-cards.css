@@ -399,7 +399,7 @@
   height: var(--rb-zone-tool-button-size);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-zone-icon);
+  border-radius: var(--radius-md);
   color: var(--text-muted);
   background: transparent;
   cursor: pointer;
@@ -472,7 +472,7 @@
   font-size: var(--zone-icon-size);
   width: var(--rb-zone-tool-button-size);
   height: var(--rb-zone-tool-button-size);
-  border-radius: var(--radius-zone-icon);
+  border-radius: var(--radius-md);
 }
 .rb-zone__tools .rb-icon-btn:hover:not(:disabled) { background: var(--zone-icon-hover-bg); }
 .rb-zone__tool-strip .rb-selection-toolbar__swatches,
@@ -575,13 +575,12 @@
   display: none;
   position: fixed;
   flex-direction: column;
-  gap: var(--zone-popup-gap);
   width: var(--zone-popup-width);
   padding: var(--zone-popup-padding);
   box-sizing: border-box;
   background: var(--bg-panel);
   border: var(--zone-popup-border-width) solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-pop);
   font-family: var(--font-ui);
   font-size: var(--zone-popup-font-size);
@@ -597,23 +596,28 @@
 .rb-zone__tool-popup .rb-icon-btn {
   --rb-zone-tool-button-size: var(--zone-tool-target-min);
   --rb-zone-tool-glyph-size: var(--zone-popup-icon-size);
+  border-radius: var(--radius-md);
+  font-size: inherit;
 }
 .rb-zone__tool-popup .rb-zone__icon {
   width: 100%;
   height: auto;
   min-height: var(--zone-tool-target-min);
   justify-content: flex-start;
-  gap: var(--zone-popup-gap);
+  gap: var(--space-3);
   padding: var(--zone-popup-row-padding);
+  border-radius: var(--radius-sm);
   color: var(--text);
   font: inherit;
+  font-weight: var(--weight-medium);
 }
 .rb-zone__tool-popup .rb-zone__icon svg {
   width: var(--zone-popup-icon-size);
   height: var(--zone-popup-icon-size);
   flex-shrink: 0;
 }
-.rb-zone__tool-divider { border-top: var(--zone-popup-border-width) solid var(--border-soft); }
+.rb-zone__tool-popup .rb-selection-toolbar__swatches { padding: var(--space-2) var(--space-3); }
+.rb-zone__tool-divider { margin: var(--space-1) var(--space-2); border-top: var(--zone-popup-border-width) solid var(--border-soft); }
 .rb-zone__menu-dots, .rb-zone__menu-close {
   position: absolute;
   transition: opacity var(--zone-popup-motion-duration) var(--zone-motion-easing), transform var(--zone-popup-motion-duration) var(--zone-motion-easing);

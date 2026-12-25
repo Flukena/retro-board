@@ -88,15 +88,16 @@ function TimerStarter({ store }) {
   return (
     <div ref={rootRef} className="rb-writing-timer-start" onKeyDown={closeToToggle}>
       {open && <WritingTimerSetup minutes={minutes} onMinutes={setMinutes} onStart={start} />}
-      <IconButton
-        className="rb-writing-timer-start__toggle"
+      <Button
+        variant={BUTTON_VARIANT.QUIET}
+        className="rb-btn--icon rb-btn--floating rb-writing-timer-start__toggle"
         aria-label={t('writingTimer.open')}
         title={t('writingTimer.open')}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
         <Timer size={CHROME_ICON_SIZE_PX.TIMER} />
-      </IconButton>
+      </Button>
     </div>
   );
 }
@@ -109,7 +110,7 @@ export function RunningTimer({ view, store, isAdmin }) {
       <span className="rb-writing-timer__time">{view.label}</span>
       {isAdmin && (
         <>
-          <Button className="rb-writing-timer__extend" onClick={() => store.extend()}>
+          <Button variant={BUTTON_VARIANT.QUIET} className="rb-writing-timer__extend" onClick={() => store.extend()}>
             {t('topbar.extend', { n: WRITING_TIMER_EXTEND_MINUTES })}
           </Button>
           <IconButton

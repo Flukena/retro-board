@@ -1,10 +1,12 @@
 import React from 'react';
 import { Download, Link2, Redo2, Undo2, UserRound } from 'lucide-react';
 import { LanguagePicker } from '../ui/LanguagePicker.jsx';
-import { Button, IconButton } from '../ui/UiPrimitives.jsx';
+import { Button } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT } from '../ui/ui-variants.js';
 import { t, useLang } from '../ui/i18n.js';
 import { POKER_DECKS } from '../../domain/poker-deck.js';
 import { deckNameKey } from './poker-format.js';
+import '../ui/page-frame.css';
 
 const ICON_SIZE_PX = 16;
 
@@ -26,20 +28,20 @@ export function PokerHeader({ snapshot, canChangeDeck, copied, onCopyLink, onExp
       <a className="rb-poker-header__brand" href="/">{t('poker.title')}</a>
       <DeckSelect deckId={snapshot.room.deckId} canChange={canChangeDeck} onChange={actions.setDeck} />
       <div className="rb-poker-header__tools">
-        <IconButton aria-label={t('topbar.undo')} title={t('topbar.undo')} disabled={!snapshot.canUndo} onClick={actions.undo}>
+        <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon" aria-label={t('topbar.undo')} title={t('topbar.undo')} disabled={!snapshot.canUndo} onClick={actions.undo}>
           <Undo2 size={ICON_SIZE_PX} aria-hidden="true" />
-        </IconButton>
-        <IconButton aria-label={t('topbar.redo')} title={t('topbar.redo')} disabled={!snapshot.canRedo} onClick={actions.redo}>
+        </Button>
+        <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon" aria-label={t('topbar.redo')} title={t('topbar.redo')} disabled={!snapshot.canRedo} onClick={actions.redo}>
           <Redo2 size={ICON_SIZE_PX} aria-hidden="true" />
-        </IconButton>
-        <Button onClick={onExport} disabled={!snapshot.room.stories.length}>
+        </Button>
+        <Button variant={BUTTON_VARIANT.QUIET} onClick={onExport} disabled={!snapshot.room.stories.length}>
           <Download size={ICON_SIZE_PX} aria-hidden="true" />{t('poker.export')}
         </Button>
-        <Button onClick={onRename} title={t('poker.changeName')}>
+        <Button variant={BUTTON_VARIANT.QUIET} onClick={onRename} title={t('poker.changeName')}>
           <UserRound size={ICON_SIZE_PX} aria-hidden="true" />{t('poker.changeName')}
         </Button>
         <LanguagePicker />
-        <Button onClick={onCopyLink} title={t('topbar.copyLink')}>
+        <Button variant={BUTTON_VARIANT.QUIET} onClick={onCopyLink} title={t('topbar.copyLink')}>
           <Link2 size={ICON_SIZE_PX} aria-hidden="true" />{copied ? t('topbar.copied') : t('topbar.copyLink')}
         </Button>
       </div>

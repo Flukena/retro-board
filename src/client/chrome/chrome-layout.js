@@ -1,36 +1,44 @@
-export const TOPBAR_INSET_PX = 12;
-export const TOPBAR_H_PX = 60;
+// The board's layout numbers live here only: theme.js turns the ones the stylesheets need into --chrome-* tokens.
+/** Floating things keep this distance from the window edge and from each other. */
+export const CHROME_INSET_PX = 12;
+export const CHROME_BORDER_PX = 1;
+/** The zoom bar, the reaction button and the writing-timer button share the bottom row. */
+export const FLOATING_CONTROL_H_PX = 36;
+/** Banners and countdowns: one 36px button plus even padding. */
+export const STATUS_BAR_H_PX = 48;
+export const TOPBAR_INSET_PX = CHROME_INSET_PX;
+export const TOPBAR_H_PX = 52;
 export const TOPBAR_BOTTOM_PX = TOPBAR_INSET_PX + TOPBAR_H_PX;
+export const BELOW_TOPBAR_PX = TOPBAR_BOTTOM_PX + CHROME_INSET_PX;
 export const TOOLBAR_TOPBAR_CLEARANCE_PX = 52;
 export const TOOLBAR_MIN_ANCHOR_PX = TOPBAR_BOTTOM_PX + TOOLBAR_TOPBAR_CLEARANCE_PX;
 export const SELECTION_TOOLBAR_GAP_PX = 14;
-export const TOP_STACK_GAP_PX = 12;
-export const FOLLOW_BANNER_H_PX = 48;
-export const TIMER_DOCK_H_PX = 56;
-export const TOP_STACK_ITEM_GAP_PX = 10;
-export const DOCK_INSET_PX = 16;
-export const DOCK_TILE_H_PX = 62;
-export const DOCK_PADDING_PX = 8;
-export const CHROME_BORDER_PX = 1.5;
-export const DOCK_H_PX = DOCK_TILE_H_PX + 2 * (DOCK_PADDING_PX + CHROME_BORDER_PX);
-const TOAST_DOCK_GAP_PX = 12;
-export const TOAST_BOTTOM_PX = DOCK_INSET_PX + DOCK_H_PX + TOAST_DOCK_GAP_PX;
-export const ZOOM_BUTTON_H_PX = 30;
-export const ZOOM_PADDING_PX = 4;
-const ZOOM_CONTROLS_H_PX = ZOOM_BUTTON_H_PX + 2 * (ZOOM_PADDING_PX + CHROME_BORDER_PX);
+export const TOP_STACK_GAP_PX = CHROME_INSET_PX;
+export const FOLLOW_BANNER_H_PX = STATUS_BAR_H_PX;
+export const TIMER_DOCK_H_PX = STATUS_BAR_H_PX;
+export const TOP_STACK_ITEM_GAP_PX = 8;
+export const DOCK_INSET_PX = CHROME_INSET_PX;
+export const DOCK_W_PX = 84;
+export const DOCK_TILE_H_PX = 58;
+export const DOCK_PADDING_PX = 4;
+export const BESIDE_DOCK_PX = DOCK_INSET_PX + DOCK_W_PX + CHROME_INSET_PX;
+const BOTTOM_ROW_GAP_PX = 8;
+// An open reaction picker lifts the writing countdown one row; a toast stays above it either way.
+export const TOAST_BOTTOM_PX = CHROME_INSET_PX + 2 * (STATUS_BAR_H_PX + BOTTOM_ROW_GAP_PX);
+export const ZOOM_BUTTON_H_PX = 28;
+export const ZOOM_PADDING_PX = (FLOATING_CONTROL_H_PX - ZOOM_BUTTON_H_PX) / 2 - CHROME_BORDER_PX;
 export const MINIMAP_W_PX = 220;
 export const MINIMAP_H_PX = 132;
 export const MINIMAP_PANEL_PADDING_TOTAL_PX = 16;
 export const MINIMAP_GRID_PITCH_PX = 10;
-const MINIMAP_ZOOM_GAP_PX = 3;
-export const MINIMAP_BOTTOM_PX = DOCK_INSET_PX + ZOOM_CONTROLS_H_PX + MINIMAP_ZOOM_GAP_PX;
+export const MINIMAP_BOTTOM_PX = DOCK_INSET_PX + FLOATING_CONTROL_H_PX + CHROME_INSET_PX;
 export const CHROME_ICON_SIZE_PX = Object.freeze({ TOOL: 16, TIMER: 18, SMALL: 14 });
 export const GRID_PITCH_PX = 24;
 export const TOPBAR_ICON_SIZE_PX = Object.freeze({
-  ACTION: 16, MENU: 15, CHIP: 12, TOGGLE: 14, BRAND: 18, CROWN: 9,
+  ACTION: 16, MENU: 16, CHIP: 12, TOGGLE: 16, BRAND: 18, CROWN: 9,
 });
 
-/** Banners (follow, presenter, phase) share FOLLOW_BANNER_H_PX; timer docks are taller. */
+/** The height of the banners and vote timers stacked under the top bar, gaps included. */
 export function topStackHeightPx({ bannerCount, timerCount }) {
   const itemCount = bannerCount + timerCount;
   const gaps = Math.max(0, itemCount - 1);

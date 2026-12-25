@@ -39,47 +39,37 @@
 .rb-landing__masthead {
   position: relative;
   z-index: var(--landing-corner-layer);
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding:
-    calc(var(--space-6) + env(safe-area-inset-top, 0px))
-    calc(var(--landing-hero-padding) + env(safe-area-inset-right, 0px))
-    0
-    calc(var(--landing-hero-padding) + env(safe-area-inset-left, 0px));
 }
 .rb-landing__identity {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-width: 0;
   color: inherit;
   text-decoration: none;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
 }
 .rb-landing__identity:focus-visible,
 .rb-landing__nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.rb-landing__page .rb-landing__masthead { flex-wrap: wrap; }
 .rb-landing__page .rb-landing__identity { flex-shrink: 0; }
-.rb-landing__wordmark { font-family: var(--font-display); font-size: var(--landing-wordmark-size); font-weight: var(--landing-title-font-weight); white-space: nowrap; }
+.rb-landing__wordmark { font-family: var(--font-display); font-size: var(--type-title); font-weight: var(--weight-strong); white-space: nowrap; }
 .rb-landing__nav { display: flex; gap: var(--space-1); margin-left: auto; }
 .rb-landing__nav a {
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   color: var(--text-mid);
-  font-size: var(--landing-control-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-size: var(--type-body);
+  font-weight: var(--weight-medium);
   text-decoration: none;
 }
-.rb-landing__nav a:hover { background: var(--bg-panel-2); color: var(--text); }
-.rb-landing__corner { position: relative; flex: 0 0 auto; display: flex; gap: var(--space-2); }
-.rb-landing__corner .rb-btn { box-shadow: var(--landing-chrome-shadow); }
+.rb-landing__nav a:hover { color: var(--text); }
+.rb-landing__corner { position: relative; flex: 0 0 auto; display: flex; gap: var(--space-1); }
 .rb-landing__brand {
   background: var(--brand-tile-bg);
   color: var(--brand-tile-fg);
-  border-radius: var(--radius-lg);
-  width: var(--landing-logo-size);
-  height: var(--landing-logo-size);
+  border-radius: var(--radius-md);
+  width: var(--page-logo-size);
+  height: var(--page-logo-size);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,10 +85,7 @@
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  border: 0;
-  border-radius: var(--landing-hero-radius);
   background: var(--bg-panel);
-  box-shadow: var(--landing-hero-shadow);
 }
 .rb-landing__hero::before {
   content: '';
@@ -114,52 +101,37 @@
   flex: 1;
   grid-template-columns: var(--landing-hero-columns);
   align-items: center;
-  gap: var(--landing-hero-column-gap);
-  padding:
-    var(--space-6)
-    calc(var(--landing-hero-padding) + env(safe-area-inset-right, 0px))
-    var(--landing-hero-padding)
-    calc(var(--landing-hero-padding) + env(safe-area-inset-left, 0px));
+  gap: var(--space-8);
+  padding: calc(2 * var(--space-6)) var(--page-inline-end) calc(2 * var(--space-6)) var(--page-inline-start);
 }
 .rb-landing__intro { min-width: 0; display: flex; flex-direction: column; }
 .rb-landing__eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--landing-hero-eyebrow-size);
-  font-weight: var(--landing-heading-font-weight);
-  letter-spacing: var(--landing-hero-eyebrow-spacing);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
   color: var(--landing-hero-accent);
   margin: 0 0 var(--space-3);
 }
-.rb-landing__eyebrow::before { content: ''; width: var(--space-6); height: var(--landing-line-width); background: currentColor; }
 .rb-landing__title {
   font-family: var(--font-display);
   font-size: var(--landing-hero-title-size);
-  font-weight: var(--landing-title-font-weight);
-  line-height: var(--landing-hero-title-line-height);
-  letter-spacing: var(--landing-hero-title-spacing);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-title);
   margin: 0;
   overflow-wrap: anywhere;
-  text-wrap: balance;
+  text-wrap-style: balance;
 }
 .rb-landing__title span { display: block; color: var(--landing-hero-accent); }
-/* Thai has no tracked forms: spacing splits stacked vowels and tone marks from their consonants. */
-.rb-landing__eyebrow:lang(th),
-.rb-landing__title:lang(th) { letter-spacing: normal; }
-.rb-landing__tagline { font-size: var(--landing-hero-body-size); line-height: var(--landing-footer-line-height); color: var(--text-mid); max-width: var(--landing-lede-max-width); margin: var(--space-3) 0 0; }
-.rb-landing__trust { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-5); }
+.rb-landing__tagline { font-size: var(--type-title); line-height: var(--leading-text); color: var(--text-mid); max-width: var(--landing-lede-max-width); margin: var(--space-3) 0 0; }
+.rb-landing__trust { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-5); }
 .rb-landing__trust li {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-3);
-  border: var(--landing-line-width) solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--bg-overlay);
   color: var(--text-mid);
-  font-size: var(--landing-small-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-size: var(--type-body);
 }
 .rb-landing__trust svg { color: var(--accent-text); }
 
@@ -167,20 +139,19 @@
 .rb-landing__page .rb-landing__card {
   padding: var(--landing-card-padding);
   background: var(--bg-panel);
-  border: var(--landing-line-width) solid var(--border);
+  border: var(--line-width) solid var(--border);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
 }
-.rb-landing__page .rb-landing__start { background: var(--landing-hero-form-bg); background-image: var(--landing-panel-light); box-shadow: var(--landing-panel-shadow); }
+.rb-landing__page .rb-landing__start { background: var(--landing-hero-form-bg); }
 .rb-landing__section-head {
   font-family: var(--font-display);
-  font-size: var(--landing-heading-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-size: var(--type-title);
+  font-weight: var(--weight-strong);
   margin: var(--landing-heading-margin);
 }
 .rb-landing__section-head:has(+ .rb-landing__description) { margin: var(--landing-create-heading-margin); }
 .rb-landing__description {
-  font-size: var(--landing-body-font-size);
+  font-size: var(--type-body);
   color: var(--text-muted);
   margin: var(--landing-description-margin);
 }
@@ -193,38 +164,35 @@
   padding: var(--landing-input-padding);
   font-size: var(--landing-control-font-size);
   background: var(--bg-panel-2);
-  border: var(--landing-line-width) solid var(--border);
+  border: var(--field-line-width) solid var(--border);
   border-radius: var(--radius-md);
-  box-shadow: var(--landing-input-shadow);
 }
 .rb-landing__page .rb-landing__action {
   height: var(--landing-control-height);
   padding: var(--landing-action-padding);
   font-size: var(--landing-control-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-weight: var(--weight-medium);
   white-space: nowrap;
   justify-content: center;
 }
 .rb-landing__page .rb-landing__action:not(.rb-btn--primary):not(:disabled) { color: var(--text); }
-.rb-landing__start .rb-btn--primary:not(:disabled) { background-image: var(--landing-button-light); box-shadow: var(--landing-button-shadow); }
-.rb-landing__start .rb-btn--primary:not(:disabled):active { box-shadow: var(--landing-button-pressed-shadow); }
-.rb-landing__error { margin: var(--landing-error-margin); color: var(--danger); font-size: var(--landing-body-font-size); }
+.rb-landing__error { margin: var(--landing-error-margin); color: var(--danger); font-size: var(--type-body); }
 .rb-landing__chips-label,
-.rb-landing__join-label { margin: var(--space-4) 0 var(--space-2); color: var(--text-muted); font-size: var(--landing-small-font-size); font-weight: var(--landing-heading-font-weight); }
+.rb-landing__join-label { margin: var(--space-4) 0 var(--space-2); color: var(--text-muted); font-size: var(--type-caption); font-weight: var(--weight-medium); }
 .rb-landing__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
 .rb-landing__chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--landing-control-height);
+  min-height: var(--control-height);
   padding: 0 var(--space-3) 0 var(--space-2);
-  border: var(--landing-line-width) solid var(--border);
-  border-radius: var(--radius-pill);
+  border: var(--line-width) solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--bg-panel);
   color: var(--text);
   font: inherit;
-  font-size: var(--landing-body-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-size: var(--type-body);
+  font-weight: var(--weight-medium);
   cursor: pointer;
   transition: var(--landing-hover-transition);
 }
@@ -236,7 +204,7 @@
 .rb-landing__faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rb-landing__chip:disabled { cursor: not-allowed; color: var(--text-faint); }
 .rb-landing__chip .rb-template-thumbnail { width: var(--landing-chip-thumb-width); height: var(--landing-chip-thumb-height); }
-.rb-landing__join { margin-top: var(--space-4); padding-top: var(--space-1); border-top: var(--landing-line-width) solid var(--border); }
+.rb-landing__join { margin-top: var(--space-4); padding-top: var(--space-1); border-top: var(--line-width) solid var(--border); }
 .rb-landing__scroll-cue {
   display: inline-flex;
   align-items: center;
@@ -246,9 +214,9 @@
   margin-top: var(--space-2);
   padding-inline: var(--space-3);
   color: var(--accent-text);
-  font-size: var(--landing-body-font-size);
-  font-weight: var(--landing-heading-font-weight);
-  border-radius: var(--radius-pill);
+  font-size: var(--type-body);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-md);
   text-decoration: none;
 }
 .rb-landing__scroll-cue svg { width: var(--space-4); height: var(--space-4); }
@@ -259,16 +227,14 @@
 .rb-landing__wall {
   min-width: 0;
   padding: var(--landing-card-padding);
-  border: var(--landing-line-width) solid var(--border);
+  border: var(--line-width) solid var(--border);
   border-radius: var(--radius-xl);
   background: var(--landing-hero-form-bg);
-  background-image: var(--landing-panel-light);
-  box-shadow: var(--landing-panel-shadow);
 }
 .rb-landing__wall-head { display: flex; align-items: center; gap: var(--space-3); }
 .rb-landing__wall-copy { flex: 1; min-width: 0; }
-.rb-landing__wall-copy h2 { margin: 0; font-family: var(--font-display); font-size: var(--landing-heading-font-size); font-weight: var(--landing-heading-font-weight); }
-.rb-landing__wall-copy p { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: var(--landing-small-font-size); line-height: var(--landing-footer-line-height); }
+.rb-landing__wall-copy h2 { margin: 0; font-family: var(--font-display); font-size: var(--type-title); font-weight: var(--weight-strong); }
+.rb-landing__wall-copy p { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: var(--type-caption); line-height: var(--leading-text); }
 .rb-landing__live {
   display: inline-flex;
   align-items: center;
@@ -278,12 +244,12 @@
   border-radius: var(--radius-pill);
   background: var(--accent-bg);
   color: var(--accent-text);
-  font-size: var(--landing-small-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
 }
 .rb-landing__live span { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-round); background: var(--accent); animation: rb-landing-live var(--landing-live-pulse-duration) ease-in-out infinite; }
 @keyframes rb-landing-live { 50% { opacity: var(--landing-live-pulse-opacity); } }
-.rb-landing__wall .rb-public-wall__preview { box-shadow: var(--shadow-card); transition: var(--landing-hover-transition); }
+.rb-landing__wall .rb-public-wall__preview { transition: var(--landing-hover-transition); }
 .rb-landing__wall .rb-public-wall__preview:hover { border-color: var(--border-strong); }
 .rb-landing__wall .rb-public-wall__preview:focus-visible,
 .rb-landing__wall-empty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -295,18 +261,18 @@
   gap: var(--space-2);
   aspect-ratio: var(--landing-wall-aspect-ratio);
   margin-block: var(--space-4);
-  border: var(--landing-line-width) dashed var(--border-strong);
-  border-radius: var(--radius-lg);
+  border: var(--line-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
   background: var(--bg);
   background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
   background-size: var(--grid-pitch) var(--grid-pitch);
   color: var(--text-muted);
-  font-size: var(--landing-body-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-size: var(--type-body);
+  font-weight: var(--weight-medium);
   text-decoration: none;
 }
 .rb-landing__wall-empty svg { width: var(--space-6); height: var(--space-6); color: var(--accent-text); }
-.rb-landing__wall-note { margin: 0; color: var(--text-muted); font-size: var(--landing-small-font-size); }
+.rb-landing__wall-note { margin: 0; color: var(--text-muted); font-size: var(--type-caption); }
 
 /* ---- Public dock: one slim row pinned below the scroll pane ---- */
 .rb-landing__public-bar {
@@ -317,27 +283,22 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--landing-hero-padding);
-  padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
-  padding-left: calc(var(--landing-hero-padding) + env(safe-area-inset-left, 0px));
-  padding-right: calc(var(--landing-hero-padding) + env(safe-area-inset-right, 0px));
-  border-top: var(--landing-line-width) solid var(--border);
+  padding: var(--space-2) var(--page-inline-end) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) var(--page-inline-start);
+  border-top: var(--line-width) solid var(--border);
   background: var(--landing-hero-form-bg);
-  background-image: var(--landing-panel-light);
-  box-shadow: var(--landing-bar-shadow);
 }
-.rb-landing__public-icon { display: grid; place-items: center; width: var(--landing-dock-icon-size); height: var(--landing-dock-icon-size); flex: none; border-radius: var(--radius-lg); background: var(--brand-tile-bg); color: var(--brand-tile-fg); }
+.rb-landing__public-icon { display: grid; place-items: center; width: var(--landing-dock-icon-size); height: var(--landing-dock-icon-size); flex: none; border-radius: var(--radius-md); background: var(--brand-tile-bg); color: var(--brand-tile-fg); }
 .rb-landing__public-icon svg { width: var(--space-5); height: var(--space-5); }
 .rb-landing__public-copy { flex: 1; min-width: 0; }
-.rb-landing__public-copy h2 { margin: 0; font: inherit; font-size: var(--landing-body-font-size); line-height: var(--landing-title-line-height); font-weight: var(--landing-heading-font-weight); }
-.rb-landing__public-copy p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--landing-small-font-size); line-height: var(--landing-footer-line-height); }
+.rb-landing__public-copy h2 { margin: 0; font: inherit; font-size: var(--type-body); line-height: var(--leading-title); font-weight: var(--weight-strong); }
+.rb-landing__public-copy p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--type-caption); line-height: var(--leading-text); }
 .rb-landing__public-bar .rb-public-wall__join {
   flex: none;
   gap: var(--space-2);
   height: var(--landing-control-height);
   padding: 0 var(--space-4);
   font-size: var(--landing-control-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-weight: var(--weight-medium);
   white-space: nowrap;
 }
 .rb-landing__public-bar .rb-public-wall__join svg { width: var(--space-4); height: var(--space-4); }
@@ -346,16 +307,16 @@
 /* Planning Poker lead card under the hero: same column as the recent rooms, no frame of its own. */
 .rb-landing__poker {
   box-sizing: border-box;
-  width: calc(100% - 2 * var(--landing-hero-padding));
-  max-width: calc(var(--landing-content-max-width) - 2 * var(--landing-hero-padding));
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: calc(var(--page-max-width) - 2 * var(--page-gutter));
   margin: var(--space-8) auto 0;
 }
 .rb-landing__page .rb-landing__card--recents {
-  max-width: calc(var(--landing-content-max-width) - 2 * var(--landing-hero-padding));
+  max-width: calc(var(--page-max-width) - 2 * var(--page-gutter));
   margin: var(--space-8) auto 0;
   padding: var(--landing-recents-padding);
   box-sizing: border-box;
-  width: calc(100% - 2 * var(--landing-hero-padding));
+  width: calc(100% - 2 * var(--page-gutter));
 }
 .rb-landing__card--recents .rb-landing__section-head { margin: var(--landing-recents-heading-margin); }
 .rb-landing__recent {
@@ -365,7 +326,7 @@
   padding: var(--landing-recent-padding);
   transition: var(--landing-hover-transition);
 }
-.rb-landing__recent + .rb-landing__recent { border-top: var(--landing-line-width) solid var(--border); }
+.rb-landing__recent + .rb-landing__recent { border-top: var(--line-width) solid var(--border); }
 .rb-landing__recent:hover { background: var(--bg-panel-2); }
 .rb-landing__recent-open {
   flex: 1;
@@ -388,17 +349,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--landing-control-font-size);
-  font-weight: var(--landing-recent-font-weight);
+  font-weight: var(--weight-medium);
 }
-.rb-landing__recent-detail { font-size: var(--landing-small-font-size); color: var(--text-muted); overflow-wrap: anywhere; }
+.rb-landing__recent-detail { font-size: var(--type-caption); color: var(--text-muted); overflow-wrap: anywhere; }
 .rb-landing__recent-code { font-family: var(--font-mono); }
-.rb-landing__remove { width: var(--landing-remove-size); height: var(--landing-remove-size); flex: none; }
+.rb-landing__remove { width: var(--control-height); height: var(--control-height); flex: none; }
 
 /* ---- Guide ---- */
 .rb-landing__guide {
-  max-width: var(--landing-content-max-width);
+  max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 0 var(--landing-hero-padding);
+  padding: 0 var(--page-gutter);
   box-sizing: border-box;
 }
 .rb-landing__section { margin-top: var(--landing-section-gap); }
@@ -407,10 +368,10 @@
   margin: 0 0 var(--space-4);
   font-family: var(--font-display);
   font-size: var(--landing-section-title-size);
-  font-weight: var(--landing-title-font-weight);
-  line-height: var(--landing-title-line-height);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-title);
 }
-.rb-landing__lede { max-width: var(--landing-lede-max-width); margin: 0; color: var(--text-mid); font-size: var(--landing-lede-size); line-height: var(--landing-footer-line-height); }
+.rb-landing__lede { max-width: var(--landing-lede-max-width); margin: 0; color: var(--text-mid); font-size: var(--type-title); line-height: var(--leading-text); }
 .rb-landing__features,
 .rb-landing__steps,
 .rb-landing__templates { display: grid; gap: var(--space-4); list-style: none; padding: 0; margin: var(--space-6) 0 0; }
@@ -419,10 +380,9 @@
 .rb-landing__steps li,
 .rb-landing__template {
   padding: var(--landing-card-padding);
-  border: var(--landing-line-width) solid var(--border);
+  border: var(--line-width) solid var(--border);
   border-radius: var(--radius-xl);
   background: var(--bg-panel);
-  box-shadow: var(--shadow-card);
 }
 .rb-landing__feature-icon {
   display: grid;
@@ -434,10 +394,10 @@
   color: var(--rb-feature-ink);
 }
 .rb-landing__feature h3,
-.rb-landing__template h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--landing-heading-font-size); font-weight: var(--landing-heading-font-weight); }
+.rb-landing__template h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--type-title); font-weight: var(--weight-strong); }
 .rb-landing__feature p,
 .rb-landing__template p,
-.rb-landing__steps li { margin: 0; color: var(--text-muted); font-size: var(--landing-body-font-size); line-height: var(--landing-footer-line-height); }
+.rb-landing__steps li { margin: 0; color: var(--text-muted); font-size: var(--type-body); line-height: var(--leading-text); }
 .rb-landing__steps { grid-template-columns: var(--landing-three-columns); counter-reset: landing-step; }
 .rb-landing__steps li { counter-increment: landing-step; color: var(--text-mid); }
 .rb-landing__steps li::before {
@@ -451,7 +411,7 @@
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
   font-family: var(--font-display);
-  font-weight: var(--landing-title-font-weight);
+  font-weight: var(--weight-strong);
 }
 .rb-landing__templates { grid-template-columns: var(--landing-three-columns); }
 .rb-landing__template { display: flex; flex-direction: column; }
@@ -459,13 +419,13 @@
 .rb-landing__template p { flex: 1; }
 .rb-landing__template-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); }
 .rb-landing__template-actions a,
-.rb-landing__more { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--accent-text); font-size: var(--landing-body-font-size); font-weight: var(--landing-heading-font-weight); text-decoration: none; border-radius: var(--radius-sm); }
+.rb-landing__more { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--accent-text); font-size: var(--type-body); font-weight: var(--weight-medium); text-decoration: none; border-radius: var(--radius-sm); }
 .rb-landing__template-actions a:hover,
 .rb-landing__more:hover { text-decoration: underline; }
 .rb-landing__more { margin-top: var(--space-4); }
-.rb-landing__page .rb-landing__template-start { min-height: var(--landing-control-height); padding: 0 var(--space-4); font-weight: var(--landing-heading-font-weight); color: var(--text); }
-.rb-landing__faqs { max-width: var(--landing-faq-max-width); margin-top: var(--space-6); border-top: var(--landing-line-width) solid var(--border); }
-.rb-landing__faq { border-bottom: var(--landing-line-width) solid var(--border); }
+.rb-landing__page .rb-landing__template-start { color: var(--text); }
+.rb-landing__faqs { max-width: var(--page-reading-width); margin-top: var(--space-6); border-top: var(--line-width) solid var(--border); }
+.rb-landing__faq { border-bottom: var(--line-width) solid var(--border); }
 .rb-landing__faq summary {
   display: flex;
   align-items: center;
@@ -476,27 +436,27 @@
   cursor: pointer;
   list-style: none;
   font-size: var(--landing-control-font-size);
-  font-weight: var(--landing-heading-font-weight);
+  font-weight: var(--weight-medium);
 }
 .rb-landing__faq summary::-webkit-details-marker { display: none; }
-.rb-landing__faq summary::after { content: '+'; flex: none; color: var(--accent-text); font-family: var(--font-display); font-size: var(--landing-heading-font-size); }
+.rb-landing__faq summary::after { content: '+'; flex: none; color: var(--accent-text); font-family: var(--font-display); font-size: var(--type-title); }
 .rb-landing__faq[open] summary::after { content: '−'; }
-.rb-landing__faq p { margin: 0 0 var(--space-4); max-width: var(--landing-lede-max-width); color: var(--text-muted); font-size: var(--landing-body-font-size); line-height: var(--landing-footer-line-height); }
+.rb-landing__faq p { margin: 0 0 var(--space-4); max-width: var(--landing-lede-max-width); color: var(--text-muted); font-size: var(--type-body); line-height: var(--leading-text); }
 
 /* ---- Footer ---- */
 .rb-landing__footer {
-  max-width: var(--landing-content-max-width);
+  max-width: var(--page-max-width);
   margin: var(--landing-section-gap) auto 0;
-  padding: var(--space-6) var(--landing-hero-padding) var(--space-8);
+  padding: var(--space-6) var(--page-gutter) var(--space-8);
   box-sizing: border-box;
-  border-top: var(--landing-line-width) solid var(--border);
+  border-top: var(--line-width) solid var(--border);
   text-align: center;
-  font-size: var(--landing-small-font-size);
+  font-size: var(--type-caption);
   color: var(--text-muted);
-  line-height: var(--landing-footer-line-height);
+  line-height: var(--leading-text);
 }
 .rb-landing__footer p { margin: var(--space-3) auto; max-width: var(--landing-lede-max-width); }
-.rb-landing__footer-brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-family: var(--font-display); font-size: var(--landing-heading-font-size); font-weight: var(--landing-title-font-weight); }
+.rb-landing__footer-brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-family: var(--font-display); font-size: var(--type-title); font-weight: var(--weight-strong); }
 .rb-landing__legal { display: flex; justify-content: center; gap: var(--space-4); }
 .rb-landing__legal a { color: var(--accent-text); }
 
@@ -533,25 +493,18 @@
 }
 @media (max-width: 599px) {
   .rb-landing__page {
-    --landing-wordmark-size: var(--landing-wordmark-mobile-size);
-    --landing-logo-size: var(--landing-mobile-logo-size);
-    --landing-panel-shadow: var(--landing-panel-shadow-mobile);
-    --landing-hero-padding: var(--space-4);
-    --landing-hero-title-size: var(--landing-hero-mobile-title-size);
+    --landing-hero-title-size: var(--type-page);
     --landing-feature-columns: minmax(0, 1fr);
     --landing-card-padding: var(--space-4);
     --landing-recents-padding: var(--space-4);
     --landing-dock-icon-size: var(--landing-dock-icon-mobile-size);
   }
-  .rb-landing__masthead { padding-top: calc(var(--space-4) + env(safe-area-inset-top, 0px)); gap: var(--space-2); }
-  .rb-landing__identity { gap: var(--space-2); }
   .rb-landing__page .rb-landing__corner { display: contents; }
   .rb-landing__page .rb-landing__corner > .rb-account,
   .rb-landing__page .rb-landing__corner > .rb-lang-picker { margin-inline-start: auto; max-width: 100%; }
-  .rb-landing__page .rb-landing__corner .rb-btn { min-height: var(--landing-control-height); box-sizing: border-box; }
-  .rb-landing__hero-layout { padding-top: var(--space-6); }
+  .rb-landing__hero-layout { padding-block: var(--space-4) var(--space-8); }
   .rb-landing__eyebrow { display: none; }
-  .rb-landing__tagline { font-size: var(--landing-body-font-size); margin-top: var(--space-3); }
+  .rb-landing__tagline { font-size: var(--type-body); margin-top: var(--space-3); }
   .rb-landing__trust { margin-bottom: var(--space-4); }
   .rb-landing__start .rb-landing__form-row { flex-direction: column; }
   .rb-landing__start .rb-input.rb-landing__input { flex: 0 0 auto; width: 100%; }
@@ -559,16 +512,13 @@
   .rb-landing__public-bar .rb-public-wall__join { padding: 0 var(--space-3); }
 }
 @media (max-width: 359px) {
-  .rb-landing__page { --landing-wordmark-size: var(--landing-compact-wordmark-size); --landing-logo-size: var(--landing-compact-logo-size); }
   .rb-landing__page .rb-landing__identity,
   .rb-landing__page .rb-account__signin { gap: var(--space-1); }
   .rb-landing__page .rb-account__signin { padding-inline: var(--space-2); }
   .rb-landing__public-copy p { display: none; }
 }
 @media (max-height: 560px) and (min-width: 600px) {
-  .rb-landing__page { --landing-hero-title-size: var(--landing-compact-title-size); --landing-hero-padding: var(--space-6); }
-  .rb-landing__masthead { padding-top: var(--space-3); }
-  .rb-landing__hero-layout { padding-top: var(--space-4); }
+  .rb-landing__hero-layout { padding-block: var(--space-4) var(--space-6); }
   .rb-landing__start .rb-landing__description { display: none; }
 }
 
@@ -578,15 +528,15 @@
   align-items: center;
   gap: var(--space-2);
   margin: var(--space-2) 0 0;
-  font-size: var(--landing-small-font-size);
+  font-size: var(--type-caption);
   color: var(--text-muted);
 }
 
 /* ---- Password-protected board option ---- */
 .rb-landing__lock { margin-top: var(--space-3); }
 .rb-landing__lock-form { display: grid; gap: var(--space-2); margin-top: var(--space-3); text-align: start; }
-.rb-landing__lock-label { font-size: var(--landing-small-font-size); font-weight: var(--landing-heading-font-weight); }
-.rb-landing__lock-note { margin: 0; color: var(--text-muted); font-size: var(--landing-small-font-size); }
-.rb-landing__lock-error { margin: 0; color: var(--danger); font-size: var(--landing-small-font-size); }
-.rb-landing__lock-notice { margin: 0; padding-inline-start: var(--space-4); color: var(--text-muted); font-size: var(--landing-small-font-size); }
-.rb-landing__lock-check { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--landing-small-font-size); }
+.rb-landing__lock-label { font-size: var(--type-caption); font-weight: var(--weight-medium); }
+.rb-landing__lock-note { margin: 0; color: var(--text-muted); font-size: var(--type-caption); }
+.rb-landing__lock-error { margin: 0; color: var(--danger); font-size: var(--type-caption); }
+.rb-landing__lock-notice { margin: 0; padding-inline-start: var(--space-4); color: var(--text-muted); font-size: var(--type-caption); }
+.rb-landing__lock-check { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--type-caption); }

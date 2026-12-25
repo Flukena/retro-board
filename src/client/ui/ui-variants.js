@@ -1,6 +1,9 @@
 import { Z } from '../chrome/chrome-layout.js';
 
-export const BUTTON_VARIANT = Object.freeze({ DEFAULT: 'default', ACTIVE: 'active', PRIMARY: 'primary', DANGER: 'danger' });
+// QUIET is for buttons on a bar: the bar is their frame, so they carry no border and no fill of their own.
+export const BUTTON_VARIANT = Object.freeze({
+  DEFAULT: 'default', QUIET: 'quiet', ACTIVE: 'active', PRIMARY: 'primary', DANGER: 'danger',
+});
 export const MENU_ITEM_VARIANT = Object.freeze({ DEFAULT: 'default', DANGER: 'danger' });
 export const DIVIDER_ORIENTATION = Object.freeze({ VERTICAL: 'vertical', HORIZONTAL: 'horizontal' });
 
@@ -28,6 +31,7 @@ const CHOICE_CHIP_CLASSES = Object.freeze({
 const BUTTON_CLASSES = Object.freeze({
   [BUTTON_VARIANT.DANGER]: 'rb-btn rb-btn--danger',
   [BUTTON_VARIANT.DEFAULT]: 'rb-btn',
+  [BUTTON_VARIANT.QUIET]: 'rb-btn rb-btn--quiet',
   [BUTTON_VARIANT.ACTIVE]: 'rb-btn rb-btn--active',
   [BUTTON_VARIANT.PRIMARY]: 'rb-btn rb-btn--primary',
 });
@@ -49,7 +53,7 @@ export function buttonClass(variant) { return mappedClass(BUTTON_CLASSES, varian
 export function menuItemClass(variant) { return mappedClass(MENU_ITEM_CLASSES, variant); }
 export function dividerClass(orientation) { return mappedClass(DIVIDER_CLASSES, orientation); }
 export function topBarButtonVariant({ active }) {
-  return active ? BUTTON_VARIANT.ACTIVE : BUTTON_VARIANT.DEFAULT;
+  return active ? BUTTON_VARIANT.ACTIVE : BUTTON_VARIANT.QUIET;
 }
 
 export function surfaceClass(kind) { return mappedClass(SURFACE_CLASSES, kind); }
@@ -63,6 +67,7 @@ export function toastSurfaceKind(type) {
   return type === 'warn' ? SURFACE_KIND.TOAST_WARN : SURFACE_KIND.TOAST;
 }
 
+export const DIALOG_ICON_SIZE_PX = 20;
 export const MODAL_SIZE = Object.freeze({ SM: 'sm', MD: 'md', LG: 'lg' });
 export const MODAL_LAYER = Object.freeze({ DEFAULT: 'default', RAISED: 'raised' });
 const MODAL_SIZE_CLASSES = Object.freeze({

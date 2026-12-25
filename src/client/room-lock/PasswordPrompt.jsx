@@ -6,10 +6,6 @@ import { PROMPT_ERROR } from './password-prompt-state.js';
 import { createPasswordPromptController } from './password-prompt-controller.js';
 import './room-lock.css';
 
-const FORM_STYLE = Object.freeze({ display: 'grid', gap: 12, textAlign: 'start' });
-const INPUT_STYLE = Object.freeze({ padding: '10px 12px', fontSize: 15, width: '100%' });
-const ERROR_STYLE = Object.freeze({ color: 'var(--danger)', fontSize: 13, margin: 0 });
-
 const errorText = (error) => {
   if (error?.kind === PROMPT_ERROR.WRONG) return t('roomLock.prompt.wrong');
   if (error?.kind === PROMPT_ERROR.LOCKED_OUT) return t('roomLock.prompt.lockedOut', { seconds: error.seconds });
@@ -26,12 +22,11 @@ export function PasswordPromptView({
   const message = errorText(error);
   const blocked = busy || lockedOutSeconds > 0 || password.length === 0;
   return (
-    <form style={FORM_STYLE} onSubmit={onSubmit} aria-busy={busy}>
-      <label htmlFor={inputId} style={{ fontSize: 13, fontWeight: 700 }}>{t('roomLock.password.label')}</label>
+    <form className="rb-room-lock__form" onSubmit={onSubmit} aria-busy={busy}>
+      <label htmlFor={inputId} className="rb-room-lock__label">{t('roomLock.password.label')}</label>
       <input
         id={inputId}
-        className="rb-input"
-        style={INPUT_STYLE}
+        className="rb-input rb-room-lock__input"
         type="password"
         autoComplete="current-password"
         autoFocus
@@ -46,7 +41,7 @@ export function PasswordPromptView({
           onChange={(event) => onRememberChange(event.target.checked)} />
         <span>{t('roomLock.prompt.remember')}</span>
       </label>
-      {message && <p id={`${inputId}-error`} role="alert" style={ERROR_STYLE}>{message}</p>}
+      {message && <p id={`${inputId}-error`} role="alert" className="rb-room-lock__error">{message}</p>}
       <Button type="submit" variant={BUTTON_VARIANT.PRIMARY} disabled={blocked}>
         {busy ? t('roomLock.prompt.busy') : submitLabel}
       </Button>

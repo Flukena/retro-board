@@ -84,7 +84,7 @@ test('landing uses primary create, disabled empty join and display-font hero in 
         assert.doesNotMatch(html, /landing\./);
         const themeTitle = `${t('settings.theme')}: ${t('settings.theme.auto')}`;
         assert.ok(buttons.some((button) => button.includes(`title="${themeTitle}"`)
-          && button.includes(`aria-label="${themeTitle}"`) && button.includes('rb-btn--pill')));
+          && button.includes(`aria-label="${themeTitle}"`) && button.includes('rb-btn--quiet rb-btn--icon')));
       }
     } finally {
       setLang(originalLang);
@@ -97,9 +97,9 @@ test('landing CSS matches design C surfaces, filled inputs and top column', () =
   const contracts = {
     '.rb-landing__page': ['align-items: flex-start', 'padding: var(--landing-page-padding)'],
     '.rb-landing__content': ['max-width: var(--landing-max-width)', 'flex-direction: column', 'gap: var(--landing-gap)'],
-    '.rb-landing__brand': ['background: var(--brand-tile-bg)', 'color: var(--brand-tile-fg)', 'width: var(--landing-logo-size)', 'border-radius: var(--radius-lg)'],
-    '.rb-landing__page .rb-landing__card': ['border-radius: var(--radius-xl)', 'box-shadow: var(--shadow-card)', 'background: var(--bg-panel)'],
-    '.rb-input.rb-landing__input': ['background: var(--bg-panel-2)', 'border: var(--landing-line-width) solid var(--border)', 'border-radius: var(--radius-md)', 'min-width: 0'],
+    '.rb-landing__brand': ['background: var(--brand-tile-bg)', 'color: var(--brand-tile-fg)', 'width: var(--page-logo-size)', 'border-radius: var(--radius-md)'],
+    '.rb-landing__page .rb-landing__card': ['border-radius: var(--radius-xl)', 'border: var(--line-width) solid var(--border)', 'background: var(--bg-panel)'],
+    '.rb-input.rb-landing__input': ['background: var(--bg-panel-2)', 'border: var(--field-line-width) solid var(--border)', 'border-radius: var(--radius-md)', 'min-width: 0'],
     '.rb-landing__page .rb-landing__action:not(.rb-btn--primary):not(:disabled)': ['color: var(--text)'],
   };
   for (const [selector, declarations] of Object.entries(contracts)) {

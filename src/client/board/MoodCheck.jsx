@@ -3,13 +3,12 @@ import { SmilePlus, X } from 'lucide-react';
 import { MOOD_SCALE } from '../../domain/mood-check.js';
 import { ModalShell } from '../ui/ModalShell.jsx';
 import { Button } from '../ui/UiPrimitives.jsx';
-import { MODAL_SIZE } from '../ui/ui-variants.js';
+import { BUTTON_VARIANT, DIALOG_ICON_SIZE_PX, MODAL_SIZE } from '../ui/ui-variants.js';
 import { CHROME_ICON_SIZE_PX, FOLLOW_BANNER_H_PX } from '../chrome/chrome-layout.js';
 import { t } from '../ui/i18n.js';
 import '../voting/vote-results-card.css';
 import './mood-check.css';
 
-const TITLE_ICON_SIZE_PX = 22;
 const moodLabel = (score) => t(`mood.score.${score}`);
 
 /** Asks this person for one score; Skip hides it until they choose Answer in the banner. */
@@ -18,7 +17,7 @@ export function MoodCheckDialog({ onAnswer, onSkip }) {
     <ModalShell size={MODAL_SIZE.SM} labelledBy="mood-check-title" onDismiss={onSkip}>
       <div className="rb-dialog__header">
         <div className="rb-dialog__heading">
-          <SmilePlus size={TITLE_ICON_SIZE_PX} color="var(--accent)" />
+          <SmilePlus size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />
           <div id="mood-check-title" className="rb-dialog__title">{t('mood.question')}</div>
         </div>
       </div>
@@ -44,8 +43,8 @@ export function MoodBanner({ banner, onReopen, onClose }) {
     <div role="status" className="rb-follow-banner" style={{ '--rb-follow-banner-height': `${FOLLOW_BANNER_H_PX}px` }}>
       <SmilePlus size={CHROME_ICON_SIZE_PX.TOOL} color="var(--accent)" />
       <span className="rb-follow-name">{t('mood.answered', { n: banner.count })}</span>
-      {!banner.answered && <Button className="rb-btn--pill" onClick={onReopen}>{t('mood.answer')}</Button>}
-      {banner.canClose && <Button className="rb-btn--pill" onClick={onClose}>{t('mood.close')}</Button>}
+      {!banner.answered && <Button onClick={onReopen}>{t('mood.answer')}</Button>}
+      {banner.canClose && <Button onClick={onClose}>{t('mood.close')}</Button>}
     </div>
   );
 }
@@ -60,9 +59,9 @@ export function MoodResultCard({ summary, onDismiss }) {
           <div className="rb-results__eyebrow">{t('mood.answered', { n: summary.count })}</div>
           <h3 className="rb-results__title">{t('mood.result')}</h3>
         </div>
-        <button type="button" className="rb-btn rb-btn--icon-sm rb-results__close" onClick={onDismiss} aria-label={t('common.close')}>
+        <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon-sm rb-results__close" onClick={onDismiss} aria-label={t('common.close')}>
           <X size={CHROME_ICON_SIZE_PX.SMALL} />
-        </button>
+        </Button>
       </header>
       <ol className="rb-results__top rb-mood-histogram">
         {MOOD_SCALE.map(({ score, emoji }, index) => (

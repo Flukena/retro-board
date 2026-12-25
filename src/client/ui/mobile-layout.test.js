@@ -119,7 +119,7 @@ test('landing preserves safe-area viewport coverage and uses usable mobile contr
   assert.ok(css.includes(`@media ${MOBILE_LAYOUT_QUERY}`));
   assert.match(css, /--landing-control-font-size:\s*16px/);
   assert.match(css, /--landing-control-height:\s*44px/);
-  assert.match(css, /env\(safe-area-inset-top/);
+  assert.match(readSource('./page-frame.css'), /\.rb-landing__masthead,[^}]*env\(safe-area-inset-top/);
   assert.match(css, /env\(safe-area-inset-bottom/);
   assert.match(css, /\.rb-landing__page button\s*\{[^}]*min-height:\s*var\(--landing-control-height\)/);
 });

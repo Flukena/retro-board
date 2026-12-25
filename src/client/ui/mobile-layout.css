@@ -11,9 +11,9 @@
     --rb-mobile-resize-knob-px: 14px;
     --rb-mobile-resize-border-px: 2px;
     --rb-mobile-gap-px: 8px;
-    --rb-mobile-zoom-height-px: 55px;
-    --rb-mobile-selection-height-px: 60px;
-    --rb-mobile-header-clearance-px: 68px;
+    --rb-mobile-zoom-height-px: var(--rb-mobile-touch-target-px);
+    --rb-mobile-selection-height-px: 56px;
+    --rb-mobile-header-clearance-px: calc(var(--chrome-topbar-height) + var(--rb-mobile-gap-px));
     --rb-mobile-bottom-px: calc(env(safe-area-inset-bottom, 0px) + var(--rb-mobile-gap-px));
     --rb-mobile-left-px: calc(env(safe-area-inset-left, 0px) + var(--rb-mobile-gap-px));
     --rb-mobile-right-px: calc(env(safe-area-inset-right, 0px) + var(--rb-mobile-gap-px));
@@ -60,7 +60,7 @@
     left: var(--rb-mobile-left-px);
     right: var(--rb-mobile-right-px);
     overflow: visible;
-    padding-inline: var(--rb-mobile-gap-px);
+    padding-inline: 0;
     gap: var(--rb-mobile-gap-px);
   }
 
@@ -71,12 +71,16 @@
     align-items: center;
     flex: 1;
     min-width: 0;
-    gap: var(--rb-mobile-gap-px);
+    gap: var(--space-1);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
     scroll-padding-inline-end: var(--rb-mobile-gap-px);
-    padding-inline-end: var(--rb-mobile-gap-px);
+    padding-inline: var(--rb-mobile-gap-px);
+  }
+
+  .rb-topbar-controls .rb-divider--vertical {
+    display: none;
   }
 
   /* Let the scrolling row peek into the clear edge of the pinned More target. */
@@ -127,7 +131,7 @@
     max-height: 65dvh;
     overflow: auto;
     overscroll-behavior: contain;
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     padding: var(--rb-mobile-gap-px);
     white-space: normal;
   }
@@ -179,8 +183,7 @@
     min-height: var(--rb-mobile-touch-target-px);
     height: var(--rb-mobile-rail-tile-height-px);
     width: 100%;
-    padding-inline: 2px;
-    font-size: 11px;
+    padding-inline: 0;
   }
 
   .rb-dock-tile__label {
@@ -190,7 +193,7 @@
     overflow-wrap: normal;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.1;
+    line-height: var(--leading-title);
   }
 
   .rb-dock-tile__label > svg[aria-hidden="true"] {
@@ -205,7 +208,9 @@
   .rb-zoom-controls.rb-zoom-controls {
     bottom: var(--rb-mobile-zoom-bottom-px);
     right: var(--rb-mobile-right-px);
-    --rb-zoom-button-height: var(--rb-mobile-touch-target-px);
+    /* As high as the buttons beside it: its own full-size buttons reach over the line. */
+    height: var(--rb-mobile-zoom-height-px);
+    padding: 0;
   }
 
   .rb-minimap.rb-minimap {
@@ -247,6 +252,7 @@
     translate: none;
     box-sizing: border-box;
     min-height: var(--rb-mobile-selection-height-px);
+    padding-block: var(--space-1);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
@@ -305,6 +311,7 @@
   .rb-top-center-stack .rb-follow-banner {
     max-width: 100%;
     min-height: var(--rb-mobile-selection-height-px);
+    padding-block: 0;
     flex-shrink: 0;
     overflow-x: auto;
   }

@@ -1,6 +1,9 @@
 import React from 'react';
 import { gotoLanding } from './router.js';
 import { ROOM_SESSION_ERROR } from '../session/room-session.js';
+import { MessageScreen } from '../ui/MessageScreen.jsx';
+import { Button } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT } from '../ui/ui-variants.js';
 import { t } from '../ui/i18n.js';
 
 // Full-page status shown while a room link is checked, or why it failed.
@@ -33,49 +36,13 @@ export default function RoomBootstrapScreen({ status, retryAfterSeconds, onRetry
   const copy = publicFull ? { title: t('public.full'), body: t('public.watch') } : statusCopy(status, retryAfterSeconds);
   const checking = status === 'checking';
   return (
-    <main
-      aria-busy={checking}
-      style={{
-        position: 'fixed', inset: 0, display: 'grid', placeItems: 'center',
-        padding: 24, boxSizing: 'border-box', background: 'var(--bg)', color: 'var(--text)',
-        fontFamily: 'var(--font-ui)',
-      }}
-    >
-      <section
-        role={checking ? 'status' : 'alert'}
-        style={{
-          width: '100%', maxWidth: 440, padding: 28, boxSizing: 'border-box',
-          border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)',
-          background: 'var(--bg-panel)', boxShadow: 'var(--shadow-card)', textAlign: 'center',
-        }}
-      >
-        <div style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>{copy.title}</div>
-        <div style={{ color: 'var(--text-muted)', fontSize: 14, lineHeight: 1.6 }}>{copy.body}</div>
-        {!checking && (
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 20 }}>
-            <button
-              type="button"
-              onClick={gotoLanding}
-              style={{
-                padding: '9px 15px', border: '1px solid var(--border-strong)', borderRadius: 'var(--radius-icon-tile)',
-                background: 'var(--bg-panel-2)', color: 'var(--text)', cursor: 'pointer', fontWeight: 700,
-              }}
-            >
-              {t('room.bootstrap.home')}
-            </button>
-            <button
-              type="button"
-              onClick={onRetry}
-              style={{
-                padding: '9px 15px', border: 'none', borderRadius: 'var(--radius-icon-tile)',
-                background: 'var(--accent)', color: 'var(--accent-fg)', cursor: 'pointer', fontWeight: 700,
-              }}
-            >
-              {t('room.bootstrap.retry')}
-            </button>
-          </div>
-        )}
-      </section>
-    </main>
+    <MessageScreen title={copy.title} body={copy.body} role={checking ? 'status' : 'alert'} busy={checking}>
+      {!checking && (
+        <div className="rb-message-screen__actions">
+          <Button onClick={gotoLanding}>{t('room.bootstrap.home')}</Button>
+          <Button variant={BUTTON_VARIANT.PRIMARY} onClick={onRetry}>{t('room.bootstrap.retry')}</Button>
+        </div>
+      )}
+    </MessageScreen>
   );
 }

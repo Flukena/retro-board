@@ -1,0 +1,46 @@
+/* The frame of every page outside the board (docs/ui-standard.md): one header height, and one left edge that
+   the logo and the content below it share at every window width. */
+.rb-landing__masthead,
+.rb-legal__bar,
+.rb-poker-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: calc(var(--page-header-height) + env(safe-area-inset-top, 0px));
+  padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--page-inline-end) var(--space-2) var(--page-inline-start);
+}
+
+/* The one column of a page made for reading. */
+.rb-legal__doc,
+.rb-legal__footer,
+.rb-guide-home__main,
+.rb-poker-home__main {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: var(--page-reading-width);
+  margin-inline: auto;
+}
+
+/* Running text on those pages. */
+.rb-landing__page p,
+.rb-legal p { text-wrap-style: pretty; }
+
+.rb-legal__section a,
+.rb-legal__other a,
+.rb-template__list a,
+.rb-template__links a,
+.rb-landing__legal a {
+  font-weight: var(--weight-medium);
+  text-decoration-thickness: var(--line-width);
+  text-underline-offset: var(--space-1);
+}
+
+/* On touch screens every button on these pages is a full target, whatever its size under a mouse. */
+@media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
+  :is(.rb-landing__page, .rb-legal, .rb-workspace, .rb-poker) :is(.rb-btn, .rb-icon-btn, .rb-choice-chip) {
+    min-width: var(--control-touch);
+    min-height: var(--control-touch);
+  }
+}

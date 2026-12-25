@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { TOKENS } from '../ui/theme.js';
 import * as layout from './chrome-layout.js';
 import {
   Z, toolbarAnchorY, TOPBAR_BOTTOM_PX, TOPBAR_INSET_PX, TOPBAR_H_PX, TOOLBAR_TOPBAR_CLEARANCE_PX,
-  TOP_STACK_GAP_PX, MINIMAP_BOTTOM_PX, DOCK_H_PX, DOCK_INSET_PX, TOAST_BOTTOM_PX,
+  TOP_STACK_GAP_PX, MINIMAP_BOTTOM_PX, DOCK_INSET_PX, TOAST_BOTTOM_PX,
   FOLLOW_BANNER_H_PX, TIMER_DOCK_H_PX, TOP_STACK_ITEM_GAP_PX, topStackHeightPx,
-  DOCK_TILE_H_PX, DOCK_PADDING_PX, CHROME_BORDER_PX,
+  STATUS_BAR_H_PX, ZOOM_BUTTON_H_PX, ZOOM_PADDING_PX, CHROME_BORDER_PX, FLOATING_CONTROL_H_PX,
 } from './chrome-layout.js';
+
+// docs/ui-standard.md, "Board"
+const STANDARD_PX = Object.freeze({ topBar: 52, inset: 12, bottomControl: 36, line: 1 });
 
 test('toolbar anchor clears the topbar and preserves anchors above the minimum', () => {
   const minimum = TOPBAR_BOTTOM_PX + TOOLBAR_TOPBAR_CLEARANCE_PX;
@@ -28,11 +33,23 @@ test('chrome layers preserve ordering and distinct integer levels', () => {
   assert.ok(Object.isFrozen(Z));
 });
 
-test('chrome offsets preserve minimap placement and clear the dock', () => {
-  assert.ok(TOPBAR_BOTTOM_PX + TOP_STACK_GAP_PX > TOPBAR_BOTTOM_PX);
-  assert.equal(MINIMAP_BOTTOM_PX, 60);
-  assert.equal(DOCK_H_PX, DOCK_TILE_H_PX + 2 * (DOCK_PADDING_PX + CHROME_BORDER_PX));
-  assert.ok(TOAST_BOTTOM_PX > DOCK_INSET_PX + DOCK_H_PX);
+test('floating chrome keeps the standard inset, and the bottom controls the standard height', () => {
+  assert.equal(TOPBAR_H_PX, STANDARD_PX.topBar);
+  assert.equal(CHROME_BORDER_PX, STANDARD_PX.line);
+  for (const inset of [TOPBAR_INSET_PX, DOCK_INSET_PX, TOP_STACK_GAP_PX]) assert.equal(inset, STANDARD_PX.inset);
+  const zoomBarHeight = ZOOM_BUTTON_H_PX + 2 * (ZOOM_PADDING_PX + CHROME_BORDER_PX);
+  assert.equal(zoomBarHeight, STANDARD_PX.bottomControl);
+  assert.equal(MINIMAP_BOTTOM_PX, DOCK_INSET_PX + zoomBarHeight + STANDARD_PX.inset, 'the minimap floats one inset above the zoom bar');
+});
+
+test('a toast clears the writing countdown, also when an open reaction picker lifts it one row', () => {
+  const css = readFileSync(new URL('../writing-timer/writing-timer.css', import.meta.url), 'utf8');
+  const [, lift] = css.match(/--rb-writing-timer-lift-px:\s*calc\((.+)\);/);
+  const tokensPx = [...lift.matchAll(/var\((--[\w-]+)\)/g)].map(([, name]) => Number.parseFloat(TOKENS.light[name]));
+  const liftPx = tokensPx.reduce((sum, px) => sum + px, 0);
+  assert.ok(liftPx > FLOATING_CONTROL_H_PX, 'a lifted countdown clears the reaction button');
+  const countdownTop = DOCK_INSET_PX + liftPx + STATUS_BAR_H_PX;
+  assert.ok(TOAST_BOTTOM_PX > countdownTop, `${TOAST_BOTTOM_PX}px must be above ${countdownTop}px`);
 });
 
 test('empty stack preserves the existing toolbar clamp', () => {

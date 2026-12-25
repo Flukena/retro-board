@@ -29,7 +29,7 @@ export function ReactionMenu({ cooling, onSend }) {
 export function ReactionToggle({ open, onToggle }) {
   const label = t('reaction.open');
   return (
-    <Button variant={topBarButtonVariant({ active: open })} className="rb-btn--icon-sm rb-reaction-toggle"
+    <Button variant={topBarButtonVariant({ active: open })} className="rb-btn--icon-sm rb-btn--floating rb-reaction-toggle"
       aria-label={label} title={label} aria-expanded={open} onClick={onToggle}>
       <SmilePlus size={CHROME_ICON_SIZE_PX.TOOL} aria-hidden="true" />
     </Button>

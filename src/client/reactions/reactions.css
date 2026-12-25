@@ -5,7 +5,7 @@
 
 /* The rail leaves room at the bottom for the button instead of running behind it. */
 .rb-tool-dock:has(.rb-reaction-dock) {
-  --rb-reaction-toggle-px: var(--reaction-toggle-size);
+  --rb-reaction-toggle-px: var(--chrome-control-height);
   --rb-dock-bottom-reserve-px: calc(var(--rb-reaction-toggle-px) + var(--space-2));
 }
 
@@ -14,12 +14,12 @@
   z-index: var(--reaction-dock-layer);
   left: calc(env(safe-area-inset-left, 0px) + var(--rb-dock-inset-px));
   bottom: calc(env(safe-area-inset-bottom, 0px) + var(--rb-dock-inset-px));
-  width: var(--rb-dock-width-px);
+  width: var(--chrome-dock-width);
   display: flex;
   justify-content: center;
 }
 
-/* Sized like the zoom buttons: compact on desktop, a full touch target on phones. */
+/* As high as the zoom bar in the other corner; a full touch target on phones. */
 .rb-reaction-toggle.rb-reaction-toggle {
   width: var(--rb-reaction-toggle-px);
   height: var(--rb-reaction-toggle-px);
@@ -32,19 +32,17 @@
   display: flex;
   gap: var(--space-1);
   padding: var(--space-1);
-  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 
 .rb-reaction-picker__emoji.rb-reaction-picker__emoji {
-  width: var(--reaction-emoji-button-size);
-  height: var(--reaction-emoji-button-size);
+  width: var(--control-touch);
+  height: var(--control-touch);
   padding: 0;
   justify-content: center;
-  font-size: var(--reaction-emoji-font-size);
+  font-size: var(--type-heading);
   background: transparent;
   border-color: transparent;
-  border-radius: var(--radius-pill);
 }
 
 .rb-reaction-picker__emoji[aria-disabled="true"] {
@@ -78,7 +76,7 @@
 }
 
 .rb-reaction-badge__emoji {
-  font-size: var(--reaction-float-font-size);
+  font-size: var(--type-display);
   line-height: 1;
 }
 
@@ -89,11 +87,11 @@
   white-space: nowrap;
   padding: var(--space-1) var(--space-2);
   font-family: var(--font-ui);
-  font-size: var(--reaction-name-font-size);
-  font-weight: 600;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
   color: var(--text);
   background: var(--bg-elev);
-  border: var(--reaction-name-border-width) solid var(--border-soft);
+  border: var(--line-width) solid var(--border-soft);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-pop);
 }
@@ -126,9 +124,12 @@
   }
 
   /* On a phone the open picker takes the rest of the bottom row, scrolling when the emoji do not fit. The zoom
-     controls and minimap step aside while it is open, as they do for the drawing toolbar. */
+     controls and minimap step aside while it is open, as they do for the drawing toolbar. Its full-size emoji fill
+     the row and only its line reaches past it, so it stays clear of the selection toolbar docked above. */
   .rb-reaction-picker {
     left: calc(100% + var(--rb-mobile-gap-px));
+    bottom: calc(-1 * var(--line-width));
+    padding-block: 0;
     max-width: calc(100vw - var(--rb-mobile-canvas-left-px) - var(--rb-mobile-right-px));
     overflow-x: auto;
     overscroll-behavior-x: contain;

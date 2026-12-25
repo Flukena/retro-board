@@ -1,18 +1,16 @@
 import React from 'react';
 import { t, useLang } from '../ui/i18n.js';
-import { Button, Surface } from '../ui/UiPrimitives.jsx';
-import '../session/client-resilience.css';
+import { MessageScreen } from '../ui/MessageScreen.jsx';
+import { Button } from '../ui/UiPrimitives.jsx';
 
 function RecoveryScreen() {
   useLang();
   return (
-    <main className="rb-recovery">
-      <Surface role="alert" className="rb-recovery__panel">
-        <h1>{t('resilience.error.title')}</h1>
-        <p>{t('resilience.error.body')}</p>
+    <MessageScreen title={t('resilience.error.title')} body={t('resilience.error.body')} role="alert">
+      <div className="rb-message-screen__actions">
         <Button onClick={() => window.location.reload()}>{t('resilience.reload')}</Button>
-      </Surface>
-    </main>
+      </div>
+    </MessageScreen>
   );
 }
 

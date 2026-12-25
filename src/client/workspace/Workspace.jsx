@@ -4,7 +4,7 @@ import { getLang, t, useLang } from '../ui/i18n.js';
 import { Button } from '../ui/UiPrimitives.jsx';
 import { BoardTitleDialog } from '../ui/BoardTitleDialog.jsx';
 import { TypeToConfirmDialog } from '../ui/TypeToConfirmDialog.jsx';
-import { BUTTON_VARIANT } from '../ui/ui-variants.js';
+import { BUTTON_VARIANT, DIALOG_ICON_SIZE_PX } from '../ui/ui-variants.js';
 import SiteMasthead from '../app/SiteMasthead.jsx';
 import CreateBoardError from '../app/CreateBoardError.jsx';
 import { useCreateBoard } from '../app/use-create-board.js';
@@ -31,7 +31,6 @@ const TITLE_ID = 'workspace-title';
 const EMPTY_TITLE_ID = 'workspace-empty-title';
 const ICON_SIZE_PX = 16;
 const CTA_ICON_SIZE_PX = 18;
-const DELETE_ICON_SIZE_PX = 20;
 // The empty state sketches a blank Start · Stop · Continue board.
 const EMPTY_ART_BOX_PX = Object.freeze({ width: 220, height: 120, padding: 16 });
 const SKELETON_KEYS = Object.freeze(Array.from({ length: WORKSPACE_SKELETON_CARDS }, (_, index) => `skeleton-${index}`));
@@ -78,7 +77,7 @@ function EmptyState({ canCreate, creating, createError, onCreateFirst }) {
         className="rb-workspace__empty-art" />
       <h2 id={EMPTY_TITLE_ID} className="rb-workspace__empty-title">{t('workspace.empty.title')}</h2>
       <p className="rb-workspace__empty-body">{t('workspace.empty.body')}</p>
-      <Button variant={BUTTON_VARIANT.PRIMARY} className="rb-btn--pill rb-workspace__cta" disabled={creating || !canCreate}
+      <Button variant={BUTTON_VARIANT.PRIMARY} className="rb-workspace__cta" disabled={creating || !canCreate}
         onClick={onCreateFirst}>
         <Plus size={CTA_ICON_SIZE_PX} aria-hidden="true" />{t('workspace.empty.create')}
       </Button>
@@ -169,7 +168,7 @@ function RoomDialogs({ state, renaming, deleting, onRename, onRemove, onCancelRe
       )}
       {deleting && (
         <TypeToConfirmDialog
-          icon={<Trash2 size={DELETE_ICON_SIZE_PX} color="var(--danger)" aria-hidden="true" />}
+          icon={<Trash2 size={DIALOG_ICON_SIZE_PX} color="var(--danger)" aria-hidden="true" />}
           title={t(DELETE_COPY_KEYS[deleting.kind].title)}
           body={t(DELETE_COPY_KEYS[deleting.kind].body)}
           prompt={t(DELETE_COPY_KEYS[deleting.kind].prompt, { code: deleting.code })}

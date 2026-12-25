@@ -213,9 +213,9 @@ test('idle vote text meets AA contrast on its composited background over each pa
   }
 });
 
-test('toast shadow resolves in both modes', () => {
+test('minimap viewport and zone preview fills resolve in both modes', () => {
   for (const tokens of Object.values(TOKENS)) {
-    for (const name of ['--shadow-toast', '--minimap-viewport-bg', '--zone-preview-bg']) assert.ok(tokens[name]);
+    for (const name of ['--minimap-viewport-bg', '--zone-preview-bg']) assert.ok(tokens[name]);
   }
 });
 
@@ -231,7 +231,6 @@ test('minimap grid and viewport highlight tokens resolve in both modes', () => {
   for (const tokens of Object.values(TOKENS)) {
     assert.equal(tokens['--minimap-grid-pitch'], '10px');
     assert.equal(Object.hasOwn(tokens, '--minimap-panel-blur'), false);
-    assert.equal(tokens['--radius-minimap-viewport'], '4px');
     assert.ok(tokens['--minimap-viewport-highlight']);
   }
   assert.notEqual(TOKENS.light['--minimap-viewport-highlight'], TOKENS.dark['--minimap-viewport-highlight']);
@@ -387,16 +386,9 @@ test('B1 keeps white light canvas, dark canvas and orange signals with independe
     assert.equal(tokens['--btn-primary-border'], expected.ink);
     assert.equal(tokens['--btn-primary-hover'], expected.hover);
     assert.equal(tokens['--accent'], expected.accent);
-    assert.equal(tokens['--radius-xl'], '22px');
-    assert.equal(tokens['--radius-md'], '12px');
-    assert.equal(tokens['--radius-lg'], '16px');
-    assert.equal(tokens['--landing-line-width'], '1.5px');
     assert.equal(tokens['--landing-max-width'], 'none');
     assert.equal(tokens['--landing-page-padding'], '0px');
     assert.equal(tokens['--landing-gap'], '0px');
-    assert.equal(tokens['--landing-logo-size'], '52px');
-    assert.equal(tokens['--landing-title-font-size'], '34px');
-    assert.equal(tokens['--landing-title-font-weight'], '700');
     assert.equal(tokens['--brand-tile-bg'], '#fed7aa');
     assert.equal(tokens['--brand-tile-fg'], '#7c2d12');
   }
@@ -405,11 +397,32 @@ test('B1 keeps white light canvas, dark canvas and orange signals with independe
 });
 
 
-test('popup and floating toolbar frame tokens remain transparent in both themes', () => {
+// docs/ui-standard.md, "Scale" and "Pages outside the board"
+const STANDARD_SCALE = Object.freeze({
+  '--type-caption': '12px', '--type-label': '13px', '--type-body': '14px', '--type-title': '16px',
+  '--type-heading': '20px', '--type-page': '28px', '--type-display': '40px',
+  '--weight-regular': '400', '--weight-medium': '500', '--weight-strong': '600',
+  '--leading-title': '1.3', '--leading-text': '1.6',
+  '--radius-sm': '6px', '--radius-md': '8px', '--radius-lg': '12px', '--radius-xl': '16px',
+  '--line-width': '1px', '--field-line-width': '1.5px',
+  '--control-small': '28px', '--control-height': '36px', '--control-touch': '44px',
+  '--page-max-width': '1200px', '--page-header-height': '64px', '--page-logo-size': '32px', '--page-reading-width': '800px',
+});
+
+test('both themes carry the sizes of the UI standard', () => {
+  for (const [mode, tokens] of Object.entries(TOKENS)) {
+    for (const [name, value] of Object.entries(STANDARD_SCALE)) assert.equal(tokens[name], value, `${mode} ${name}`);
+  }
+});
+
+test('the two shadows are soft: no hard bottom edge in either theme', () => {
   for (const tokens of Object.values(TOKENS)) {
-    assert.equal(tokens['--tool-frame-bg'], 'transparent');
-    assert.equal(tokens['--tool-frame-border'], 'transparent');
-    assert.equal(tokens['--tool-frame-shadow'], 'none');
+    for (const name of ['--shadow-pop', '--shadow-modal']) {
+      for (const layer of tokens[name].split(/,(?![^(]*\))/)) {
+        const [, , blur] = layer.trim().split(/\s+/);
+        assert.ok(Number.parseFloat(blur) > 0, `${name}: ${layer} has no blur`);
+      }
+    }
   }
 });
 

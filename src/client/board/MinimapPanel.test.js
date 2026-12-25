@@ -77,12 +77,12 @@ test('frame CSS preserves geometry ownership and uses a more specific focus rule
   assert.match(panelRule[2], /background: var\(--bg-panel\);/);
   assert.match(panelRule[2], /border: var\(--rb-minimap-border\) solid var\(--border\);/);
   assert.match(panelRule[2], /border-radius: var\(--radius-lg\);/);
-  assert.match(panelRule[2], /box-shadow: var\(--shadow-card\);/);
+  assert.match(panelRule[2], /box-shadow: var\(--shadow-pop\);/);
   assert.match(panelRule[2], /padding: var\(--rb-minimap-padding\);/);
   assert.doesNotMatch(css, /rb-minimap__(?:header|title|zoom)|backdrop-filter/);
   assert.match(panelRule[2], /opacity:\s*0\s*;/);
   assert.match(panelRule[2], /pointer-events:\s*none\s*;/);
-  assert.match(css, /\.rb-minimap-surface:focus-visible\s*\{\s*outline:\s*3px solid var\(--accent\);/);
+  assert.match(css, /\.rb-minimap-surface:focus-visible\s*\{\s*outline:\s*2px solid var\(--accent\);/);
   assert.match(css, /@media\s*\(max-width:\s*700px\)\s*\{\s*\.rb-minimap\s*\{\s*transform:\s*scale\(0\.82\)/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.rb-minimap\s*\{\s*transition:\s*none/);
 });

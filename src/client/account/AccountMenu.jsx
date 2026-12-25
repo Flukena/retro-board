@@ -1,11 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { ChevronDown, LogIn, LogOut, Trash2, Copy, RefreshCw, LayoutGrid } from 'lucide-react';
 import { t, useLang } from '../ui/i18n.js';
-import { Button, MenuItem, MenuLink, Surface, portalToBody } from '../ui/UiPrimitives.jsx';
+import { Button, ButtonLink, MenuItem, MenuLink, Surface, portalToBody } from '../ui/UiPrimitives.jsx';
 import { ConfirmDialog } from '../ui/Modals.jsx';
 import { Toast } from '../ui/Toast.jsx';
 import { useDismiss } from '../ui/useDismiss.js';
-import { BUTTON_VARIANT, MENU_ITEM_VARIANT, SURFACE_KIND } from '../ui/ui-variants.js';
+import { BUTTON_VARIANT, DIALOG_ICON_SIZE_PX, MENU_ITEM_VARIANT, SURFACE_KIND } from '../ui/ui-variants.js';
 import { TOPBAR_ICON_SIZE_PX } from '../chrome/chrome-layout.js';
 import { ACCOUNT_STATUS, signInHref } from './account-api.js';
 import { isInAppBrowser } from './in-app-browser.js';
@@ -14,14 +14,13 @@ import { myBoardsHrefFor } from './my-boards-link.js';
 import './account.css';
 
 const PLAN_KEYS = Object.freeze({ free: 'account.plan.free', pro: 'account.plan.pro' });
-const DELETE_ICON_SIZE_PX = 20;
 
 function SignedOutControl({ inApp, href, onCopyLink }) {
   if (inApp) {
     return (
       <div className="rb-account__notice" role="note">
         <span>{t('account.inAppBrowser')}</span>
-        <Button className="rb-btn--pill" onClick={onCopyLink}>
+        <Button onClick={onCopyLink}>
           <Copy size={TOPBAR_ICON_SIZE_PX.TOGGLE} aria-hidden="true" />
           {t('account.copyLink')}
         </Button>
@@ -29,10 +28,10 @@ function SignedOutControl({ inApp, href, onCopyLink }) {
     );
   }
   return (
-    <a className="rb-btn rb-btn--pill rb-account__signin" href={href}>
+    <ButtonLink variant={BUTTON_VARIANT.QUIET} className="rb-account__signin" href={href}>
       <LogIn size={TOPBAR_ICON_SIZE_PX.TOGGLE} aria-hidden="true" />
       {t('account.signIn')}
-    </a>
+    </ButtonLink>
   );
 }
 
@@ -47,7 +46,7 @@ const initialOf = (account) => [...(account.name || account.email || '')][0]?.to
 export function SignedInMenu({ account, open, myBoardsHref = null, onToggle, onSignOut, onSignOutAll, onAskDelete }) {
   return (
     <>
-      <Button className="rb-btn--pill rb-account__trigger" onClick={onToggle} aria-haspopup="menu" aria-expanded={open} aria-label={t('account.menu')}>
+      <Button variant={BUTTON_VARIANT.QUIET} className="rb-account__trigger" onClick={onToggle} aria-haspopup="menu" aria-expanded={open} aria-label={t('account.menu')}>
         <span className="rb-account__initial" aria-hidden="true">{initialOf(account)}</span>
         <span className="rb-account__name">{account.name || account.email}</span>
         <PlanBadge plan={account.plan} />
@@ -71,7 +70,7 @@ export function AccountMenuView({ session, inApp, href, open = false, confirming
   if (session.status === ACCOUNT_STATUS.SIGNED_OUT) return <SignedOutControl inApp={inApp} href={href} onCopyLink={actions.onCopyLink} />;
   if (session.status === ACCOUNT_STATUS.UNAVAILABLE) {
     return (
-      <Button className="rb-btn--pill" onClick={actions.onRetry}>
+      <Button variant={BUTTON_VARIANT.QUIET} onClick={actions.onRetry}>
         <RefreshCw size={TOPBAR_ICON_SIZE_PX.TOGGLE} aria-hidden="true" />
         {t('account.retry')}
       </Button>
@@ -83,7 +82,7 @@ export function AccountMenuView({ session, inApp, href, open = false, confirming
       <SignedInMenu account={session.account} open={open} myBoardsHref={myBoardsHref} {...actions} />
       {confirmingDelete && portalToBody(
         <ConfirmDialog
-          icon={<Trash2 size={DELETE_ICON_SIZE_PX} color="var(--danger)" />}
+          icon={<Trash2 size={DIALOG_ICON_SIZE_PX} color="var(--danger)" />}
           title={t('account.delete')}
           body={t('account.deleteConfirm')}
           cancelLabel={t('common.cancel')}

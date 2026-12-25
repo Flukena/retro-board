@@ -25,6 +25,7 @@ export function TopBarButton({ title, onClick, active, enabled, icon, label, dis
   return (
     <Button
       variant={topBarButtonVariant({ active })}
+      className={label ? undefined : 'rb-btn--icon'}
       disabledLook={!enabled}
       onClick={onClick}
       aria-label={label || undefined}
@@ -160,7 +161,6 @@ export function TopBar({
         {mode !== BOARD_MODE.PUBLIC && canClaim && (
           <Button
             variant={BUTTON_VARIANT.PRIMARY}
-            className="rb-btn--pill"
             data-action="claim"
             onClick={onClaimAdmin}
             title={t('admin.claim.title')}
@@ -169,7 +169,7 @@ export function TopBar({
             <span>{t('admin.claim')}</span>
           </Button>
         )}
-        <div className="rb-topbar-anchor rb-topbar-players">
+        <div className="rb-topbar-anchor">
           <PresenceButton players={players} onClick={() => setPlayerListOpen((open) => !open)} />
           {playerListOpen && (
             <PlayersPopover
@@ -180,7 +180,7 @@ export function TopBar({
             />
           )}
         </div>
-        <Button className="rb-btn--pill" onClick={onEditName} title={t('topbar.editName')}>
+        <Button variant={BUTTON_VARIANT.QUIET} onClick={onEditName} title={t('topbar.editName')}>
           <Avatar
             id={userId || ''}
             name={userName}
@@ -191,7 +191,8 @@ export function TopBar({
         </Button>
         <LanguagePicker />
         <Button
-          className="rb-btn--pill"
+          variant={BUTTON_VARIANT.QUIET}
+          className="rb-btn--icon"
           onClick={onToggleTheme}
           title={`${t('settings.theme')}: ${t(`settings.theme.${themePref}`)}`}
         >

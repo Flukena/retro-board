@@ -20,7 +20,7 @@ test('the guide page has one h1, its nine sections plus more links, and in-page 
       const navTargets = [...html.matchAll(/<a href="#([^"]+)">/g)].map((match) => match[1]);
       assert.equal(navTargets.length, 3);
       for (const target of navTargets) assert.match(html, new RegExp(`id="${target}"`), `#${target}`);
-      assert.ok(html.includes(`<a class="rb-btn rb-btn--primary rb-btn--pill" href="${localizedPath('/', lang)}">`), 'start a retro board');
+      assert.ok(html.includes(`<a class="rb-btn rb-btn--primary" href="${localizedPath('/', lang)}">`), 'start a retro board');
       assert.ok(html.includes(`href="${localizedPath('/planning-poker', lang)}"`));
       assert.ok(!html.includes(`<a href="${localizedPath('/agile-scrum', lang)}">`), 'no link to itself in More');
     }

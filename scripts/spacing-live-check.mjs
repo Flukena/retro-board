@@ -14,7 +14,7 @@ const TIMEOUT_MS = 15_000;
 const GRID_PX = 4;
 const FRAME_PADDING_PX = 8;
 const ROW_PADDING_PX = 12;
-const CONTENT_PADDING_PX = 20; // --modal-padding, and --landing-card-padding at 600px and up (theme.js:123)
+const CONTENT_PADDING_PX = 24; // --modal-padding, and --landing-card-padding at 600px and up (docs/ui-standard.md)
 // c53c0fd, landing.css:532-540: below 600px the mobile landing density sets the card inset to --space-4.
 const LANDING_MOBILE_MAX_WIDTH_PX = 599;
 const LANDING_MOBILE_CARD_PADDING_PX = 16;

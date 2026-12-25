@@ -108,15 +108,16 @@ async function frameMeasurements(target) {
       border: style.borderTopColor, shadow: style.boxShadow };
   }));
 }
-async function checkTransparentFrames(target) {
-  const frames = await frameMeasurements(target);
-  assert.ok(frames.length > 0);
-  for (const frame of frames) {
-    assert.equal(frame.background, 'rgba(0, 0, 0, 0)', `${frame.selector} outer frame must be transparent`);
-    assert.equal(frame.border, 'rgba(0, 0, 0, 0)');
-    assert.equal(frame.shadow, 'none');
+// docs/ui-standard.md: a bar that floats over the board is painted, with a line and the floating shadow.
+async function checkFloatingBars(target) {
+  const bars = await frameMeasurements(target);
+  assert.ok(bars.length > 0);
+  for (const bar of bars) {
+    assert.notEqual(bar.background, 'rgba(0, 0, 0, 0)', `${bar.selector} must be painted`);
+    assert.notEqual(bar.border, 'rgba(0, 0, 0, 0)', `${bar.selector} must have a visible line`);
+    assert.notEqual(bar.shadow, 'none', `${bar.selector} must carry the floating shadow`);
   }
-  return frames;
+  return bars;
 }
 // b471dc2 gave the zone options popup the opaque popover surface so cards never show through its rows.
 // Computed colors serialize as rgb(...) when opaque and rgba(...) when they carry any transparency.
@@ -141,12 +142,11 @@ async function checkToolSections(user) {
   return sections;
 }
 async function checkIconPresentation(user) {
-  const selectors = '.rb-zoom-controls,.rb-selection-toolbar';
   for (const theme of ['light', 'dark']) {
     await user.page.emulateMedia({ colorScheme: theme });
     await user.page.waitForFunction(value => document.documentElement.dataset.theme === value, theme);
     await user.page.mouse.move(MOBILE_VIEWPORT.width / 2, MOBILE_VIEWPORT.height / 2);
-    const frames = await checkTransparentFrames(user.page.locator(selectors));
+    const frames = await checkFloatingBars(user.page.locator('.rb-topbar,.rb-tool-dock__body,.rb-zoom-controls'));
     const sections = await checkToolSections(user);
     const icons = await user.page.locator('.rb-dock-tile__icon').evaluateAll(nodes => nodes.map(node => ({
       background: getComputedStyle(node).backgroundColor, artwork: node.style.backgroundColor,
@@ -412,6 +412,9 @@ async function checkCommentsAndSync(mobile, desktop) {
   await mobile.page.locator('[data-tool="sticky"]').tap();
   await mobile.page.locator('.rb-mobile-editor__input').fill(text);
   await finishMobileEdit(mobile);
+  const selectionToolbar = mobile.page.locator('.rb-selection-toolbar');
+  await selectionToolbar.waitFor();
+  await checkFloatingBars(selectionToolbar);
   await mobile.page.getByTitle(word(mobile, 'sticky.privacyToggle.off'), { exact: true }).tap();
   await desktop.page.getByText(text, { exact: true }).waitFor();
   const sticky = desktop.page.locator('.rb-sticky').filter({ hasText: text });
@@ -479,7 +482,7 @@ try {
     await closeTemplates(mobile);
   });
   await step('board: page boundary suppresses pull-to-refresh', () => checkPageBoundary(mobile));
-  await step('tool frames: translucent navbar/rail sections, transparent floating tools and original colored icons in both themes', () => checkIconPresentation(mobile));
+  await step('tool frames: translucent navbar/rail sections, painted floating bars and original colored icons in both themes', () => checkIconPresentation(mobile));
   await step('mobile navbar: visible More and tappable menu at 360/390px', () => checkNavbar(mobile));
   await step('name: cancel three ways, keyboard bounds, focus loop and restore', () => checkName(mobile));
   await step('confirmation and PIN: cancel three ways without destructive submission', () => checkConfirmAndPin(mobile));

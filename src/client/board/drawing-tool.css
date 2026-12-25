@@ -1,18 +1,18 @@
 .rb-drawing-canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-.rb-drawing-toolbar { position: fixed; top: var(--draw-toolbar-top); left: var(--draw-toolbar-left); max-width: calc(100vw - var(--draw-toolbar-left) - var(--space-4)); display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2); border-radius: var(--radius-lg); background: var(--tool-section-bg); border: var(--draw-border-width) solid var(--tool-section-border); box-shadow: var(--shadow-pop); font-family: var(--font-ui); }
-.rb-drawing-toolbar button { min-height: var(--draw-control-height); }
+.rb-drawing-toolbar { position: fixed; top: var(--chrome-below-topbar); left: var(--chrome-beside-dock); max-width: calc(100vw - var(--chrome-beside-dock) - var(--space-4)); display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2); border-radius: var(--radius-lg); background: var(--tool-section-bg); border: var(--line-width) solid var(--tool-section-border); box-shadow: var(--shadow-pop); font-family: var(--font-ui); }
+.rb-drawing-toolbar button { min-height: var(--control-height); }
 .rb-drawing-tools,
 .rb-drawing-options,
 .rb-drawing-actions,
 .rb-drawing-group { display: flex; align-items: center; gap: var(--space-1); }
-.rb-drawing-group { padding-left: var(--space-2); border-left: var(--draw-border-width) solid var(--border-soft); }
+.rb-drawing-group { padding-left: var(--space-2); border-left: var(--line-width) solid var(--border-soft); }
 .rb-drawing-tools [aria-pressed="true"] { color: var(--accent); background: var(--bg-panel-2); }
 
-.rb-drawing-swatch { box-sizing: border-box; width: var(--draw-swatch-size); height: var(--draw-swatch-size); min-height: var(--draw-swatch-size); padding: 0; border: var(--draw-border-width) solid var(--border); border-radius: var(--radius-round); background: var(--rb-drawing-swatch); cursor: pointer; }
+.rb-drawing-swatch { box-sizing: border-box; width: var(--draw-swatch-size); height: var(--draw-swatch-size); min-height: var(--draw-swatch-size); padding: 0; border: var(--line-width) solid var(--border); border-radius: var(--radius-round); background: var(--rb-drawing-swatch); cursor: pointer; }
 .rb-drawing-toolbar .rb-drawing-swatch { min-height: var(--draw-swatch-size); }
-.rb-drawing-swatch[aria-pressed="true"] { outline: var(--draw-border-width) solid var(--accent); outline-offset: var(--draw-border-width); }
+.rb-drawing-swatch[aria-pressed="true"] { outline: var(--line-width) solid var(--accent); outline-offset: var(--line-width); }
 
-.rb-drawing-size { display: inline-grid; place-items: center; width: var(--draw-control-height); padding: 0; color: var(--text); background: transparent; border: var(--draw-border-width) solid transparent; border-radius: var(--radius-md); cursor: pointer; }
+.rb-drawing-size { display: inline-grid; place-items: center; width: var(--control-height); padding: 0; color: var(--text); background: transparent; border: var(--line-width) solid transparent; border-radius: var(--radius-md); cursor: pointer; }
 .rb-drawing-size > span { width: var(--draw-dot-small); height: var(--draw-dot-small); border-radius: var(--radius-round); background: currentColor; }
 .rb-drawing-size[data-size-step="1"] > span { width: var(--draw-dot-medium); height: var(--draw-dot-medium); }
 .rb-drawing-size[data-size-step="2"] > span { width: var(--draw-dot-large); height: var(--draw-dot-large); }
@@ -20,7 +20,7 @@
 .rb-drawing-swatch:disabled,
 .rb-drawing-size:disabled { cursor: not-allowed; opacity: var(--draw-disabled-opacity); }
 
-.rb-drawing-status { flex-basis: 100%; color: var(--text-muted); font-size: var(--draw-toolbar-font-size); overflow-wrap: anywhere; }
+.rb-drawing-status { flex-basis: 100%; color: var(--text-muted); font-size: var(--type-caption); overflow-wrap: anywhere; }
 .rb-drawing-status[role="alert"] { color: var(--danger); }
 
 @media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {

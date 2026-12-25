@@ -2,32 +2,31 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  height: 36px;
+  justify-content: center;
+  height: var(--control-height);
   padding: 0 var(--space-3);
   gap: var(--space-2);
   font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
   color: var(--text-mid);
   background: var(--bg-panel);
-  border: 1.5px solid var(--border);
+  border: var(--line-width) solid var(--border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-press);
   cursor: pointer;
-  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
 a.rb-btn {
   text-decoration: none;
 }
 
-.rb-btn:hover:not(:disabled, [aria-disabled="true"], .rb-btn--active, .rb-btn--primary, .rb-btn--danger) {
+.rb-btn:hover:not(:disabled, [aria-disabled="true"], .rb-btn--quiet, .rb-btn--active, .rb-btn--primary, .rb-btn--danger) {
   background: var(--bg-panel-2);
 }
 
 .rb-btn:active:not(:disabled, [aria-disabled="true"]) {
   transform: translateY(1px);
-  box-shadow: none;
 }
 
 .rb-btn:focus-visible,
@@ -52,17 +51,34 @@ a.rb-btn {
   background: var(--btn-primary-hover);
 }
 
-.rb-btn--pill {
-  border-radius: var(--radius-pill);
+/* On a bar the bar is the frame; the pointer only darkens the label. */
+.rb-btn--quiet {
+  background: transparent;
+  border-color: transparent;
   white-space: nowrap;
 }
+.rb-btn--quiet:hover:not(:disabled, [aria-disabled="true"]) { color: var(--text); }
 
+/* A button that floats over the board on its own brings the shell a bar would give it. */
+.rb-btn--floating {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+}
+.rb-btn--floating.rb-btn--quiet {
+  background: var(--tool-section-bg);
+  border-color: var(--tool-section-border);
+}
+
+/* Icon-only buttons are square. */
+.rb-btn--icon,
 .rb-btn--icon-sm {
-  width: 30px;
-  height: 30px;
+  width: var(--control-height);
   padding: 0;
-  justify-content: center;
   flex: 0 0 auto;
+}
+.rb-btn--icon-sm {
+  width: var(--control-small);
+  height: var(--control-small);
 }
 
 .rb-btn:disabled,
@@ -72,17 +88,19 @@ a.rb-btn {
 }
 
 .rb-menu-item {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   width: 100%;
+  min-height: var(--control-height);
   text-align: left;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
   border: none;
   border-radius: var(--radius-sm);
   font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
   color: var(--text);
   background: transparent;
   cursor: pointer;
@@ -109,7 +127,7 @@ a.rb-menu-item {
 
 .rb-menu-item__icon {
   display: inline-flex;
-  width: 18px;
+  width: var(--space-4);
   justify-content: center;
 }
 
@@ -119,7 +137,7 @@ a.rb-menu-item {
 
 .rb-divider--vertical {
   width: 1px;
-  height: 22px;
+  height: 20px;
   background: var(--border);
   margin: 0 var(--space-1);
 }
@@ -133,7 +151,7 @@ a.rb-menu-item {
 .rb-surface {
   box-sizing: border-box;
   background: var(--bg-panel);
-  border: 1.5px solid var(--border);
+  border: var(--line-width) solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-pop);
   padding: var(--space-2);
@@ -160,23 +178,15 @@ a.rb-menu-item {
   border-color: var(--danger);
 }
 
-.rb-btn--danger:hover:not(:disabled, [aria-disabled="true"]) {
-  box-shadow: var(--shadow-card);
-}
-
-.rb-btn--mono {
-  font-family: var(--font-mono);
-}
-
 .rb-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 4px;
+  width: var(--control-small);
+  height: var(--control-small);
+  padding: var(--space-1);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-mid);
   font-family: var(--font-ui);
@@ -190,15 +200,17 @@ a.rb-menu-item {
 .rb-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .rb-choice-chip {
+  box-sizing: border-box;
   flex: 1;
+  min-height: var(--control-height);
   padding: var(--space-2) 0;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: var(--line-width) solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--bg-panel);
   color: var(--text-mid);
   font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--weight-medium);
+  font-size: var(--type-label);
   cursor: pointer;
 }
 .rb-choice-chip--selected {
@@ -209,28 +221,37 @@ a.rb-menu-item {
 .rb-input {
   box-sizing: border-box;
   background: var(--bg-panel);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: var(--field-line-width) solid var(--border);
+  border-radius: var(--radius-md);
   color: var(--text);
   font-family: var(--font-ui);
   accent-color: var(--accent);
 }
-.rb-btn--block { width: 100%; justify-content: center; }
-.rb-surface.rb-surface--toolbar {
-  border-radius: var(--radius-md);
-  padding: var(--space-2);
-  animation: rb-pop 0.18s ease-out;
+/* Browsers give fields and buttons a text size of their own; these start from the standard one. */
+:where(.rb-icon-btn, .rb-input) { font-size: var(--type-label); }
+/* Native selects match the text fields; the system arrow gives way to the chevron every menu uses. */
+select.rb-input {
+  appearance: none;
+  height: var(--control-height);
+  padding: 0 var(--space-8) 0 var(--space-3);
+  font-size: var(--type-label);
+  text-overflow: ellipsis;
+  background-image: var(--field-chevron);
+  background-repeat: no-repeat;
+  background-position: right var(--space-2) center;
+  cursor: pointer;
 }
+select.rb-input:disabled { cursor: not-allowed; }
+.rb-btn--block { width: 100%; }
+.rb-surface.rb-surface--toolbar { animation: rb-pop 0.18s ease-out; }
 .rb-surface.rb-surface--toast,
 .rb-surface.rb-surface--toast-warn {
   border: none;
-  border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-4);
   color: var(--toast-text);
-  box-shadow: var(--shadow-toast);
   font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--type-body);
+  font-weight: var(--weight-medium);
   animation: rb-toast-in 0.28s ease-out;
 }
 .rb-surface.rb-surface--toast { background: var(--toast-bg); }
@@ -264,8 +285,8 @@ a.rb-menu-item {
   max-height: 100%;
   overflow: hidden;
   background: var(--bg-elev);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: var(--line-width) solid var(--border);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-modal);
   animation: rb-pop 0.2s ease-out;
   box-sizing: border-box;
@@ -299,9 +320,14 @@ a.rb-menu-item {
 
 .rb-input.rb-input--mono { font-family: var(--font-mono); }
 
-.rb-surface.rb-surface--card { box-shadow: var(--shadow-card); }
+/* The gap of its label sets a checkbox apart from the text, so the box starts at the edge of the column. */
+input[type="checkbox"] { margin-inline: 0; }
+
+.rb-surface.rb-surface--card { box-shadow: none; }
 
 @media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
   .rb-modal .rb-btn { min-height: var(--modal-touch-target); }
+  :where(.rb-input),
   .rb-modal .rb-input { font-size: var(--modal-input-font-size); }
+  select.rb-input { height: var(--control-touch); font-size: var(--modal-input-font-size); }
 }

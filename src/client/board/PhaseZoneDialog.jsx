@@ -1,11 +1,10 @@
 import React from 'react';
 import { LayoutGrid, Milestone, SquareDashed } from 'lucide-react';
 import { ModalShell } from '../ui/ModalShell.jsx';
-import { MODAL_SIZE } from '../ui/ui-variants.js';
+import { DIALOG_ICON_SIZE_PX, MODAL_SIZE } from '../ui/ui-variants.js';
 import { t } from '../ui/i18n.js';
 import './phase-bar.css';
 
-const TITLE_ICON_SIZE_PX = 22;
 const CHOICE_ICON_SIZE_PX = 18;
 
 function ZoneChoice({ icon, title, detail, onClick }) {
@@ -26,7 +25,7 @@ export function PhaseZoneDialog({ choices, onPick, onCancel }) {
     <ModalShell size={MODAL_SIZE.MD} labelledBy="phase-zone-dialog-title" onDismiss={onCancel}>
       <div className="rb-dialog__header">
         <div className="rb-dialog__heading">
-          <Milestone size={TITLE_ICON_SIZE_PX} color="var(--accent)" />
+          <Milestone size={DIALOG_ICON_SIZE_PX} color="var(--accent)" />
           <div id="phase-zone-dialog-title" className="rb-dialog__title">{t('phase.chooseTitle')}</div>
         </div>
       </div>

@@ -1,7 +1,8 @@
-/* Language picker: a pill button look around a native select. */
+/* Language picker: the button look around a native select, only as wide as the current language's name. */
 .rb-lang-picker { position: relative; padding-right: var(--space-2); }
 .rb-lang-picker__select {
   appearance: none;
+  field-sizing: content;
   border: none;
   background: transparent;
   color: inherit;
@@ -16,7 +17,7 @@
 .rb-lang-picker__select option { color: var(--text); background: var(--bg-elev); }
 
 /* Footer row of real links to every language version of the page. */
-.rb-lang-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); font-size: var(--landing-small-font-size); line-height: var(--landing-footer-line-height); }
+.rb-lang-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); font-size: var(--type-caption); line-height: var(--leading-text); }
 .rb-lang-links a { color: var(--text-muted); text-decoration: none; }
 .rb-lang-links a:hover { color: var(--accent-text); text-decoration: underline; }
-.rb-lang-links a[aria-current="page"] { color: var(--text); font-weight: var(--legal-link-weight); }
+.rb-lang-links a[aria-current="page"] { color: var(--text); font-weight: var(--weight-medium); }
