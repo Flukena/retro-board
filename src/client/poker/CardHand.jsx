@@ -24,9 +24,7 @@ export function CardHand({ deck, selectedCardId, locked, disabled, onPick }) {
               disabled={locked || disabled}
               onClick={() => onPick(selected ? null : card.id)}
             >
-              <span className="rb-poker-card__corner" aria-hidden="true">{card.label}</span>
               <span className="rb-poker-card__face">{card.label}</span>
-              <span className="rb-poker-card__corner rb-poker-card__corner--end" aria-hidden="true">{card.label}</span>
               {selected && <span className="rb-poker-card__badge" aria-hidden="true"><Check size={BADGE_ICON_SIZE_PX} /></span>}
             </button>
           );

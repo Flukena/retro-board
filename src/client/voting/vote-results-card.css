@@ -14,10 +14,10 @@
   overflow: auto;
   padding: var(--results-padding-px);
   border: var(--line-width) solid var(--border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background: var(--bg-panel);
   color: var(--text);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-pop);
   font: var(--type-label)/var(--results-line-height) var(--font-ui);
   animation: rb-banner-in var(--results-enter-duration-ms) ease-out;
 }

@@ -1,3 +1,6 @@
+/* The browser's own bold is 700, which the scale does not have. */
+:where(h1, h2, h3, h4, strong, b, th) { font-weight: var(--weight-strong); }
+
 .rb-btn {
   box-sizing: border-box;
   display: inline-flex;
@@ -57,6 +60,16 @@ a.rb-btn {
   white-space: nowrap;
 }
 .rb-btn--quiet:hover:not(:disabled, [aria-disabled="true"]) { color: var(--text); }
+
+/* A button that floats over the board on its own brings the shell a bar would give it. */
+.rb-btn--floating {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+}
+.rb-btn--floating.rb-btn--quiet {
+  background: var(--tool-section-bg);
+  border-color: var(--tool-section-border);
+}
 
 /* Icon-only buttons are square. */
 .rb-btn--icon,

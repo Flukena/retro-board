@@ -1,10 +1,9 @@
 .rb-account { position: relative; display: flex; align-items: center; }
-.rb-account__signin { text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); }
-.rb-account__trigger { display: inline-flex; align-items: center; gap: var(--space-2); }
 .rb-account__initial { display: none; }
 .rb-account__name { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rb-account__plan {
   font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
   padding: 1px var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--bg-panel-2);
@@ -32,3 +31,4 @@
   font-size: var(--type-caption);
   color: var(--text-muted);
 }
+.rb-account__notice .rb-btn { white-space: nowrap; }

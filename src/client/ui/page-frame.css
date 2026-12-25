@@ -11,3 +11,17 @@
   min-height: calc(var(--page-header-height) + env(safe-area-inset-top, 0px));
   padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--page-inline-end) var(--space-2) var(--page-inline-start);
 }
+
+/* Running text on those pages. */
+.rb-landing__page p,
+.rb-legal p { text-wrap: pretty; }
+
+.rb-legal__section a,
+.rb-legal__other a,
+.rb-template__list a,
+.rb-template__links a,
+.rb-landing__legal a {
+  font-weight: var(--weight-medium);
+  text-decoration-thickness: var(--line-width);
+  text-underline-offset: var(--space-1);
+}

@@ -1,18 +1,21 @@
 .rb-zoom-controls {
+  box-sizing: border-box;
   position: fixed;
   bottom: var(--rb-zoom-inset-px);
   right: var(--rb-zoom-inset-px);
   display: flex;
   align-items: center;
   padding: var(--rb-zoom-padding);
-  background: var(--tool-frame-bg);
-  border: var(--rb-chrome-border) solid var(--tool-frame-border);
+  background: var(--tool-section-bg);
+  border: var(--rb-chrome-border) solid var(--tool-section-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--tool-frame-shadow);
+  box-shadow: var(--shadow-pop);
 }
 
 .rb-zoom-percentage {
   height: var(--rb-zoom-button-height);
-  min-width: 70px;
+  min-width: 56px;
+  padding: 0 var(--space-2);
   justify-content: center;
+  font-variant-numeric: tabular-nums;
 }

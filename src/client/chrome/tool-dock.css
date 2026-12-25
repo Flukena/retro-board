@@ -1,15 +1,13 @@
 .rb-tool-dock {
-  --rb-dock-width-px: 88px;
   --rb-dock-popover-width-px: 360px;
   --rb-dock-gap-px: 8px;
-  --rb-dock-header-clearance-px: 84px;
-  --rb-dock-top-px: calc(env(safe-area-inset-top, 0px) + var(--rb-dock-header-clearance-px));
+  --rb-dock-top-px: calc(env(safe-area-inset-top, 0px) + var(--chrome-below-topbar));
   position: fixed;
   top: var(--rb-dock-top-px);
   bottom: auto;
   left: calc(env(safe-area-inset-left, 0px) + var(--rb-dock-inset-px));
   right: auto;
-  width: var(--rb-dock-width-px);
+  width: var(--chrome-dock-width);
   margin: 0;
 }
 
@@ -27,8 +25,8 @@
   box-sizing: border-box;
   background: var(--tool-section-bg);
   border: var(--rb-chrome-border) solid var(--tool-section-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--tool-frame-shadow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
 }
 
 .rb-tool-dock__body > * {
@@ -49,8 +47,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  padding: 0 2px;
-  font: 600 11px var(--font-ui);
+  padding: 0;
+  font: var(--weight-medium) var(--type-caption) var(--font-ui);
   color: var(--text-mid);
   background: transparent;
   border: var(--rb-chrome-border) solid transparent;
@@ -79,7 +77,7 @@
   transform: translateX(-50%);
   max-width: calc(100vw - var(--chrome-beside-dock) - var(--chrome-beside-dock));
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-lg);
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
   box-shadow: var(--shadow-pop);
@@ -123,9 +121,9 @@
 .rb-dock-tile__icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-icon-tile);
+  width: var(--control-small);
+  height: var(--control-small);
+  border-radius: var(--radius-md);
   color: var(--tile-ink);
 }
 
@@ -141,7 +139,7 @@
   left: calc(100% + var(--rb-dock-gap-px));
   min-width: 300px;
   width: var(--rb-dock-popover-width-px);
-  max-width: calc(100vw - var(--rb-dock-width-px) - var(--rb-dock-inset-px) - var(--rb-dock-inset-px) - var(--rb-dock-gap-px) - env(safe-area-inset-left, 0px));
+  max-width: calc(100vw - var(--chrome-dock-width) - var(--rb-dock-inset-px) - var(--rb-dock-inset-px) - var(--rb-dock-gap-px) - env(safe-area-inset-left, 0px));
   box-sizing: border-box;
   overflow-wrap: anywhere;
   max-height: 70vh;
@@ -151,9 +149,7 @@
 .rb-template-heading {
   padding: var(--space-2) var(--space-3);
   color: var(--text-muted);
-  font: 700 11px var(--font-ui);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
+  font: var(--weight-strong) var(--type-caption) var(--font-ui);
 }
 
 .rb-template-custom {
@@ -164,13 +160,13 @@
 
 .rb-template-count {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: var(--type-caption);
   margin-left: var(--space-2);
 }
 
 .rb-template-popover__hint {
   color: var(--text-muted);
-  font: 400 12px var(--font-ui);
+  font: var(--weight-regular) var(--type-caption) var(--font-ui);
   padding: var(--space-2) var(--space-3);
 }
 

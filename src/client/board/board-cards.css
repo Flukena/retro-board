@@ -605,6 +605,7 @@
   justify-content: flex-start;
   gap: var(--zone-popup-gap);
   padding: var(--zone-popup-row-padding);
+  border-radius: var(--radius-sm);
   color: var(--text);
   font: inherit;
 }

@@ -14,12 +14,12 @@
   z-index: var(--reaction-dock-layer);
   left: calc(env(safe-area-inset-left, 0px) + var(--rb-dock-inset-px));
   bottom: calc(env(safe-area-inset-bottom, 0px) + var(--rb-dock-inset-px));
-  width: var(--rb-dock-width-px);
+  width: var(--chrome-dock-width);
   display: flex;
   justify-content: center;
 }
 
-/* Sized like the zoom buttons: compact on desktop, a full touch target on phones. */
+/* As high as the zoom bar in the other corner; a full touch target on phones. */
 .rb-reaction-toggle.rb-reaction-toggle {
   width: var(--rb-reaction-toggle-px);
   height: var(--rb-reaction-toggle-px);
@@ -32,7 +32,6 @@
   display: flex;
   gap: var(--space-1);
   padding: var(--space-1);
-  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 
@@ -44,7 +43,6 @@
   font-size: var(--type-heading);
   background: transparent;
   border-color: transparent;
-  border-radius: var(--radius-pill);
 }
 
 .rb-reaction-picker__emoji[aria-disabled="true"] {
@@ -90,7 +88,7 @@
   padding: var(--space-1) var(--space-2);
   font-family: var(--font-ui);
   font-size: var(--type-caption);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   color: var(--text);
   background: var(--bg-elev);
   border: var(--line-width) solid var(--border-soft);

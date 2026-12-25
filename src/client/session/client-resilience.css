@@ -18,20 +18,3 @@
   font-family: var(--font-ui);
   font-size: var(--type-body);
 }
-
-.rb-recovery {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: var(--resilience-edge-space-px);
-  box-sizing: border-box;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: var(--type-body);
-}
-
-.rb-recovery__panel {
-  padding: var(--resilience-edge-space-px);
-  max-width: var(--resilience-recovery-max-width-px);
-}

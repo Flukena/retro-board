@@ -57,7 +57,7 @@ const EXCEPTIONS = [
   { name: 'result medals', where: /\.rb-results__medal$/, kind: 'shadow', reason: 'the same gold signal the winning cards carry' },
   { name: 'help swatch', where: /^\.rb-help__swatch$/, kind: 'corner', reason: 'a small picture of a sticky' },
   {
-    name: 'text fields', where: /[-_.](?:input|field|textarea)\b/, kind: 'line', value: FIELD_LINE_WIDTH,
+    name: 'text fields', where: /[-_.](?:input|field|textarea)\b|\s(?:input|select|textarea)$/, kind: 'line', value: FIELD_LINE_WIDTH,
     reason: 'a heavier line keeps the places to type easy to find',
   },
   { name: 'PIN field', where: /^\.rb-dialog__pin-input$/, kind: 'tracking', reason: 'digits set apart can be checked one by one' },

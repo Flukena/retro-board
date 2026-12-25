@@ -7,7 +7,7 @@
   background: var(--bg-panel);
   border: var(--rb-minimap-border) solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-pop);
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms ease;

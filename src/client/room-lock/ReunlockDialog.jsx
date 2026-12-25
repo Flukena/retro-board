@@ -12,7 +12,7 @@ export function ReunlockDialogView({ onUnlock }) {
   return (
     <ModalShell labelledBy={TITLE_ID} dismissDisabled>
       <h2 id={TITLE_ID} className="rb-dialog__title">{t('roomLock.reunlock.title')}</h2>
-      <p style={{ color: 'var(--text-muted)', fontSize: 13, lineHeight: 1.6 }}>{t('roomLock.reunlock.body')}</p>
+      <p className="rb-room-lock__note">{t('roomLock.reunlock.body')}</p>
       <PasswordPrompt submit={onUnlock} submitLabel={t('roomLock.reunlock.submit')} />
     </ModalShell>
   );

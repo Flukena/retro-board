@@ -19,7 +19,7 @@
 
 /* ---- Create menu ---- */
 .rb-workspace-create { position: relative; display: flex; }
-.rb-workspace-create__trigger { gap: var(--space-2); min-height: var(--workspace-touch-target); }
+.rb-workspace-create__trigger { gap: var(--space-2); }
 .rb-workspace-create__menu {
   position: absolute;
   inset-inline-end: 0;
@@ -32,10 +32,8 @@
   max-width: calc(100vw - 2 * var(--workspace-gutter));
 }
 .rb-workspace-create__menu .rb-menu-item {
-  box-sizing: border-box;
-  min-height: var(--workspace-touch-target);
   align-items: flex-start;
-  font-size: var(--landing-control-font-size);
+  font-size: var(--type-body);
 }
 .rb-workspace-create__item-title { display: block; font-weight: var(--weight-medium); }
 .rb-workspace-create__item-desc { display: block; font-size: var(--type-caption); color: var(--text-muted); }
@@ -62,22 +60,21 @@
 }
 .rb-workspace__heading { flex: 1 1 var(--workspace-heading-basis); min-width: 0; }
 .rb-workspace__saved { margin-block: var(--space-6); }
-.rb-workspace__saved > h2 { font-family: var(--font-display); margin-block: 0 var(--space-3); }
-.rb-workspace__saved > p { color: var(--text-mid); }
+.rb-workspace__saved > h2 { margin: 0 0 var(--space-1); font-family: var(--font-display); font-size: var(--type-heading); line-height: var(--legal-title-line-height); }
+.rb-workspace__saved > p { margin: 0 0 var(--space-3); color: var(--text-mid); font-size: var(--type-body); }
 .rb-workspace__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--landing-section-title-size);
+  font-size: var(--type-page);
   font-weight: var(--weight-strong);
   line-height: var(--legal-title-line-height);
 }
-.rb-workspace__count { font-size: var(--type-body); font-weight: normal; color: var(--text-muted); }
-.rb-workspace__intro { margin: var(--space-1) 0 0; font-size: var(--landing-control-font-size); color: var(--text-muted); }
+.rb-workspace__count { font-size: var(--type-body); font-weight: var(--weight-regular); color: var(--text-muted); }
+.rb-workspace__intro { margin: var(--space-1) 0 0; font-size: var(--type-body); color: var(--text-muted); }
 .rb-workspace__field {
-  min-height: var(--workspace-touch-target);
+  height: var(--control-height);
   padding: 0 var(--space-3);
-  font-size: var(--landing-control-font-size);
-  border-radius: var(--radius-md);
+  font-size: var(--type-body);
 }
 .rb-workspace__search { position: relative; display: flex; align-items: center; flex: 0 1 var(--workspace-search-width); min-width: 0; }
 .rb-workspace__search svg {
@@ -115,7 +112,6 @@
   background: var(--workspace-card-bg);
   border: var(--line-width) solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
 }
 .rb-workspace-card:not(.rb-workspace-card--skeleton):hover,
 .rb-workspace-card:focus-within { border-color: var(--workspace-card-hover-border); }
@@ -142,7 +138,7 @@
   height: var(--workspace-thumb-height);
   overflow: hidden;
   border-bottom: var(--line-width) solid var(--border);
-  border-radius: calc(var(--radius-lg) - var(--line-width)) calc(var(--radius-lg) - var(--line-width)) 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 .rb-template-thumbnail.rb-workspace-card__zones { width: 100%; height: 100%; background: none; border-radius: 0; }
 .rb-workspace-card__thumb--locked {
@@ -190,10 +186,13 @@
   flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-3) calc(var(--workspace-touch-target) + var(--space-4)) var(--space-4) var(--space-4);
+  padding: var(--space-3) calc(var(--workspace-touch-target) + var(--space-4)) var(--space-3) var(--space-4);
 }
+/* On the thumbnail, so a card with a badge is no taller than the one beside it. */
 .rb-workspace-card__badge {
-  align-self: flex-start;
+  position: absolute;
+  top: var(--space-3);
+  inset-inline-start: var(--space-3);
   padding: var(--workspace-badge-padding);
   border-radius: var(--radius-pill);
   background: var(--bg-panel-2);
@@ -205,20 +204,20 @@
   margin: 0;
   overflow: hidden;
   font-size: var(--type-body);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-strong);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.rb-workspace-card__meta { margin: 0; font-size: var(--type-body); color: var(--text-muted); }
+.rb-workspace-card__meta { margin: 0; font-size: var(--type-caption); color: var(--text-muted); }
 
 /* ---- Card menu ---- */
-.rb-workspace-card__actions { position: absolute; inset-inline-end: var(--space-2); bottom: var(--space-3); }
+.rb-workspace-card__actions { position: absolute; inset-inline-end: var(--space-2); bottom: var(--space-2); }
 .rb-workspace-card__more {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--workspace-touch-target);
-  height: var(--workspace-touch-target);
+  width: var(--control-height);
+  height: var(--control-height);
   padding: 0;
   border: var(--line-width) solid transparent;
   border-radius: var(--radius-md);
@@ -236,12 +235,6 @@
   flex-direction: column;
   width: var(--workspace-menu-width);
 }
-.rb-workspace-card__menu .rb-menu-item {
-  box-sizing: border-box;
-  min-height: var(--workspace-touch-target);
-  font-size: var(--landing-control-font-size);
-  text-decoration: none;
-}
 .rb-workspace-card__hint {
   margin: 0;
   padding: 0 var(--space-3) var(--space-2) var(--workspace-menu-hint-indent);
@@ -250,7 +243,6 @@
 }
 
 /* ---- Loading placeholders ---- */
-.rb-workspace-card--skeleton { box-shadow: none; }
 .rb-workspace-card__bar {
   display: block;
   width: var(--workspace-skeleton-title-width);
@@ -275,7 +267,6 @@
   background: var(--warn-bg);
   color: var(--warn-text);
 }
-.rb-workspace__notice .rb-btn { height: var(--workspace-touch-target); }
 .rb-workspace__no-match {
   margin: 0;
   padding: var(--space-6);
@@ -319,7 +310,7 @@
   font-weight: var(--weight-strong);
 }
 .rb-workspace__empty-body { max-width: var(--workspace-empty-body-width); margin: 0; line-height: var(--legal-line-height); color: var(--text-muted); }
-.rb-workspace__cta { height: var(--workspace-touch-target); padding: 0 var(--space-5); font-size: var(--landing-control-font-size); }
+.rb-workspace__cta { height: var(--workspace-touch-target); padding: 0 var(--space-5); font-size: var(--type-body); white-space: nowrap; }
 .rb-workspace__create-error { margin: 0; color: var(--danger); font-size: var(--type-body); }
 .rb-workspace__empty .rb-workspace__note { justify-content: center; margin-top: var(--space-2); }
 
@@ -336,6 +327,10 @@
   }
   .rb-workspace__field,
   .rb-workspace-create .rb-landing__input { font-size: var(--workspace-touch-field-font-size); }
+  .rb-workspace__field { height: var(--workspace-touch-target); }
+  .rb-workspace-card__more { width: var(--workspace-touch-target); height: var(--workspace-touch-target); }
+  .rb-workspace__notice .rb-btn,
+  .rb-workspace .rb-menu-item { min-height: var(--workspace-touch-target); }
 }
 /* Narrow windows hide the nav and push the corner to the right: the create trigger takes that push
    so it sits next to the account button. */

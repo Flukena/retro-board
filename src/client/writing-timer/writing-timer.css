@@ -1,4 +1,4 @@
-/* The card-writing countdown at the bottom centre, in the row of the 🎉 pill and the zoom bar on desktop. */
+/* The card-writing countdown at the bottom centre, in the row of the 🎉 button and the zoom bar on desktop. */
 .rb-writing-timer,
 .rb-writing-timer-start {
   position: fixed;
@@ -21,16 +21,16 @@
   height: var(--chrome-bar-height);
   padding: 0 var(--space-2) 0 var(--space-3);
   border: var(--line-width) solid var(--tool-section-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-lg);
   background: var(--bg-panel);
   color: var(--text);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-pop);
   white-space: nowrap;
 }
 
 .rb-writing-timer__time {
   min-width: var(--writing-timer-time-min-width);
-  font: 700 var(--type-heading) var(--font-display);
+  font: var(--weight-strong) var(--type-heading) var(--font-display);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -50,15 +50,6 @@
   color: var(--danger-fg);
 }
 
-.rb-writing-timer-start__toggle.rb-writing-timer-start__toggle {
-  width: var(--chrome-bar-height);
-  height: var(--chrome-bar-height);
-  border: var(--line-width) solid var(--tool-section-border);
-  border-radius: var(--radius-pill);
-  background: var(--tool-section-bg);
-  box-shadow: var(--tool-frame-shadow);
-}
-
 .rb-writing-timer-setup {
   position: absolute;
   bottom: calc(100% + var(--space-2));
@@ -68,7 +59,6 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-2);
-  border-radius: var(--radius-md);
   white-space: nowrap;
 }
 
@@ -105,6 +95,11 @@
     left: var(--rb-mobile-canvas-left-px);
     bottom: var(--rb-mobile-writing-timer-bottom-px);
     translate: none;
+  }
+
+  .rb-writing-timer-start .rb-writing-timer-start__toggle {
+    width: var(--control-touch);
+    height: var(--control-touch);
   }
 
   /* The countdown centres over the board, right of the rail, which reaches this row on short phones; the admin's

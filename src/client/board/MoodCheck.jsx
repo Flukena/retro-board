@@ -3,7 +3,7 @@ import { SmilePlus, X } from 'lucide-react';
 import { MOOD_SCALE } from '../../domain/mood-check.js';
 import { ModalShell } from '../ui/ModalShell.jsx';
 import { Button } from '../ui/UiPrimitives.jsx';
-import { MODAL_SIZE } from '../ui/ui-variants.js';
+import { BUTTON_VARIANT, MODAL_SIZE } from '../ui/ui-variants.js';
 import { CHROME_ICON_SIZE_PX, FOLLOW_BANNER_H_PX } from '../chrome/chrome-layout.js';
 import { t } from '../ui/i18n.js';
 import '../voting/vote-results-card.css';
@@ -60,9 +60,9 @@ export function MoodResultCard({ summary, onDismiss }) {
           <div className="rb-results__eyebrow">{t('mood.answered', { n: summary.count })}</div>
           <h3 className="rb-results__title">{t('mood.result')}</h3>
         </div>
-        <button type="button" className="rb-btn rb-btn--icon-sm rb-results__close" onClick={onDismiss} aria-label={t('common.close')}>
+        <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon-sm rb-results__close" onClick={onDismiss} aria-label={t('common.close')}>
           <X size={CHROME_ICON_SIZE_PX.SMALL} />
-        </button>
+        </Button>
       </header>
       <ol className="rb-results__top rb-mood-histogram">
         {MOOD_SCALE.map(({ score, emoji }, index) => (

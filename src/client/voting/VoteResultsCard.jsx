@@ -2,6 +2,8 @@ import React from 'react';
 import { X, Trophy, CircleCheck } from 'lucide-react';
 import { CHROME_ICON_SIZE_PX } from '../chrome/chrome-layout.js';
 import { Avatar } from '../ui/Avatar.jsx';
+import { Button } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT } from '../ui/ui-variants.js';
 import { medalLook, zoneCardVars } from '../board/card-look.js';
 import { PALETTE } from '../ui/palette.js';
 import { isStickyHiddenForUser } from '../../domain/board-visibility.js';
@@ -20,7 +22,7 @@ function ResultHeader({ zone, now, onDismiss }) {
       </div>
       <h3 className="rb-results__title" title={zone.title}>{zone.title}</h3>
     </div>
-    <button type="button" className="rb-btn rb-btn--icon-sm rb-results__close" onClick={onDismiss} aria-label={t('common.close')}><X size={CHROME_ICON_SIZE_PX.SMALL} /></button>
+    <Button variant={BUTTON_VARIANT.QUIET} className="rb-btn--icon-sm rb-results__close" onClick={onDismiss} aria-label={t('common.close')}><X size={CHROME_ICON_SIZE_PX.SMALL} /></Button>
   </header>;
 }
 

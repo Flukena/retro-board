@@ -3,8 +3,8 @@ import { Sparkles, Spade } from 'lucide-react';
 import { t, useLang } from '../ui/i18n.js';
 import { SiteLinks } from '../app/SitePage.jsx';
 import SiteMasthead from '../app/SiteMasthead.jsx';
-import { Surface } from '../ui/UiPrimitives.jsx';
-import { SURFACE_KIND } from '../ui/ui-variants.js';
+import { ButtonLink, Surface } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT, SURFACE_KIND } from '../ui/ui-variants.js';
 import PokerFeature from './PokerFeature.jsx';
 import RecentRooms, { useRecentRooms } from '../app/RecentRooms.jsx';
 import { ROOM_KIND } from '../app/router.js';
@@ -39,10 +39,10 @@ export default function PokerGuidePage() {
   useLang();
   const { recents, remove } = useRecentRooms(ROOM_KIND.POKER);
   const retroLink = (
-    <a className="rb-btn rb-poker-home__retro" href={pageHref(RETRO_HOME_PATH)} aria-label={t('pokerPage.retroLink')} title={t('pokerPage.retroLink')}>
+    <ButtonLink variant={BUTTON_VARIANT.QUIET} className="rb-poker-home__retro" href={pageHref(RETRO_HOME_PATH)} aria-label={t('pokerPage.retroLink')} title={t('pokerPage.retroLink')}>
       <Sparkles size={RETRO_ICON_SIZE_PX} aria-hidden="true" />
       <span className="rb-poker-home__retro-label">{t('pokerPage.retroLink')}</span>
-    </a>
+    </ButtonLink>
   );
   return (
     <div className="rb-landing__page">

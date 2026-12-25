@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LocateFixed, Presentation, X } from 'lucide-react';
 import { PRESENTER_BANNER } from '../../domain/presenter.js';
 import { Button } from '../ui/UiPrimitives.jsx';
+import { BUTTON_VARIANT } from '../ui/ui-variants.js';
 import { visibleVoteResultZones, dismissResult, resultDismissalStorage } from '../voting/vote-results-dismissal.js';
 import { VoteResultsCards } from '../voting/VoteResultsCard.jsx';
 import { TimerDock } from '../voting/TimerDock.jsx';
@@ -29,6 +30,7 @@ function FollowBanner({ follow, onStopFollowing }) {
       <span className="rb-follow-name">{t(follow.presenter ? 'presenter.following' : 'follow.active', { name: follow.name })}</span>
       {follow.waiting && <span className="rb-follow-waiting">{t('follow.waiting')}</span>}
       <Button
+        variant={BUTTON_VARIANT.QUIET}
         className="rb-btn--icon-sm"
         onClick={onStopFollowing}
         title={t('follow.stop')}
