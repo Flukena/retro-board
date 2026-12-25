@@ -7,10 +7,10 @@ services:
   yjs-public:
     image: *relay
   web:
-    image: &web miro-release-web:saved-fc770d9
+    image: &web miro-release-web:ui-822f927
   maintainer-gateway:
     image: *web
   cloudflared:
-    image: &tunnel miro-release-cloudflared:security-37d5ecd
+    image: &tunnel miro-release-cloudflared:ui-822f927
   cloudflared-retroroom:
     image: *tunnel
