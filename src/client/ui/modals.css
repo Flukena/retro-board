@@ -107,6 +107,11 @@
   text-align: center;
   box-sizing: border-box;
 }
+/* Only the digits are set apart: Thai words come undone when spaced. */
+.rb-dialog__pin-input::placeholder {
+  font: var(--weight-regular) var(--type-body) var(--font-ui);
+  letter-spacing: normal;
+}
 .rb-dialog__error {
   color: var(--danger);
   font-size: var(--type-caption);

@@ -52,7 +52,6 @@
 
 .rb-poker-stories__head { font-size: var(--type-title); margin: 0 0 var(--space-3); }
 .rb-poker-stories__add { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
-.rb-poker-stories__add .rb-btn { justify-content: center; }
 .rb-poker-stories__input { padding: var(--space-2) var(--space-3); resize: vertical; }
 .rb-poker-stories__empty { color: var(--text-muted); margin: 0; }
 .rb-poker-stories__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
@@ -214,7 +213,6 @@
 }
 .rb-poker-summary__bar-count { color: var(--text-muted); }
 .rb-poker-summary__accept { display: grid; gap: var(--space-2); }
-.rb-poker-summary__accept > .rb-btn { justify-content: center; }
 /* ChoiceChip fills its row (flex: 1); keep each estimate chip tappable. */
 .rb-poker-summary__chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .rb-poker-summary__chips .rb-choice-chip { min-width: var(--poker-seat-card-width); }
@@ -356,6 +354,14 @@
   background: linear-gradient(160deg, var(--accent), var(--accent-strong));
   color: var(--accent-fg);
   transform: translateY(var(--poker-card-selected-lift));
+}
+
+/* Story names and emoji are bare buttons; on touch screens they are as large as the other controls.
+   The emoji take two rows, because one row of full targets would run past the side of a phone. */
+@media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
+  .rb-poker-story__select,
+  .rb-poker-react__emoji { min-width: var(--control-touch); min-height: var(--control-touch); }
+  .rb-poker-react__menu { display: grid; grid-template-columns: repeat(3, auto); }
 }
 
 @media (max-width: 760px) {

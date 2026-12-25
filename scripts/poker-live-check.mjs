@@ -16,6 +16,7 @@ const PLAYWRIGHT_MODULE = '/opt/homebrew/lib/node_modules/playwright/index.mjs';
 const TIMEOUT_MS = 15_000;
 const VIEWPORT_DESKTOP = { width: 1440, height: 900 };
 const VIEWPORT_NARROW = { width: 390, height: 844 };
+const TOUCH_TARGET_MIN_PX = 44;
 const POKER_URL_PATTERN = /\/p\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/;
 const BOARD_URL_PATTERN = /\/b\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/;
 const STORY_A = 'Login page';
@@ -65,6 +66,12 @@ async function participant(lang, theme) {
   });
   return { page, lang };
 }
+
+// Visible controls of the room that are smaller than a fingertip, each with its size.
+const smallControls = (page) => page.locator('.rb-poker').evaluate((room, minPx) => [...room.querySelectorAll('button, select.rb-input, .rb-lang-picker')]
+  .map((control) => { const { width, height } = control.getBoundingClientRect(); return [control.className, Math.round(width), Math.round(height)]; })
+  .filter(([, width, height]) => width > 0 && Math.min(width, height) < minPx)
+  .map(([name, width, height]) => `${name} ${width}x${height}`), TOUCH_TARGET_MIN_PX);
 
 async function step(name, action) {
   const entry = { name, passed: false };
@@ -215,6 +222,15 @@ try {
     await screenshot(bob.page, 'poker-th-narrow');
     const overflow = await bob.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 0, `no horizontal scroll at ${VIEWPORT_NARROW.width}px (overflow ${overflow}px)`);
+  });
+
+  await step('on a phone every control is a full touch target and the emoji menu stays on the screen', async () => {
+    const toggle = bob.page.locator('.rb-poker-react__toggle').first();
+    await toggle.click();
+    const menu = await bob.page.locator('.rb-poker-react__menu').boundingBox();
+    assert.ok(menu.x >= 0 && menu.x + menu.width <= VIEWPORT_NARROW.width, `emoji menu from ${menu.x}px, ${menu.width}px wide`);
+    assert.deepEqual(await smallControls(bob.page), []);
+    await toggle.click();
   });
 
   await step('a board link opened at /p/ is not turned into a poker room', async () => {

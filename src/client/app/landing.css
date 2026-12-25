@@ -502,7 +502,6 @@
   .rb-landing__page .rb-landing__corner { display: contents; }
   .rb-landing__page .rb-landing__corner > .rb-account,
   .rb-landing__page .rb-landing__corner > .rb-lang-picker { margin-inline-start: auto; max-width: 100%; }
-  .rb-landing__page .rb-landing__corner .rb-btn { min-height: var(--landing-control-height); box-sizing: border-box; }
   .rb-landing__hero-layout { padding-block: var(--space-4) var(--space-8); }
   .rb-landing__eyebrow { display: none; }
   .rb-landing__tagline { font-size: var(--type-body); margin-top: var(--space-3); }

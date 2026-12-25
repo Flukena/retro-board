@@ -5,7 +5,7 @@ import { Button, ButtonLink, MenuItem, MenuLink, Surface, portalToBody } from '.
 import { ConfirmDialog } from '../ui/Modals.jsx';
 import { Toast } from '../ui/Toast.jsx';
 import { useDismiss } from '../ui/useDismiss.js';
-import { BUTTON_VARIANT, MENU_ITEM_VARIANT, SURFACE_KIND } from '../ui/ui-variants.js';
+import { BUTTON_VARIANT, DIALOG_ICON_SIZE_PX, MENU_ITEM_VARIANT, SURFACE_KIND } from '../ui/ui-variants.js';
 import { TOPBAR_ICON_SIZE_PX } from '../chrome/chrome-layout.js';
 import { ACCOUNT_STATUS, signInHref } from './account-api.js';
 import { isInAppBrowser } from './in-app-browser.js';
@@ -14,7 +14,6 @@ import { myBoardsHrefFor } from './my-boards-link.js';
 import './account.css';
 
 const PLAN_KEYS = Object.freeze({ free: 'account.plan.free', pro: 'account.plan.pro' });
-const DELETE_ICON_SIZE_PX = 20;
 
 function SignedOutControl({ inApp, href, onCopyLink }) {
   if (inApp) {
@@ -83,7 +82,7 @@ export function AccountMenuView({ session, inApp, href, open = false, confirming
       <SignedInMenu account={session.account} open={open} myBoardsHref={myBoardsHref} {...actions} />
       {confirmingDelete && portalToBody(
         <ConfirmDialog
-          icon={<Trash2 size={DELETE_ICON_SIZE_PX} color="var(--danger)" />}
+          icon={<Trash2 size={DIALOG_ICON_SIZE_PX} color="var(--danger)" />}
           title={t('account.delete')}
           body={t('account.deleteConfirm')}
           cancelLabel={t('common.cancel')}

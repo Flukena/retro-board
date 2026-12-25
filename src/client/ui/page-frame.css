@@ -36,3 +36,11 @@
   text-decoration-thickness: var(--line-width);
   text-underline-offset: var(--space-1);
 }
+
+/* On touch screens every button on these pages is a full target, whatever its size under a mouse. */
+@media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
+  :is(.rb-landing__page, .rb-legal, .rb-workspace, .rb-poker) :is(.rb-btn, .rb-icon-btn, .rb-choice-chip) {
+    min-width: var(--control-touch);
+    min-height: var(--control-touch);
+  }
+}

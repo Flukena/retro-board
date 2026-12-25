@@ -317,19 +317,13 @@
 @media (prefers-reduced-motion: reduce) {
   .rb-workspace-card__bar { animation: none; }
 }
-/* Touch screens: every masthead control is a full tap target and the fields are large enough
-   that iOS does not zoom into them, as on the landing page. */
+/* Touch screens: menu rows and fields are full tap targets like the buttons (page-frame.css), and the
+   fields are large enough that iOS does not zoom into them. */
 @media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
-  .rb-workspace .rb-landing__masthead button {
-    box-sizing: border-box;
-    min-width: var(--workspace-touch-target);
-    min-height: var(--workspace-touch-target);
-  }
   .rb-workspace__field,
   .rb-workspace-create .rb-landing__input { font-size: var(--workspace-touch-field-font-size); }
   .rb-workspace__field { height: var(--workspace-touch-target); }
   .rb-workspace-card__more { width: var(--workspace-touch-target); height: var(--workspace-touch-target); }
-  .rb-workspace__notice .rb-btn,
   .rb-workspace .rb-menu-item { min-height: var(--workspace-touch-target); }
 }
 /* Narrow windows hide the nav and push the corner to the right: the create trigger takes that push
@@ -351,7 +345,7 @@
   .rb-workspace-create__trigger-label,
   .rb-workspace-create__chevron { display: none; }
   /* The account is a 44px circle holding the initial, so a long name cannot push the corner past the gutter. */
-  .rb-workspace .rb-account__trigger { justify-content: center; width: var(--workspace-touch-target); padding: 0; border-radius: 50%; }
+  .rb-workspace .rb-account__trigger { width: var(--workspace-touch-target); padding: 0; border-color: var(--border); border-radius: 50%; }
   .rb-workspace .rb-account__initial { display: inline; }
   .rb-workspace .rb-account__name,
   .rb-workspace .rb-account__trigger svg { display: none; }

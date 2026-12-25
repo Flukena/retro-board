@@ -17,7 +17,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 .maintainer th, .maintainer td { padding: 16px; border-bottom: var(--line-width) solid var(--border); vertical-align: top; }
 .maintainer code { font-size: var(--type-label); }
 .maintainer-badge { display: inline-block; margin-inline-start: 8px; padding: 2px 8px; border: var(--line-width) solid var(--border); border-radius: var(--radius-pill); background: var(--bg-panel); color: var(--text-muted); font-size: var(--type-caption); font-weight: var(--weight-medium); }
-.maintainer [role="alert"] { color: var(--text); border: var(--line-width) solid var(--border); padding: 16px; }
+.maintainer [role="alert"] { color: var(--text); border: var(--line-width) solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4); }
 
 .maintainer-filters { display: flex; flex-wrap: wrap; gap: 16px; }
 .maintainer-filters label { flex: 1; min-width: min(220px, 100%); }
@@ -34,3 +34,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 .maintainer td small { display: block; color: var(--text-muted); margin-top: 8px; }
 
 @media (max-width: 720px) { .maintainer-charts { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
+  .maintainer button, .maintainer input, .maintainer select { min-height: var(--control-touch); }
+}

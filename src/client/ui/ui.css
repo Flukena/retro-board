@@ -2,6 +2,7 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   height: var(--control-height);
   padding: 0 var(--space-3);
   gap: var(--space-2);
@@ -73,7 +74,6 @@ a.rb-btn {
 .rb-btn--icon-sm {
   width: var(--control-height);
   padding: 0;
-  justify-content: center;
   flex: 0 0 auto;
 }
 .rb-btn--icon-sm {
@@ -242,7 +242,7 @@ select.rb-input {
   cursor: pointer;
 }
 select.rb-input:disabled { cursor: not-allowed; }
-.rb-btn--block { width: 100%; justify-content: center; }
+.rb-btn--block { width: 100%; }
 .rb-surface.rb-surface--toolbar { animation: rb-pop 0.18s ease-out; }
 .rb-surface.rb-surface--toast,
 .rb-surface.rb-surface--toast-warn {
